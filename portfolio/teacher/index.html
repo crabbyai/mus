@@ -66,6 +66,7 @@ th,td{padding:.65rem .8rem;border-bottom:1px solid var(--line);text-align:left;v
 .flags{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.flags div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.15rem}.flags span{font-size:2.4rem;line-height:1}.flags small{color:var(--muted);font-size:.85rem}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gal--one{grid-template-columns:1fr!important;max-width:420px;margin:0 auto}.gal picture{display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 18px 40px -24px rgba(15,26,46,.6)}.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gal picture:hover img{transform:scale(1.05)}
 @media(max-width:700px){.flags{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr)}}
+.trtip{margin:1rem 0 0;padding:.6rem .9rem;border-radius:12px;background:#fff;border:1px dashed rgba(188,0,45,.4);font-size:.9rem}
 .note{background:#fff7e6;border:1px solid #f0d9a8;border-radius:16px;padding:1rem 1.2rem;font-size:.92rem}
 .schools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .region h3{font-size:1.15rem;border-bottom:2px solid var(--red);padding-bottom:.3rem}
@@ -91,6 +92,7 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
 <nav class="nav2" aria-label="Sections"><div class="wrap">
   <b>Adeel Rahman · English</b>
   <a href="#teach">What I teach</a><a href="#japanese">For Japanese learners</a><a href="#world">All students</a><a href="#levels">Levels</a><a href="#lessons">Lessons</a><a href="#schools">Schools in Japan</a><a href="#faq">FAQ</a>
+  <a href="#" onclick="window.openTranslate&&openTranslate();return false" class="notranslate">🌐 Translate</a>
   <a class="cta" href="#contact">Book a lesson</a>
 </div></nav>
 
@@ -102,6 +104,7 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
       <p class="jp-sub jp">日本人の学習者のための、わかりやすく楽しい英語レッスン</p>
       <p class="lead">I'm <b>Adeel Rahman</b>, a Canadian-born native English speaker with an <b>English degree from the University of Waterloo</b>. I specialize in teaching English to Japanese students: children, university students, professionals and families moving abroad. Lessons focus on the exact sounds, grammar and confidence that Japanese learners find hardest.</p>
       <div class="btns"><a class="btn btn--red" href="#contact">📚 Book a free trial lesson</a><a class="btn btn--ghost" href="https://wa.me/16134083945?text=Hello%20Adeel%2C%20I%27d%20like%20English%20lessons.%20%E8%8B%B1%E8%AA%9E%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+      <p class="trtip notranslate" translate="no">🌐 <b>Read this page in any language:</b> tap <a href="#" onclick="window.openTranslate&&openTranslate();return false">Translate</a> · 💡 Select any words to hear them in English or translate them.</p>
       <div class="stats">
         <div class="stat"><b>∞</b><span>years of experience</span></div>
         <div class="stat"><b>BA</b><span>English · University of Waterloo</span></div>
@@ -331,6 +334,7 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
   });
 })();
 </script>
+<script src="translate.js?v=2"></script>
 <script src="../coach/config.js?v=8"></script>
 <script src="../coach/live.js?v=23" defer></script>
 <script src="../coach/extras.js?v=7" defer></script>
