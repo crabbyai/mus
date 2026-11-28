@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Adeel Rahman · English Teacher for Japanese Students | 日本人のための英語教師</title>
-<meta name="description" content="Adeel Rahman: Canadian-born English teacher with an English degree from the University of Waterloo, specializing in teaching English to Japanese students. Eiken, TOEIC, TOEFL, IELTS, conversation, business English and pronunciation for Japanese learners." />
+<meta name="description" content="Adeel Rahman: Canadian-born English teacher with an English degree from the University of Waterloo, specializing in teaching English to Japanese students, and welcoming students of every background. Eiken, TOEIC, TOEFL, IELTS, conversation, business English and pronunciation for Japanese learners." />
 <meta name="theme-color" content="#0f1a2e" />
 <link rel="canonical" href="https://crabbyai.github.io/mus/teacher/" />
 <meta property="og:title" content="Adeel Rahman · English Teacher for Japanese Students" />
@@ -38,7 +38,9 @@ a{color:var(--red)}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height
 .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.85rem 1.4rem;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--red)}
 .btn--red{background:var(--red);color:#fff}.btn--ghost{color:var(--red);background:transparent}
 .sun{position:relative;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 30px 70px -30px rgba(15,26,46,.4);display:grid;place-items:center}
-.sun::before{content:"";width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--red2),var(--red));box-shadow:0 0 50px rgba(188,0,45,.35)}
+.sun::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:10px solid var(--red);box-shadow:0 0 50px rgba(188,0,45,.35)}
+.sun__ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid #fff}.sun__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.sun span{z-index:2}
 .sun span{position:absolute;font-size:clamp(2rem,6vw,3rem);animation:fl 5s ease-in-out infinite}
 .sun span:nth-child(1){top:6%;left:10%}.sun span:nth-child(2){top:12%;right:4%;animation-delay:-1.5s}.sun span:nth-child(3){bottom:8%;left:14%;animation-delay:-3s}.sun span:nth-child(4){bottom:4%;right:16%;animation-delay:-2s}
 @keyframes fl{50%{transform:translateY(-10px) rotate(6deg)}}
@@ -61,6 +63,9 @@ th,td{padding:.65rem .8rem;border-bottom:1px solid var(--line);text-align:left;v
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .steps div{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:2.2rem 1rem 1rem}
 .steps div::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:800}
+.flags{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.flags div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.15rem}.flags span{font-size:2.4rem;line-height:1}.flags small{color:var(--muted);font-size:.85rem}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gal picture{display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 18px 40px -24px rgba(15,26,46,.6)}.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gal picture:hover img{transform:scale(1.05)}
+@media(max-width:700px){.flags{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr)}}
 .note{background:#fff7e6;border:1px solid #f0d9a8;border-radius:16px;padding:1rem 1.2rem;font-size:.92rem}
 .schools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .region h3{font-size:1.15rem;border-bottom:2px solid var(--red);padding-bottom:.3rem}
@@ -85,7 +90,7 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
 
 <nav class="nav2" aria-label="Sections"><div class="wrap">
   <b>Adeel Rahman · English</b>
-  <a href="#teach">What I teach</a><a href="#japanese">For Japanese learners</a><a href="#levels">Levels</a><a href="#lessons">Lessons</a><a href="#schools">Schools in Japan</a><a href="#faq">FAQ</a>
+  <a href="#teach">What I teach</a><a href="#japanese">For Japanese learners</a><a href="#world">All students</a><a href="#levels">Levels</a><a href="#lessons">Lessons</a><a href="#schools">Schools in Japan</a><a href="#faq">FAQ</a>
   <a class="cta" href="#contact">Book a lesson</a>
 </div></nav>
 
@@ -104,7 +109,7 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
         <div class="stat"><b>🇯🇵</b><span>Lessons built for Japanese learners</span></div>
       </div>
     </div>
-    <div class="sun" aria-hidden="true"><span>🌸</span><span>📚</span><span>🗻</span><span>✏️</span></div>
+    <div class="sun"><picture class="sun__ph"><source srcset="../coach/assets/lobby-3.webp" type="image/webp"><img src="../coach/assets/lobby-3.jpg" alt="Adeel Rahman, English teacher" width="600" height="600"></picture><span aria-hidden="true">🌸</span><span aria-hidden="true">📚</span><span aria-hidden="true">🗻</span><span aria-hidden="true">✏️</span></div>
   </div>
 </header>
 
@@ -144,6 +149,40 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
         <dt>和製英語</dt><dd>Japanese-made English words: マンション (an apartment, not a mansion), サラリーマン (office worker), コンセント (outlet), ノートパソコン (laptop).</dd></dl></div>
       <div class="card"><h3>💬 Confidence</h3><p>Many Japanese students know a lot of grammar from school but rarely get to speak. Lessons are a calm, no-judgement space: mistakes are welcome, silence is fine, and you'll speak more in one lesson than in a week of classes.</p></div>
       <div class="card"><h3>🗾 Bilingual support</h3><p>Lessons are in English, with Japanese key words, example sentences and vocabulary notes (日本語の補足) for beginners, so nothing gets lost.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="world">
+  <div class="wrap">
+    <div class="head"><span class="k">Not limited to Japanese students · 世界中の生徒</span><h2>Students from every background are welcome</h2><p>While I specialize in Japanese learners, I also have experience teaching English to students from Egypt, Saudi Arabia, the United Arab Emirates, Syria, Lebanon and Iraq, and many more. People of all backgrounds are accepted.</p></div>
+    <div class="flags">
+      <div><span>🇯🇵</span><b>Japan</b><small>日本</small></div>
+      <div><span>🇪🇬</span><b>Egypt</b><small lang="ar">مصر</small></div>
+      <div><span>🇸🇦</span><b>Saudi Arabia</b><small lang="ar">السعودية</small></div>
+      <div><span>🇦🇪</span><b>United Arab Emirates</b><small lang="ar">الإمارات</small></div>
+      <div><span>🇸🇾</span><b>Syria</b><small lang="ar">سوريا</small></div>
+      <div><span>🇱🇧</span><b>Lebanon</b><small lang="ar">لبنان</small></div>
+      <div><span>🇮🇶</span><b>Iraq</b><small lang="ar">العراق</small></div>
+      <div><span>🌍</span><b>And many more</b><small>everyone is welcome</small></div>
+    </div>
+    <div class="grid2" style="margin-top:1.4rem">
+      <div class="card"><h3>🗣️ Arabic-speaking learners</h3><p>Help with the sounds Arabic speakers often find tricky (P and B, short vowels like "ship" and "sheep"), spelling, and writing English from left to right, plus IELTS and TOEFL for study and work in English-speaking countries.</p><p lang="ar" dir="rtl" style="font-size:1.05rem">دروس اللغة الإنجليزية للطلاب العرب: محادثة، IELTS، TOEFL، وإنجليزية الأعمال. الجميع مرحّب بهم.</p></div>
+      <div class="card"><h3>🤝 Everyone is welcome</h3><p>Children and adults, beginners and advanced learners, students, professionals and families, from any country, culture or faith. Lessons adapt to your first language, your goals and your schedule, in your time zone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="wrap">
+    <div class="head"><span class="k">Meet your teacher · 先生の紹介</span><h2>Adeel Rahman</h2></div>
+    <div class="gal">
+      <picture><source srcset="../coach/assets/lights-1.webp" type="image/webp"><img src="../coach/assets/lights-1.jpg" alt="Adeel Rahman" loading="lazy"></picture>
+      <picture><source srcset="../assets/adeel-closing.webp" type="image/webp"><img src="../assets/adeel-closing.jpg" alt="Adeel Rahman" loading="lazy"></picture>
+      <picture><source srcset="../coach/assets/take-3.webp" type="image/webp"><img src="../coach/assets/take-3.jpg" alt="Adeel Rahman" loading="lazy"></picture>
+      <picture><source srcset="../coach/assets/lights-2.webp" type="image/webp"><img src="../coach/assets/lights-2.jpg" alt="Adeel Rahman" loading="lazy"></picture>
+      <picture><source srcset="../coach/assets/take-2.webp" type="image/webp"><img src="../coach/assets/take-2.jpg" alt="Adeel Rahman" loading="lazy"></picture>
+      <picture><source srcset="../coach/assets/lobby-2.webp" type="image/webp"><img src="../coach/assets/lobby-2.jpg" alt="Adeel Rahman" loading="lazy"></picture>
     </div>
   </div>
 </section>
@@ -252,6 +291,7 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
   <div class="wrap" style="max-width:820px">
     <div class="head"><span class="k">FAQ · よくある質問</span><h2>Questions</h2></div>
     <details><summary>What is your background? / 経歴は？</summary><p>I'm Canadian-born and a native English speaker, with an English degree from the University of Waterloo in Ontario, Canada. Years of experience: ∞.</p></details>
+    <details><summary>Do you only teach Japanese students? / 日本人以外も受講できますか？</summary><p>No. I specialize in Japanese learners, and I also have experience teaching students from Egypt, Saudi Arabia, the UAE, Syria, Lebanon, Iraq and many more countries. People of all backgrounds are welcome.</p></details>
     <details><summary>Do you speak Japanese? / 日本語は話せますか？</summary><p>Lessons are taught in English, with Japanese key words and notes for beginners so you always understand the task.</p></details>
     <details><summary>Can my child take lessons? / 子どもも受講できますか？</summary><p>Yes. Kids' lessons use phonics, songs, games and picture books, and parents get a short progress note.</p></details>
     <details><summary>Which tests do you prepare for? / どの試験に対応していますか？</summary><p>Eiken (all grades, including the interview), TOEIC L&amp;R and S&amp;W, TOEFL iBT, IELTS, and university entrance-exam English.</p></details>
