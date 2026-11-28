@@ -53,14 +53,19 @@
   document.head.appendChild(css);
 
   (function () {   // Google Analytics 4 on every page, plus the actions that matter as events
-    var GA = ((window.COACH && window.COACH.googleAnalytics) || "").trim();
-    if (!/^G-[A-Z0-9]{4,}$/i.test(GA) || window.__gaOn) return; window.__gaOn = 1;
+    var C = window.COACH || {}, GA = (C.googleAnalytics || "").trim(), GTM = (C.googleTagManager || "").trim();
+    var hasGA = /^G-[A-Z0-9]{4,}$/i.test(GA), hasGTM = /^GTM-[A-Z0-9]{4,}$/i.test(GTM);
+    if ((!hasGA && !hasGTM) || window.__gaOn) return; window.__gaOn = 1;
     if (/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent || "")) return;
-    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA); document.head.appendChild(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
     var owner = false; try { owner = localStorage.getItem("coach-owner") === "1"; } catch (e) {}
-    gtag("js", new Date()); gtag("config", GA, { anonymize_ip: true, traffic_type: owner ? "internal" : undefined });
-    function ev(name, p) { try { gtag("event", name, p || {}); } catch (e) {} }
+    function load(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
+    if (hasGTM) {   // Google Tag Manager: tags (Google Analytics etc.) are set up at tagmanager.google.com
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js", traffic_type: owner ? "internal" : "visitor", page_section: (location.pathname.match(/\/(actor|realtor|mangoes|saleem|stats)\//) || [0, "coach"])[1] });
+      load("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM));
+    }
+    if (hasGA) { load("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA)); gtag("js", new Date()); gtag("config", GA, { anonymize_ip: true, traffic_type: owner ? "internal" : undefined }); }
+    function ev(name, p) { try { if (hasGA) gtag("event", name, p || {}); if (hasGTM) { var o = { event: name }; for (var k in (p || {})) o[k] = p[k]; window.dataLayer.push(o); } } catch (e) {} }
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href],button"); if (!a) return;
       var h = a.getAttribute("href") || "";

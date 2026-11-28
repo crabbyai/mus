@@ -28,5 +28,8 @@ window.COACH = {
 
   // Google Analytics 4: paste your Measurement ID here (looks like "G-ABC123XYZ").
   // analytics.google.com → Admin → Data streams → your website. Leave blank to keep it off.
-  googleAnalytics: ""
+  googleAnalytics: "",
+
+  // Google Tag Manager container (manages Google Analytics and other tags from tagmanager.google.com)
+  googleTagManager: "GTM-WTZCNTXN"
 };
