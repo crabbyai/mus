@@ -64,7 +64,7 @@ th,td{padding:.65rem .8rem;border-bottom:1px solid var(--line);text-align:left;v
 .steps div{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:2.2rem 1rem 1rem}
 .steps div::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:800}
 .flags{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.flags div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.15rem}.flags span{font-size:2.4rem;line-height:1}.flags small{color:var(--muted);font-size:.85rem}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gal picture{display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 18px 40px -24px rgba(15,26,46,.6)}.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gal picture:hover img{transform:scale(1.05)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gal--one{grid-template-columns:1fr!important;max-width:420px;margin:0 auto}.gal picture{display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 18px 40px -24px rgba(15,26,46,.6)}.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gal picture:hover img{transform:scale(1.05)}
 @media(max-width:700px){.flags{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr)}}
 .note{background:#fff7e6;border:1px solid #f0d9a8;border-radius:16px;padding:1rem 1.2rem;font-size:.92rem}
 .schools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -176,13 +176,8 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
 <section id="photos">
   <div class="wrap">
     <div class="head"><span class="k">Meet your teacher · 先生の紹介</span><h2>Adeel Rahman</h2></div>
-    <div class="gal">
-      <picture><source srcset="../coach/assets/lights-1.webp" type="image/webp"><img src="../coach/assets/lights-1.jpg" alt="Adeel Rahman" loading="lazy"></picture>
-      <picture><source srcset="../assets/adeel-closing.webp" type="image/webp"><img src="../assets/adeel-closing.jpg" alt="Adeel Rahman" loading="lazy"></picture>
+    <div class="gal gal--one">
       <picture><source srcset="../coach/assets/take-3.webp" type="image/webp"><img src="../coach/assets/take-3.jpg" alt="Adeel Rahman" loading="lazy"></picture>
-      <picture><source srcset="../coach/assets/lights-2.webp" type="image/webp"><img src="../coach/assets/lights-2.jpg" alt="Adeel Rahman" loading="lazy"></picture>
-      <picture><source srcset="../coach/assets/take-2.webp" type="image/webp"><img src="../coach/assets/take-2.jpg" alt="Adeel Rahman" loading="lazy"></picture>
-      <picture><source srcset="../coach/assets/lobby-2.webp" type="image/webp"><img src="../coach/assets/lobby-2.jpg" alt="Adeel Rahman" loading="lazy"></picture>
     </div>
   </div>
 </section>
