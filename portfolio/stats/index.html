@@ -96,8 +96,8 @@ h1 em{color:var(--gold)}
   <p class="note">Anonymous and public: no names or IP addresses are collected for these stats. Locations come from each visitor's time zone and language settings. Guests below chose to check in and make dua for Adeel; their public entries disappear after 72 hours.</p>
   <div id="app" hidden><p class="off">Loading…</p></div>
 </div>
-<script src="../coach/config.js?v=8"></script>
-<script src="../coach/lock.js?v=8"></script>
+<script src="../coach/config.js?v=9"></script>
+<script src="../coach/lock.js?v=9"></script>
 <script>
 coachLock(document.getElementById("app"), function () {
   document.getElementById("app").hidden = false;
@@ -189,6 +189,7 @@ coachLock(document.getElementById("app"), function () {
         '<div class="kpi"><b>' + (V.length ? (peak % 12 || 12) + (peak < 12 ? " am" : " pm") : "–") + '</b><span>Busiest hour (your time)</span></div>' +
         '<div class="kpi"><b>🤲 ' + totalPrayers + '</b><span>Prayers made for Adeel · all time</span></div>' +
       '</div>' +
+      '<div class="card full" style="border-color:rgba(110,180,255,.45)"><h2>📈 Google Analytics' + ((window.COACH && COACH.googleAnalytics) ? ' · ' + esc(COACH.googleAnalytics) : '') + '</h2>' + ((window.COACH && COACH.analyticsEmbed) ? '<iframe src="' + esc(COACH.analyticsEmbed) + '" title="Google Analytics report" style="width:100%;height:520px;border:0;border-radius:12px;background:#fff" loading="lazy" allowfullscreen></iframe>' : '') + '<p class="empty"><a href="https://analytics.google.com/analytics/web/#/realtime" target="_blank" rel="noopener">⚡ Realtime</a> · <a href="https://analytics.google.com/analytics/web/#/report-home" target="_blank" rel="noopener">📊 Reports</a> · <a href="https://analytics.google.com/analytics/web/#/explore" target="_blank" rel="noopener">🔍 Explore</a></p></div>' +
       '<div class="grid">' +
         '<div class="card full nowcard"><h2><span class="pulse"></span> Live right now · ' + live + (live === 1 ? " viewer" : " viewers") + '</h2>' + (live ? '<ul class="list">' + liveRows.map(function (v) { return "<li>" + who(v) + (DOING[v.x] ? ' <span class="doing">' + DOING[v.x] + "</span>" : ' <span class="doing">👀 browsing</span>') + "<em>online</em></li>"; }).join("") + "</ul>" : '<p class="empty">Nobody else is on the site this moment.</p>') + '</div>' +
         '<div class="card full"><h2>📅 Today\'s visitors · ' + tday + '</h2>' + (tday ? '<ul class="list">' + V.filter(function (v) { return v.t >= today0; }).sort(function (a, b) { return b.t - a.t; }).map(function (v) { return "<li>" + who(v) + (v.g ? " 🎮 played" : "") + (v.an ? " ✦ angel numbers" : "") + (v.ct ? " 💬 contacted" : "") + (v.rt ? ' <span class="tag">returning</span>' : ' <span class="tag">new</span>') + more(v) + " · " + dur(v.du || 0) + "<em>" + new Date(v.t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + "</em></li>"; }).join("") + "</ul>" : '<p class="empty">No visits yet today.</p>') + '</div>' +

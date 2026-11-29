@@ -30,6 +30,10 @@ window.COACH = {
   // analytics.google.com → Admin → Data streams → your website. Leave blank to keep it off.
   googleAnalytics: "G-6E166C3X52",
 
+  // Optional: a Looker Studio report of your Google Analytics, shown inside the unlocked panel.
+  // lookerstudio.google.com → create a report from Google Analytics → Share → Embed report → paste the embed URL here.
+  analyticsEmbed: "",
+
   // Google Tag Manager container (manages Google Analytics and other tags from tagmanager.google.com)
   googleTagManager: ""   // was GTM-WTZCNTXN; off so visits aren't counted twice now Analytics is connected directly
 };

@@ -18,7 +18,7 @@
   var DB = (cfg.databaseURL || "").replace(/\/+$/, "");
   var box = document.getElementById("liveNow");
   if (!DB || !window.fetch) return;
-  if (/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp\/|telegrambot|discordbot|embedly|pingdom|uptime/i.test(navigator.userAgent || "") || navigator.webdriver) return;   // robots and link previews aren't people   // with no #liveNow panel (other pages) it still records the visit
+  if (/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp\/|telegrambot|discordbot|embedly|pingdom|uptime/i.test(navigator.userAgent || "") || navigator.webdriver) var isBot = true;   // robots and link previews aren't counted (the lock still works for them)   // with no #liveNow panel (other pages) it still records the visit
 
   var TZ = { "Asia/Karachi": "PK", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dubai": "AE", "Asia/Riyadh": "SA", "Asia/Qatar": "QA", "Asia/Kuwait": "KW",
     "Asia/Bahrain": "BH", "Asia/Muscat": "OM", "Asia/Dhaka": "BD", "Asia/Jakarta": "ID", "Asia/Kuala_Lumpur": "MY", "Asia/Singapore": "SG", "Asia/Tehran": "IR",
@@ -103,6 +103,7 @@ function place(v) { var ci = v.ci || ""; return ci ? ci + (v.rg && v.rg !== ci ?
     if (k) { clicks[k] = (clicks[k] || 0) + 1; visit(); }
   }, true);
   function visit() {
+    if (isBot) return;
     var a2 = activity(); if (a2 === "game") seen.g = 1; if (a2 === "angel") seen.an = 1; if (a2 === "contact") seen.ct = 1;
     onScroll();
     var body = { c: cc, z: zone, ci: geo.ci || "", rg: geo.rg || "", isp: geo.isp || "", o: owner ? 1 : 0, d: dev, a: app, os: osName, br: brName, r: refHost.slice(0, 40), lg: (navigator.language || "").slice(0, 8), sw: screen.width || 0, rt: returning ? 1 : 0, p: pid,
@@ -113,6 +114,7 @@ function place(v) { var ci = v.ci || ""; return ci ? ci + (v.rg && v.rg !== ci ?
     fetch(DB + "/visits/" + id + ".json", { method: visitSent ? "PATCH" : "PUT", body: JSON.stringify(body), keepalive: true }).catch(function () {}); visitSent = true;
   }
   function report() {
+    if (isBot) return;
     visit();
     if (document.hidden) return;
     fetch(DB + "/presence/" + pid + ".json", { method: "PUT", body: JSON.stringify({ vid: id, c: cc, z: zone, ci: geo.ci || "", rg: geo.rg || "", isp: geo.isp || "", o: owner ? 1 : 0, d: dev, a: app, os: osName, br: brName, r: refHost.slice(0, 40), x: activity(), t: { ".sv": "timestamp" } }) })
@@ -149,7 +151,11 @@ function place(v) { var ci = v.ci || ""; return ci ? ci + (v.rg && v.rg !== ci ?
       var uniq = function (arr) { var o = {}; arr.forEach(function (v) { o[v.p || ("t" + v.t)] = 1; }); return Object.keys(o).length; };
       var day = { d3: uniq(V), n: uniq(V1), countries: Object.keys(ctry).length, avg: V1.length ? V1.reduce(function (a2, v) { return a2 + Math.min(v.du || 0, 3600); }, 0) / V1.length : 0, peak: Math.max.apply(null, mins), pk: uniq(V1.filter(function (v) { return v.c === "PK"; })) };
       render(live, by, last3, acts, mins, hrs, now, day);
-    }).catch(function () {});
+    }).catch(function () {
+      if (!open) return;
+      box.hidden = false;
+      box.innerHTML = '<div class="lv__mid"><div class="lv__head"><span class="lv__badge"><span class="live__dot"></span>LIVE</span><span>Couldn\'t reach the visitor database right now. Retrying…</span></div><span class="live__where">If this keeps happening, check the Firebase rules in HOSTING.md.</span></div>' + gaCard();
+    });
   }
   function ago(ms) { var m = Math.round(ms / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " h ago"; }
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -177,7 +183,7 @@ function place(v) { var ci = v.ci || ""; return ci ? ci + (v.rg && v.rg !== ci ?
   var DEV = { phone: "📱 Phone", tablet: "📱 Tablet", computer: "💻 Computer" };
   function render(live, by, recent, acts, mins, hrs, now, day) {
     day = day || {};
-    if (!live.length && !recent.length && !hrs.some(Boolean)) { box.hidden = true; return; }
+    if (!live.length && !recent.length && !hrs.some(Boolean) && !open) { box.hidden = true; return; }
     var top = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).slice(0, 5);
     acts = acts || {}; var doing = [acts.game ? "🎮 " + acts.game + " playing the game" : "", acts.contact ? "💬 " + acts.contact + " on WhatsApp or the contact form" : "", acts.angel ? "✦ " + acts.angel + " exploring angel numbers" : ""].filter(Boolean);
     var n = live.length;
@@ -198,13 +204,19 @@ function place(v) { var ci = v.ci || ""; return ci ? ci + (v.rg && v.rg !== ci ?
             '<span class="lv__l3m">' + [({ phone: "📱", tablet: "📱", computer: "💻" }[v.d] || ""), v.a ? "via " + esc(v.a) : "", "⏱ " + dur(r.du), r.n > 1 ? r.n + " visits" : "", r.g ? "🎮" : "", r.an ? "✦" : "", r.ct ? "💬" : ""].filter(Boolean).join(" · ") + "</span>" +
             "<em>" + (r.live ? "online now" : ago(now - v.t)) + "</em></li>"; }).join("") + "</ul></div>" : "") +
         '<span class="live__links"><a href="stats/">📊 Live stats</a><a href="stats/#guest">🤲 Make dua for Adeel</a><a href="mangoes/ping.html" data-pingok>🥭 Mango list</a></span></div>' +
-      '<div class="lv__side">' + bars24(hrs, now) + "</div>";
+      '<div class="lv__side">' + bars24(hrs, now) + "</div>" + gaCard();
     box.hidden = false;
   }
 
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-pingok]")) { try { sessionStorage.setItem("ping-ok", String(Date.now())); } catch (er) {} } });   // already unlocked here, so skip the second passcode
+  function gaCard() {
+    var C = window.COACH || {}, ga = C.googleAnalytics || "", embed = C.analyticsEmbed || "";
+    return '<div class="lv__ga"><b>📈 Google Analytics' + (ga ? " · " + esc(ga) : "") + "</b>" +
+      (embed ? '<iframe src="' + esc(embed) + '" title="Google Analytics report" loading="lazy" allowfullscreen></iframe>' : "") +
+      '<span class="lv__galinks"><a href="https://analytics.google.com/analytics/web/#/realtime" target="_blank" rel="noopener">⚡ Realtime</a><a href="https://analytics.google.com/analytics/web/#/report-home" target="_blank" rel="noopener">📊 Reports</a><a href="https://analytics.google.com/analytics/web/#/explore" target="_blank" rel="noopener">🔍 Explore</a>' + (embed ? "" : '<a href="https://lookerstudio.google.com/" target="_blank" rel="noopener">🖥️ Make a dashboard</a>') + "</span></div>";
+  }
   var open = false;   // the panel stays behind the passcode lock until unlocked
-  function start() { try { owner = localStorage.getItem("coach-owner") === "1"; } catch (e) {} report(); open = true; box.innerHTML = '<div class="lv__mid"><div class="lv__head"><span class="lv__badge"><span class="live__dot"></span>LIVE</span><span>Loading live visitors…</span></div></div>'; box.hidden = false; refresh(); setTimeout(refresh, 1200); timer = setInterval(refresh, 10000); }
+  function start() { try { owner = localStorage.getItem("coach-owner") === "1"; } catch (e) {} report(); open = true; box.innerHTML = '<div class="lv__mid"><div class="lv__head"><span class="lv__badge"><span class="live__dot"></span>LIVE</span><span>Loading live visitors…</span></div></div>' + gaCard(); box.hidden = false; refresh(); setTimeout(refresh, 1200); timer = setInterval(refresh, 10000); }
   report();
   beat = setInterval(report, 25000);
   if (box && window.coachLock) window.coachLock(box, start);
