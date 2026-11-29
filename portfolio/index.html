@@ -1190,6 +1190,18 @@ html{scroll-padding-top:70px}
 .lv__ga b{font:800 .72rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fd2ff}
 .lv__ga iframe{width:100%;height:420px;border:0;border-radius:10px;background:#fff}
 .lv__galinks{display:flex;flex-wrap:wrap;gap:.4rem}.lv__galinks a{padding:.35rem .8rem;border-radius:999px;background:rgba(110,180,255,.15);border:1px solid rgba(110,180,255,.45);color:#d8ecff!important;font:700 .78rem system-ui,sans-serif;text-decoration:none}
+
+/* 3D game full screen */
+.g3--full{position:fixed!important;inset:0!important;z-index:5000!important;border-radius:0!important;border:0!important;width:100vw;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.g3--full .g3__head,.g3--full .g3__keys{display:none}
+.g3--full .g3__stage{flex:1;aspect-ratio:auto!important;height:100%}
+.g3-lock,.g3-lock body{overflow:hidden!important}
+.g3__fsx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid rgba(232,200,126,.7);background:rgba(0,0,0,.6);color:#fff;font-size:1.2rem;cursor:pointer;display:none}
+.g3--full .g3__fsx{display:block}
+.g3__fsh{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:25;padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(232,200,126,.7);background:rgba(0,0,0,.55);color:#ffe7a3;font:800 .85rem system-ui,sans-serif;cursor:pointer;animation:fshP 1.6s ease-in-out infinite alternate}
+.g3--full .g3__fsh{display:none}
+@keyframes fshP{to{box-shadow:0 0 16px rgba(232,200,126,.7)}}
+.g3-lock .wab,.g3-lock .tsb-fab,.g3-lock .sitebar,.g3-lock .arv,.g3-lock .sprog{display:none!important}
 .g3__flash{position:absolute;inset:0;z-index:2;pointer-events:none;background:#eaf4ff;opacity:0}
 .g3__flash.on{animation:g3flash .8s steps(1) forwards}
 @keyframes g3flash{0%{opacity:.95}8%{opacity:.05}16%{opacity:.85}26%{opacity:.1}36%{opacity:.7}50%{opacity:0}62%{opacity:.45}74%{opacity:0}84%{opacity:.25}100%{opacity:0}}
@@ -1984,10 +1996,42 @@ html{scroll-padding-top:70px}
 <script>
 (function () {
   var box = document.getElementById("g3"); if (!box) return;
-  var go = function () { import("./coach/game3d.js?v=46").then(function (m) { box.classList.add("ready"); m.start(box); }).catch(function () { box.classList.add("g3--nogl"); }); };
+  var go = function () { import("./coach/game3d.js?v=47").then(function (m) { box.classList.add("ready"); m.start(box); }).catch(function () { box.classList.add("g3--nogl"); }); };
   if (!("IntersectionObserver" in window)) { go(); return; }
   var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "300px" });
   io.observe(box);
+})();
+</script>
+<script>
+/* Scorpion Street 3D: tap the game to play full screen (✕ or Esc to leave) */
+(function () {
+  var box = document.getElementById("g3"); if (!box) return;
+  var stage = box.querySelector(".g3__stage");
+  var x = document.createElement("button"); x.type = "button"; x.className = "g3__fsx"; x.setAttribute("aria-label", "Exit full screen"); x.textContent = "✕";
+  var hint = document.createElement("button"); hint.type = "button"; hint.className = "g3__fsh"; hint.innerHTML = "⛶ Tap to play full screen";
+  stage.appendChild(x); stage.appendChild(hint);
+  function nudge() { [50, 250, 600].forEach(function (t) { setTimeout(function () { window.dispatchEvent(new Event("resize")); }, t); }); }
+  function isFull() { return box.classList.contains("g3--full"); }
+  function enter() {
+    if (isFull()) return;
+    box.classList.add("g3--full"); document.documentElement.classList.add("g3-lock");
+    var rq = box.requestFullscreen || box.webkitRequestFullscreen;
+    if (rq) { try { var r = rq.call(box); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+    try { screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(function () {}); } catch (e) {}
+    nudge();
+  }
+  function exit() {
+    if (!isFull()) return;
+    box.classList.remove("g3--full"); document.documentElement.classList.remove("g3-lock");
+    if (document.fullscreenElement || document.webkitFullscreenElement) { var ex = document.exitFullscreen || document.webkitExitFullscreen; try { ex && ex.call(document); } catch (e) {} }
+    nudge();
+  }
+  stage.addEventListener("pointerdown", function (e) { if (e.target === x) return; if (!isFull() && !e.target.closest(".g3__sound")) enter(); }, true);
+  x.addEventListener("click", function (e) { e.stopPropagation(); exit(); });
+  hint.addEventListener("click", enter);
+  document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && isFull()) exit(); });
+  document.addEventListener("webkitfullscreenchange", function () { if (!document.webkitFullscreenElement && isFull()) exit(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isFull()) exit(); });
 })();
 </script>
 

@@ -24,6 +24,7 @@ const TX = {
   ko: { gcName: "쌍둥이-게자리", prayB: "기도", rage: "⚡⚡ 게가 에너지 드링크 두 캔을 들이켜고 분노한다! 모든 것을 부순다… 심판의 날이 다가온다.", wrath: "알라의 진노를 두려워하라. 그분은 알왈리, 믿는 자들의 보호자이시며 그 시간은 오직 그분만이 아신다.", dhikr: "📿 게가 디크르를 시작한다: 알라의 99가지 이름", subhan: "수브하날라! سُبْحَانَ اللّٰه", ayah: "“너희는 거의 감사하지 않는구나.” (67:23)", grateful: "감사하렴, 작은 전갈아 🦂🤲", cookB: "요리", cleanB: "청소", buildB: "🏠 아딜 명의로 집 짓기", giftB: "선물", flirtB: "플러팅", you: "나", pinch: "집게", poisonB: "독", repent: "회개", pgrab: "🦀 게가 네 독침을 움켜잡는다!", pthrow: "…그리고 멀리 던져 버린다!", psick: "☠️ 스스로 중독됐다! 매초 −34. 🤲 회개를 눌러!", pdead: "☠️ 자기 독에 쓰러졌다…", prep: "🤲 아스타그피룰라. 회개가 받아들여졌다: 독이 멈추고 장미와 망고가 자란다 🌹🥭", prun: "🌹🥭 여인들이 장미와 망고를 들고 게에게 미친 듯이 달려간다!", lounge: "🥭 여인들이 게 옆에 누워 부채질하고, 망고를 먹이고, 게 다리를 마사지한다", care: "🎁 전갈을 위한 구호품: 코롱과 향수!", nothing: "…아무 일도 일어나지 않는다. 😳 더 큰 망신.", comfort: "이 망신을 걱정하지 마라. 네 잘못을 깨닫는다면 알라께서 Adeel Ahmed Rahman의 평안(sukoon)으로 보상하실 것이다.", armed: "🔫 여인들이 저택에서 총을 들고 전갈에게 사격을 퍼붓는다!", drink: "⚡ 에너지 드링크! 게가 먼저 낚아챈다: 더 빠르고, 강하고, 부유하고, 성공적으로!", squad: "💪 더 많은 여인들이 와서 헬스장에 갔다가 게를 섬기러 돌아온다", heat: "망신", soil: "🌱 검은 길이 비옥한 흙으로 변한다… 차운사 망고가 자란다 🥭", feed: "🥭 여인들이 차운사 망고를 따서 싸우는 게에게 먹인다", eagle: "🦅 거대한 독수리가 천둥과 함께 내려온다! ⚡", buraq: "✨ 부라크가 밤하늘을 가로지른다", defend: "🛡️ 게가 기도하는 아내들을 지킨다", qibla: "그녀들은 카바를 향해 기도한다 🕋", crossfire: "교전에 휘말려…", inna: "인나 릴라히 와 인나 일라이히 라지운: 우리는 알라께 속하며 그분께로 돌아갑니다 (2:156)", beg: ["저를 아내로 삼아 주세요! 💍", "저를 골라 주세요, 게 왕자님! 🙏", "이제 존중할게요! 👸", "제발요, 빌게요! 💍"], prince: '게 왕자', princess: '미래의 공주', princessSub: '게를 존중하는 법을 배우면', mudhil: '낮추시는 분', ghani: '부유하신 분', ringT: '12라크 결혼반지', hammer: '🔨 정의의 망치', justice: '정의', miss: 'MISS', sliced: '베였다! 🔪', knives: '게를 위해 쌍칼이 떨어진다 🔪🔪', push: '✨ 게의 마법: 밀려났다!', pull: '✨ 게의 마법: 끌려갔다!', sur: '“나팔이 불리리라…” (39:68)', moon: '“그 시간이 다가왔고 달이 갈라졌다.” (54:1)', round: "라운드", hp: "게", wealth: "게의 재산", mansion: "저택", start: "탭하거나 키를 눌러 시작", nice: "좋은 시도였어요 😏", niceSub: "게는 더 강하고 부유해졌고, 저택도 커졌습니다.", hit: "쏘기!", back: "게의 반격!", blood: "블러드 문 🐺 아우우…", sound: "소리", sting: "쏘기", lvl: "레벨", lh: "لا حول ولا قوة إلا بالله" }
 };
 
+const PACE = 1.8;   // game events happen this much less often (1 = original speed)
 export function start(root) {
   const tx = () => TX[(document.documentElement.lang || "en").slice(0, 2)] || TX.en;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -411,13 +412,13 @@ export function start(root) {
   knives.forEach(k => { k.visible = false; scene.add(k); });
   const slash = new THREE.Mesh(new THREE.RingGeometry(2.2, 2.6, 40, 1, 0, Math.PI * 0.9), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
   scene.add(slash);
-  const dual = { phase: "idle", t: 0, next: 16 + Math.random() * 10, hitCool: 0 };   // idle, falling, wield
+  const dual = { phase: "idle", t: 0, next: (16 + Math.random() * 10) * PACE, hitCool: 0 };   // idle, falling, wield
 
   /* ---------- crab magic ---------- */
   const runeTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); g.strokeStyle = "rgba(200,120,255,1)"; g.lineWidth = 6; g.shadowColor = "#b04dff"; g.shadowBlur = 18; g.beginPath(); g.arc(128, 128, 110, 0, 6.28); g.stroke(); g.beginPath(); g.arc(128, 128, 80, 0, 6.28); g.stroke(); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; g.beginPath(); g.moveTo(128 + Math.cos(a) * 110, 128 + Math.sin(a) * 110); g.lineTo(128 + Math.cos(a + 2.09) * 110, 128 + Math.sin(a + 2.09) * 110); g.stroke(); } return new THREE.CanvasTexture(c); })();
   const rune = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: runeTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); rune.rotation.x = -Math.PI / 2; rune.position.y = 0.06; scene.add(rune);
   const magicLight = new THREE.PointLight(0xb04dff, 0, 30, 1.6); scene.add(magicLight);
-  const magic = { t: 0, next: 12 + Math.random() * 8, mode: null };
+  const magic = { t: 0, next: (12 + Math.random() * 8) * PACE, mode: null };
 
   /* ---------- Qiyamah: the Trumpet (Sur) and the moon splitting ---------- */
   const sur = new THREE.Group();
@@ -466,9 +467,9 @@ export function start(root) {
     buraq.userData.trail = Array.from({ length: 7 }, (_, k) => { const t = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("rgba(255,240,200,0.7)", "rgba(255,240,200,0)"), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, opacity: 0.8 - k * 0.1 })); t.scale.setScalar(6 - k * 0.6); scene.add(t); t.visible = false; return t; });
   }
   buraq.scale.setScalar(2.4); buraq.visible = false; scene.add(buraq);
-  const flight = { on: false, t: 0, next: 30 + Math.random() * 25, dir: 1 };
-  const split = { on: false, t: 0, next: 38 + Math.random() * 20 };
-  const qiy = { t: 0, next: 55 + Math.random() * 20, on: false };
+  const flight = { on: false, t: 0, next: (30 + Math.random() * 25) * PACE, dir: 1 };
+  const split = { on: false, t: 0, next: (38 + Math.random() * 20) * PACE };
+  const qiy = { t: 0, next: (55 + Math.random() * 20) * PACE, on: false };
   function trumpet() {
     if (!soundOn || !ac) return;
     const t0 = ac.currentTime + 0.1, o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
@@ -628,7 +629,7 @@ export function start(root) {
   hammer.position.set(0, 1.4, 0.4); hammer.visible = false; crab.add(hammer);
   const quake = new THREE.Mesh(new THREE.RingGeometry(1, 1.5, 64), new THREE.MeshBasicMaterial({ color: 0xffd77a, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
   quake.rotation.x = -Math.PI / 2; quake.position.y = 0.08; scene.add(quake);
-  const ham = { phase: "idle", t: 0, next: 28 + Math.random() * 12, fly: 0, vy: 0, qt: 0 };
+  const ham = { phase: "idle", t: 0, next: (28 + Math.random() * 12) * PACE, fly: 0, vy: 0, qt: 0 };
 
   /* ---------- fireflies ---------- */
   const FF = small ? 60 : 130, ffPos = new Float32Array(FF * 3), ffSeed = [];
@@ -709,8 +710,8 @@ export function start(root) {
     kaaba.userData.mats = [kMat, kGold, glow.material];
   }
   kaaba.position.copy(toSky(-25, 8, 230)); kaaba.position.y -= 12; kaaba.scale.setScalar(2.2); kaaba.lookAt(0, kaaba.position.y, 0); kaaba.rotateY(-0.6); kaaba.visible = false; scene.add(kaaba);
-  const shop = { t: 55 + Math.random() * 20, level: 0 };
-  const pray = { on: false, t: 0, next: 22 + Math.random() * 12, k: 0 };
+  const shop = { t: (55 + Math.random() * 20) * PACE, level: 0 };
+  const pray = { on: false, t: 0, next: (22 + Math.random() * 12) * PACE, k: 0 };
   // prayer timeline (seconds): stand, bow (ruku), stand, prostrate (sujud), sit, prostrate, sit and salam
   function pose(t) { return t < 3 ? [0, 0] : t < 5.5 ? [1.35, 0] : t < 6.5 ? [0, 0] : t < 9 ? [1.95, 1] : t < 10 ? [0.15, 0.7] : t < 12.5 ? [1.95, 1] : [0.15, 0.7]; }
 
@@ -728,7 +729,7 @@ export function start(root) {
     g.fillStyle = "#c2185b"; g.textAlign = "center"; L.forEach((l2, k) => g.fillText(l2, 360, 66 + k * 54));
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); sp.scale.set(10.5, 4.4, 1); sp.material.color.setScalar(0.78); return sp;
   }
-  const jaan = { t: 9 + Math.random() * 6, phase: 0, who: null, ask: null, rep: null };
+  const jaan = { t: (9 + Math.random() * 6) * PACE, phase: 0, who: null, ask: null, rep: null };
   function jaanBubble(text) { const sp = bubble(text); sp.scale.multiplyScalar(0.85); return sp; }
   function spawnBeggars() {
     [-1, 1].forEach((sd, k) => {
@@ -820,7 +821,7 @@ export function start(root) {
   }
 
   /* ---------- the carpet flip, and the pind (village) that appears with it ---------- */
-  const flip = { t: 0, next: 35 + Math.random() * 20, state: 0, anim: 0, from: 0, sadqa: -1 };
+  const flip = { t: 0, next: (35 + Math.random() * 20) * PACE, state: 0, anim: 0, from: 0, sadqa: -1 };
   const pind = new THREE.Group(); pind.visible = false; scene.add(pind);
   const mud = new THREE.MeshStandardMaterial({ color: 0xa8774a, roughness: 1 }), thatch = new THREE.MeshStandardMaterial({ color: 0xd8b25a, roughness: 1 }), wood = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.9 }), rope = new THREE.MeshStandardMaterial({ color: 0xe8d6a8, roughness: 1 }), clay = new THREE.MeshStandardMaterial({ color: 0xb4582c, roughness: 0.8 }), iron = new THREE.MeshStandardMaterial({ color: 0x3a6a5a, metalness: 0.6, roughness: 0.5 });
   function hut(x, z, r) { const g = new THREE.Group(); const w = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.2, 2.6), mud); w.position.y = 1.1; g.add(w); const roof = new THREE.Mesh(new THREE.ConeGeometry(2.6, 1.6, 4), thatch); roof.position.y = 3; roof.rotation.y = Math.PI / 4; g.add(roof); const door = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.4, 0.05), wood); door.position.set(0, 0.7, 1.31); g.add(door); g.position.set(x, 0, z); g.rotation.y = r; pind.add(g); }
@@ -917,8 +918,8 @@ export function start(root) {
   const bolts = [0, 1, 2, 3, 4].map(() => { const g = new THREE.Group(); scene.add(g); return g; });
   const flashLight = new THREE.PointLight(0xcfe6ff, 0, 400, 1.2); flashLight.position.set(0, 60, -20); scene.add(flashLight);
   const flashEl = document.createElement("div"); flashEl.className = "g3__flash"; root.appendChild(flashEl);
-  const storm = { t: 9 + Math.random() * 8 };
-  const eg = { on: false, t: 0, next: 12 + Math.random() * 8, strike: 0, side: 1 };
+  const storm = { t: (9 + Math.random() * 8) * PACE };
+  const eg = { on: false, t: 0, next: (12 + Math.random() * 8) * PACE, strike: 0, side: 1 };
   function lightning() {
     bolts.forEach((grp, k) => { grp.children.forEach(m => m.geometry.dispose()); grp.clear();
       if (k >= (small ? 3 : 5)) return;
@@ -1070,7 +1071,7 @@ export function start(root) {
   }
   const gals = [], galCap = small ? 6 : 10;
   function addGals(n) { for (let k = 0; k < n && gals.length < galCap; k++) gals.push(makeGal(gals.length)); }
-  const armed = { on: false, t: 0, next: 30 + Math.random() * 15 };
+  const armed = { on: false, t: 0, next: (30 + Math.random() * 15) * PACE };
   const tracerPool = Array.from({ length: 12 }, () => { const l = new THREE.Line(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3)), new THREE.LineBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0 })); l.frustumCulled = false; scene.add(l); return l; }); let tracerI = 0;
   const heat = { v: 0 };
   // shared armed behaviour for every woman: run to the mansion, grab a gun, take a post, open fire
@@ -1108,7 +1109,7 @@ export function start(root) {
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("rgba(255,210,60,0.9)", "rgba(255,210,60,0)"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.setScalar(2.6); can.add(glow);
   }
   can.scale.setScalar(1.6); can.visible = false; scene.add(can);
-  const drink = { phase: "idle", t: 0, next: 18 + Math.random() * 10 };
+  const drink = { phase: "idle", t: 0, next: (18 + Math.random() * 10) * PACE };
 
   /* ---------- care packages for the scorpion: cologne and perfume (they do nothing) ---------- */
   const care = new THREE.Group(); {
@@ -1120,8 +1121,8 @@ export function start(root) {
   care.visible = false; scene.add(care);
   const bottles = [0x8a3fd0, 0xff6fb4].map((c, k) => { const g = new THREE.Group(); const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.6, 12), new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.05, transparent: true, opacity: 0.75, clearcoat: 1 })); g.add(glass); const capB = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.2, 10), goldMat); capB.position.y = 0.4; g.add(capB); g.visible = false; scene.add(g); return g; });
   const mistS = Array.from({ length: 10 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("rgba(255,170,230,0.7)", "rgba(255,170,230,0)"), transparent: true, depthWrite: false, opacity: 0 })); scene.add(m); return m; });
-  const pkg = { phase: "idle", t: 0, next: 24 + Math.random() * 12 };
-  const tauntEl = { t: 12 + Math.random() * 8 };
+  const pkg = { phase: "idle", t: 0, next: (24 + Math.random() * 12) * PACE };
+  const tauntEl = { t: (12 + Math.random() * 8) * PACE };
   function taunt() { const el = document.createElement("div"); el.className = "g3__taunt"; el.textContent = Math.random() < 0.5 ? "TOUCH ME" : "KILL ME";
     el.style.left = (12 + Math.random() * 76) + "%"; el.style.top = (22 + Math.random() * 50) + "%"; el.style.setProperty("--r", ((Math.random() - 0.5) * 16).toFixed(1) + "deg"); root.appendChild(el); setTimeout(() => el.remove(), 1700); }
 
@@ -1178,14 +1179,14 @@ export function start(root) {
     const chute2 = new THREE.Mesh(new THREE.SphereGeometry(1.8, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xff2fa0, side: THREE.DoubleSide, roughness: 0.7 })); chute2.position.y = 3.4; book.add(chute2); book.userData.chute = chute2;
     const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("rgba(255,120,220,0.8)", "rgba(255,120,220,0)"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.setScalar(4); book.add(gl); }
   book.visible = false; scene.add(book);
-  const man = { phase: "idle", t: 0, next: 50 + Math.random() * 20 };
+  const man = { phase: "idle", t: 0, next: (50 + Math.random() * 20) * PACE };
   const MANUAL_TEXT = "REPENT TO ALLAH NOW FOR HOW YOU TREATED THE CRAB AND RESPECT AND BE NICE TO THE CRAB AND BE FAIR OR ALLAH WILL NOT BE FAIR TO YOU AMEEN";
   function openManual() {
     const ov = document.createElement("div"); ov.className = "g3__manual"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Manual 666");
     const cov = manualCover(360, 480); cov.className = "g3__mcover";
     ov.innerHTML = '<div class="g3__mbook"><div class="g3__mpage"><small>MANUAL 666 · PAGE 1</small><p>' + MANUAL_TEXT + '</p><b lang="ar">آمين</b><button type="button">🤲 Ameen</button></div></div>';
     ov.querySelector(".g3__mbook").prepend(cov); root.appendChild(ov);
-    const close = () => { ov.remove(); st.playing = true; man.phase = "idle"; man.next = 70 + Math.random() * 30; };
+    const close = () => { ov.remove(); st.playing = true; man.phase = "idle"; man.next = (70 + Math.random() * 30) * PACE; };
     ov.querySelector("button").addEventListener("click", close); setTimeout(() => { if (ov.isConnected) close(); }, 12000);
   }
 
@@ -1260,7 +1261,7 @@ export function start(root) {
     roses.splice(0).forEach(r => scene.remove(r)); petals.forEach((o, i) => { if (o.on && o.p.y <= 0.05) { o.on = false; petalPool.setMatrixAt(i, hide); } }); petalPool.instanceMatrix.needsUpdate = true;
   }
   // houses built in Adeel's name along the road
-  const houses = [], buildBtn = { t: 25 + Math.random() * 15, on: false };
+  const houses = [], buildBtn = { t: (25 + Math.random() * 15) * PACE, on: false };
   function houseSign() { const c = document.createElement("canvas"); c.width = 512; c.height = 128; const g = c.getContext("2d"); g.fillStyle = "#1b1206"; g.fillRect(0, 0, 512, 128); g.strokeStyle = "#e8c87e"; g.lineWidth = 8; g.strokeRect(4, 4, 504, 120); g.fillStyle = "#ffe7a3"; g.textAlign = "center"; g.font = "bold 40px Georgia, serif"; g.fillText("ADEEL AHMED RAHMAN", 256, 60); g.font = "600 26px Georgia, serif"; g.fillText("🏠 his house · his name", 256, 100); return new THREE.CanvasTexture(c); }
   const houseSignTex = houseSign();
   function doBuild() { begin(); if (houses.length >= 8) { houses[0].userData.t = 0; houses.push(houses.shift()); }
@@ -1273,7 +1274,7 @@ export function start(root) {
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.7), new THREE.MeshBasicMaterial({ map: houseSignTex })); sg.position.set(0, 2.45, 1.33); h.add(sg);
     h.position.set(side * 8.6, 0, z); h.rotation.y = -side * Math.PI / 2; h.scale.set(1, 0.001, 1); h.userData.t = 0; shadowy(h); scene.add(h); if (houses.length < 8) houses.push(h); else houses[houses.length - 1] = h;
     say("🏠 A house for Adeel Ahmed Rahman, in his name!", "", 2400); scorpSay("🏠 This house is yours, Adeel Ahmed Rahman. Built in your name! 🔑"); st.shake = 0.3;
-    buildBtn.on = false; buildBtn.t = 35 + Math.random() * 20; if (hud.build) hud.build.classList.remove("on"); }
+    buildBtn.on = false; buildBtn.t = (35 + Math.random() * 20) * PACE; if (hud.build) hud.build.classList.remove("on"); }
 
   /* ---------- a lion stares at everything, a tiger eats the lion, the crab eats the tiger ---------- */
   function bigCat(tiger) {
@@ -1323,14 +1324,14 @@ export function start(root) {
     g.userData = { head, legs }; g.scale.setScalar(1.35); shadowy(g); g.visible = false; scene.add(g); return g;
   }
   const lion = bigCat(false), tiger = bigCat(true);
-  const wild = { phase: "idle", t: 0, next: 30 + Math.random() * 15 };
+  const wild = { phase: "idle", t: 0, next: (30 + Math.random() * 15) * PACE };
   function walkCat(cat, to, speed, dt) { const d = tmpV3.copy(to).sub(cat.position); d.y = 0; const dist = d.length(); if (dist > 0.2) { d.normalize(); cat.position.addScaledVector(d, Math.min(dist, dt * speed)); cat.rotation.y = Math.atan2(-d.z, d.x); }
     cat.userData.legs.forEach((l, k) => l.rotation.z = dist > 0.2 ? Math.sin(time * speed * 1.6 + (k % 2) * Math.PI + (k < 2 ? 0 : Math.PI / 2)) * 0.45 : 0); return dist <= 0.2; }
   let chompT = 0;
 
   /* ---------- the crab's dhikr: all 99 Names of Allah, each with an effect on the scorpion ---------- */
   const NAMES = [["Ar-Rahman", "الرَّحْمَٰن", "heal"], ["Ar-Rahim", "الرَّحِيم", "heal"], ["Al-Malik", "الْمَلِك", "gold"], ["Al-Quddus", "الْقُدُّوس", "light"], ["As-Salam", "السَّلَام", "heal"], ["Al-Mu'min", "الْمُؤْمِن", "heal"], ["Al-Muhaymin", "الْمُهَيْمِن", "calm"], ["Al-'Aziz", "الْعَزِيز", "push"], ["Al-Jabbar", "الْجَبَّار", "push"], ["Al-Mutakabbir", "الْمُتَكَبِّر", "push"], ["Al-Khaliq", "الْخَالِق", "calm"], ["Al-Bari'", "الْبَارِئ", "calm"], ["Al-Musawwir", "الْمُصَوِّر", "calm"], ["Al-Ghaffar", "الْغَفَّار", "heal"], ["Al-Qahhar", "الْقَهَّار", "push"], ["Al-Wahhab", "الْوَهَّاب", "gold"], ["Ar-Razzaq", "الرَّزَّاق", "gold"], ["Al-Fattah", "الْفَتَّاح", "gold"], ["Al-'Alim", "الْعَلِيم", "light"], ["Al-Qabid", "الْقَابِض", "push"], ["Al-Basit", "الْبَاسِط", "gold"], ["Al-Khafid", "الْخَافِض", "push"], ["Ar-Rafi'", "الرَّافِع", "gold"], ["Al-Mu'izz", "الْمُعِزّ", "gold"], ["Al-Mudhill", "الْمُذِلّ", "push"], ["As-Sami'", "السَّمِيع", "light"], ["Al-Basir", "الْبَصِير", "light"], ["Al-Hakam", "الْحَكَم", "push"], ["Al-'Adl", "الْعَدْل", "push"], ["Al-Latif", "اللَّطِيف", "heal"], ["Al-Khabir", "الْخَبِير", "light"], ["Al-Halim", "الْحَلِيم", "heal"], ["Al-'Azim", "الْعَظِيم", "push"], ["Al-Ghafur", "الْغَفُور", "heal"], ["Ash-Shakur", "الشَّكُور", "heal"], ["Al-'Aliyy", "الْعَلِيّ", "calm"], ["Al-Kabir", "الْكَبِير", "push"], ["Al-Hafiz", "الْحَفِيظ", "heal"], ["Al-Muqit", "الْمُقِيت", "gold"], ["Al-Hasib", "الْحَسِيب", "light"], ["Al-Jalil", "الْجَلِيل", "push"], ["Al-Karim", "الْكَرِيم", "heal"], ["Ar-Raqib", "الرَّقِيب", "light"], ["Al-Mujib", "الْمُجِيب", "heal"], ["Al-Wasi'", "الْوَاسِع", "gold"], ["Al-Hakim", "الْحَكِيم", "calm"], ["Al-Wadud", "الْوَدُود", "heal"], ["Al-Majid", "الْمَجِيد", "gold"], ["Al-Ba'ith", "الْبَاعِث", "calm"], ["Ash-Shahid", "الشَّهِيد", "light"], ["Al-Haqq", "الْحَقّ", "light"], ["Al-Wakil", "الْوَكِيل", "calm"], ["Al-Qawiyy", "الْقَوِيّ", "push"], ["Al-Matin", "الْمَتِين", "push"], ["Al-Waliyy", "الْوَلِيّ", "calm"], ["Al-Hamid", "الْحَمِيد", "calm"], ["Al-Muhsi", "الْمُحْصِي", "light"], ["Al-Mubdi'", "الْمُبْدِئ", "calm"], ["Al-Mu'id", "الْمُعِيد", "calm"], ["Al-Muhyi", "الْمُحْيِي", "heal"], ["Al-Mumit", "الْمُمِيت", "push"], ["Al-Hayy", "الْحَيّ", "calm"], ["Al-Qayyum", "الْقَيُّوم", "calm"], ["Al-Wajid", "الْوَاجِد", "gold"], ["Al-Majid", "الْمَاجِد", "gold"], ["Al-Wahid", "الْوَاحِد", "calm"], ["Al-Ahad", "الْأَحَد", "calm"], ["As-Samad", "الصَّمَد", "calm"], ["Al-Qadir", "الْقَادِر", "push"], ["Al-Muqtadir", "الْمُقْتَدِر", "push"], ["Al-Muqaddim", "الْمُقَدِّم", "calm"], ["Al-Mu'akhkhir", "الْمُؤَخِّر", "push"], ["Al-Awwal", "الْأَوَّل", "calm"], ["Al-Akhir", "الْآخِر", "calm"], ["Az-Zahir", "الظَّاهِر", "light"], ["Al-Batin", "الْبَاطِن", "light"], ["Al-Wali", "الْوَالِي", "calm"], ["Al-Muta'ali", "الْمُتَعَالِي", "calm"], ["Al-Barr", "الْبَرّ", "heal"], ["At-Tawwab", "التَّوَّاب", "heal"], ["Al-Muntaqim", "الْمُنْتَقِم", "push"], ["Al-'Afuww", "الْعَفُوّ", "heal"], ["Ar-Ra'uf", "الرَّءُوف", "heal"], ["Malik-ul-Mulk", "مَالِكُ الْمُلْك", "gold"], ["Dhul-Jalali wal-Ikram", "ذُو الْجَلَالِ وَالْإِكْرَام", "calm"], ["Al-Muqsit", "الْمُقْسِط", "push"], ["Al-Jami'", "الْجَامِع", "calm"], ["Al-Ghaniyy", "الْغَنِيّ", "gold"], ["Al-Mughni", "الْمُغْنِي", "gold"], ["Al-Mani'", "الْمَانِع", "push"], ["Ad-Darr", "الضَّارّ", "push"], ["An-Nafi'", "النَّافِع", "heal"], ["An-Nur", "النُّور", "light"], ["Al-Hadi", "الْهَادِي", "light"], ["Al-Badi'", "الْبَدِيع", "calm"], ["Al-Baqi", "الْبَاقِي", "calm"], ["Al-Warith", "الْوَارِث", "gold"], ["Ar-Rashid", "الرَّشِيد", "light"], ["As-Sabur", "الصَّبُور", "calm"]];
-  const dz = { on: false, i: 0, t: 0, next: 75 + Math.random() * 30 };
+  const dz = { on: false, i: 0, t: 0, next: (75 + Math.random() * 30) * PACE };
   function nameEffect(kind) {
     const at = pos.clone().add(new THREE.Vector3(0, 2.2, 0));
     if (kind === "heal") { pz.hp = Math.min(pz.max, pz.hp + 12); if (pz.on && Math.random() < 0.3) { pz.on = false; shellP.emissive.copy(venomBase); greenBubbles.forEach(b2 => b2.material.opacity = 0); } youHud(); dmg("+12", at, "miss"); }
@@ -1348,11 +1349,11 @@ export function start(root) {
     g.font = "italic 900 54px system-ui, sans-serif"; g.textAlign = "center"; g.fillStyle = "#ffffff"; g.fillText("⚡ RAGE", 128, 84); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const m = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.9, 20), [new THREE.MeshStandardMaterial({ map: t, metalness: 0.5, roughness: 0.3 }), bikeChrome, bikeChrome]); m.scale.setScalar(1.6); m.visible = false; scene.add(m); return m; }
   const rCans = [rageCan("#0a0a0a", "#3aff4a"), rageCan("#1a3a9a", "#c8ccd6")];
-  const rage = { phase: "idle", t: 0, next: 60 + Math.random() * 25, k: 0 };
+  const rage = { phase: "idle", t: 0, next: (60 + Math.random() * 25) * PACE, k: 0 };
 
   /* ---------- the gratitude ayah ---------- */
   const ayahEl = document.createElement("div"); ayahEl.className = "g3__ayah"; root.appendChild(ayahEl);
-  const ayah = { t: 40 + Math.random() * 20 };
+  const ayah = { t: (40 + Math.random() * 20) * PACE };
   function showAyah() { ayahEl.innerHTML = '<b lang="ar">قَلِيلًا مَّا تَشْكُرُونَ</b><span>' + tx().ayah + "</span><em>" + tx().grateful + "</em>"; ayahEl.classList.remove("on"); void ayahEl.offsetWidth; ayahEl.classList.add("on"); setTimeout(() => ayahEl.classList.remove("on"), 7000); }
 
   /* ---------- Pray: a Name of Allah, a reminder, a dua, and advice for the scorpion ---------- */
@@ -1639,7 +1640,7 @@ export function start(root) {
       weap.t -= dt;
       if (weap.kind === "sword") { weap.shot -= dt; if (weap.shot <= 0) { weap.shot = 0.8; if (Math.hypot(pos.x - crab.position.x, pos.z - crab.position.z) < 4 * st.crabScale + 3) { crabHits(WEAPON_HIT); st.kb = Math.max(st.kb, 1.8); st.shake = Math.max(st.shake, 0.25); } } sword.rotation.z = -0.5 + Math.sin(time * 6) * 0.9; sword.rotation.x = 0.25 + Math.sin(time * 3) * 0.3; }
       else { weap.shot -= dt; flash.visible = weap.shot < 0.08 && weap.shot > -0.02; if (weap.shot <= -0.02) { weap.shot = 0.7; if (Math.abs(pos.x - crab.position.x) < 3 + st.crabScale) { crabHits(WEAPON_HIT); st.kb = Math.max(st.kb, 1.4); st.shake = Math.max(st.shake, 0.18); } } gun.rotation.x = flash.visible ? -0.35 : 0; gun.rotation.y = -0.55; }
-      if (weap.t <= 0) { sword.visible = gun.visible = flash.visible = false; weap.kind = null; weap.next = 7 + Math.random() * 8 - Math.min(st.round, 4); }
+      if (weap.t <= 0) { sword.visible = gun.visible = flash.visible = false; weap.kind = null; weap.next = (7 + Math.random() * 8) * PACE - Math.min(st.round, 4); }
     }
     crab.lookAt(pos.x, 0, pos.z); crab.rotation.x = 0; crab.rotation.z = 0;   // the lunge moves the body and claws, not the crab's spot
     body.position.z = lz * 0.5; claws.forEach(c => { c.g.position.z = 1.0 + lz * 0.8; });
@@ -1671,7 +1672,7 @@ export function start(root) {
 
     // the wives' prayer towards the Kaaba, while the crab defends them
     if (!pray.on && st.playing) { pray.next -= dt; if (pray.next <= 0 && wives.children.length) { pray.on = true; pray.t = 0; kaaba.visible = true; say(tx().defend, tx().qibla, 2400); } }
-    if (pray.on) { pray.t += dt; if (pray.t > 14.5) { pray.on = false; pray.next = 40 + Math.random() * 20; } }
+    if (pray.on) { pray.t += dt; if (pray.t > 14.5) { pray.on = false; pray.next = (40 + Math.random() * 20) * PACE; } }
     pray.k += ((pray.on ? 1 : 0) - pray.k) * Math.min(1, dt * 1.5);
     kaaba.userData.mats.forEach((m, j) => { m.opacity = pray.k * (j === 2 ? 0.55 : 1); }); kaaba.visible = pray.k > 0.01;
     const P0 = pose(pray.on ? pray.t : 0);
@@ -1725,7 +1726,7 @@ export function start(root) {
     if (window.coachJaan) { jaan.t -= dt;
       if (jaan.phase === 0 && jaan.t <= 0) { const pool = wives.children.concat(beggars, [scorp]); jaan.who = pool[Math.floor(Math.random() * pool.length)]; jaan.ask = jaanBubble(window.coachJaan.ask); jaan.ask.position.set(0, jaan.who === scorp ? 4.2 : 5.4, 0); if (jaan.who.userData.upper) jaan.ask.position.y = 4.2; jaan.who.add(jaan.ask); jaan.phase = 1; jaan.t = 2.2; }
       else if (jaan.phase === 1 && jaan.t <= 0) { jaan.rep = bubble(window.coachJaan.reply); jaan.rep.material.color.setRGB(1, 0.92, 0.7); jaan.rep.position.set(0, 7.4, 0); crab.add(jaan.rep); jaan.phase = 2; jaan.t = 3; }
-      else if (jaan.phase === 2 && jaan.t <= 0) { if (jaan.ask && jaan.ask.parent) jaan.ask.parent.remove(jaan.ask); if (jaan.rep) crab.remove(jaan.rep); jaan.phase = 0; jaan.t = 12 + Math.random() * 10; } }
+      else if (jaan.phase === 2 && jaan.t <= 0) { if (jaan.ask && jaan.ask.parent) jaan.ask.parent.remove(jaan.ask); if (jaan.rep) crab.remove(jaan.rep); jaan.phase = 0; jaan.t = (12 + Math.random() * 10) * PACE; } }
     mist.forEach(m => { m.position.x += m.userData.v * dt; if (m.position.x > 24) m.position.x = -24; m.material.opacity = 0.35 + Math.sin(time * 0.5 + m.position.z) * 0.12; });
     bunnies.forEach(b2 => {   // bunnies with bow ties hopping across the road
       const u = b2.userData; b2.position.x += u.dir * u.sp * dt;
@@ -1803,8 +1804,8 @@ export function start(root) {
       if (Math.random() < dt * 2) lightning();
       if (eg.t > 2.4 && eg.t < 2.5 && Math.random() < 0.6 && soundOn && ac) caw();
       if (k > 0.4 && k < 0.62) { st.shake = Math.max(st.shake, 0.75); if (!eg.quaked) { eg.quaked = true; ham.qt = 1; quake.position.set(x, 0.08, -12); } }
-      if (eg.t >= T) { eg.on = false; eg.quaked = false; eagle.visible = false; eg.next = 14 + Math.random() * 10; } }
-    if (!reduce) { storm.t -= dt; if (storm.t <= 0) { storm.t = 10 + Math.random() * 10; lightning(); setTimeout(lightning, 260); } }   // storms between eagles
+      if (eg.t >= T) { eg.on = false; eg.quaked = false; eagle.visible = false; eg.next = (14 + Math.random() * 10) * PACE; } }
+    if (!reduce) { storm.t -= dt; if (storm.t <= 0) { storm.t = (10 + Math.random() * 10) * PACE; lightning(); setTimeout(lightning, 260); } }   // storms between eagles
     if (eg.strike > 0) { eg.strike -= dt; const o = eg.strike > 0 ? (Math.random() < 0.6 ? 1 : 0.15) : 0; boltMat.opacity = o; boltGlow.opacity = o * 0.7; flashLight.intensity = o * 3200; flashLight.color.setHSL(0.68 + Math.random() * 0.06, 0.6, 0.85); skyU.blood.value = Math.max(skyU.blood.value, 0); }
     // fertile soil, mango trees and the women who pick and feed
     if (st.playing) farm.play += dt;
@@ -1905,7 +1906,7 @@ export function start(root) {
         if (tr && Math.random() < dt * 3) { const f = tr.userData.fruit.find(f2 => f2.visible); f.visible = false; setTimeout(() => f.visible = true, 9000); chore.picked++; st.hp = Math.min(100, st.hp + 3); setHud(); dmg("+🥭", crab.position.clone().add(new THREE.Vector3(0, 3 * st.crabScale, 0)), "crab"); } }
       if (chore.t <= 0) { chore.kind = null; chore.swept = false; mop.visible = false; bubbles2.forEach(m => m.material.opacity = 0); if (chore.picked) crabSay("🥭 Kiya hua meri jaan? Good. Keep feeding me."); } }
     // the BUILD A HOUSE button comes and goes
-    buildBtn.t -= dt; if (!buildBtn.on && buildBtn.t <= 0 && st.playing) { buildBtn.on = true; buildBtn.t = 12; if (hud.build) hud.build.classList.add("on"); } else if (buildBtn.on && buildBtn.t <= 0) { buildBtn.on = false; buildBtn.t = 25 + Math.random() * 15; if (hud.build) hud.build.classList.remove("on"); }
+    buildBtn.t -= dt; if (!buildBtn.on && buildBtn.t <= 0 && st.playing) { buildBtn.on = true; buildBtn.t = 12; if (hud.build) hud.build.classList.add("on"); } else if (buildBtn.on && buildBtn.t <= 0) { buildBtn.on = false; buildBtn.t = (25 + Math.random() * 15) * PACE; if (hud.build) hud.build.classList.remove("on"); }
     houses.forEach(h => { if (h.userData.t < 1) { h.userData.t = Math.min(1, h.userData.t + dt * 0.5); const e = 1 - Math.pow(1 - h.userData.t, 3); h.scale.set(1, Math.max(0.001, e), 1); } });
     // the lion, the tiger and the crab who eats everything
     if (wild.phase === "idle" && !reduce) { wild.next -= dt; if (wild.next <= 0) { wild.phase = "lionIn"; lion.visible = true; lion.scale.setScalar(1.3); lion.position.set(-24, 0, -3); } }
@@ -1917,7 +1918,7 @@ export function start(root) {
       if (wild.t <= 0) { tiger.position.y = 0; lion.visible = false; wild.phase = "tigerToCrab"; dmg("🐯 CHOMP", tiger.position.clone().add(new THREE.Vector3(0, 3, 0)), "crab"); hud.cap.textContent = "🐯 A tiger pounces and eats the lion!"; st.shake = 0.5; } }
     else if (wild.phase === "tigerToCrab") { if (walkCat(tiger, tmpV2.set(crab.position.x - 3.6 * st.crabScale, 0, crab.position.z + 2), 6, dt)) { wild.phase = "crabEats"; wild.t = 1.2; st.lunge = 1; } }
     else if (wild.phase === "crabEats") { wild.t -= dt; tiger.position.lerp(tmpV2.copy(crab.position).setY(1.5 * st.crabScale), Math.min(1, dt * 4)); tiger.scale.setScalar(Math.max(0.001, 1.3 * wild.t / 1.2)); tiger.rotation.z += dt * 8;
-      if (wild.t <= 0) { tiger.visible = false; tiger.rotation.z = 0; wild.phase = "idle"; wild.next = 50 + Math.random() * 25; dmg("🦀 CHOMP!", crab.position.clone().add(new THREE.Vector3(0, 4 * st.crabScale, 0)), "crab"); hud.cap.textContent = "🦀 …and the crab eats the tiger. The crab eats everything!"; st.crabScale = Math.min(4, st.crabScale * 1.03); setTimeout(() => hud.cap.classList.remove("on"), 3500); } }
+      if (wild.t <= 0) { tiger.visible = false; tiger.rotation.z = 0; wild.phase = "idle"; wild.next = (50 + Math.random() * 25) * PACE; dmg("🦀 CHOMP!", crab.position.clone().add(new THREE.Vector3(0, 4 * st.crabScale, 0)), "crab"); hud.cap.textContent = "🦀 …and the crab eats the tiger. The crab eats everything!"; st.crabScale = Math.min(4, st.crabScale * 1.03); setTimeout(() => hud.cap.classList.remove("on"), 3500); } }
     // the crab eats everything that lands near him
     { const Rr = 3.2 * st.crabScale * 1.45; let ate = 0;
       [coins, diamonds].forEach(P => { P.a.forEach((o, i) => { if (!o.on || o.p.y > 0.06) return; const dx = o.p.x - crab.position.x, dz = o.p.z - crab.position.z; if (dx * dx + dz * dz < Rr * Rr) { o.p.lerp(tmpV2.copy(crab.position).setY(1.6 * st.crabScale), Math.min(1, dt * 5)); if (o.p.distanceTo(tmpV2) < 0.8) { o.on = false; P.m.setMatrixAt(i, hide); ate++; } else { tmpM.compose(o.p, tmpQ.setFromEuler(o.r), tmpS); P.m.setMatrixAt(i, tmpM); } } }); P.m.instanceMatrix.needsUpdate = true; });
@@ -1926,7 +1927,7 @@ export function start(root) {
     if (!dz.on && st.playing) { dz.next -= dt; if (dz.next <= 0) startDhikr(); }
     if (dz.on) { dz.t -= dt;
       while (dz.t <= 0 && dz.i < NAMES.length) { dz.t += 0.11; const n = NAMES[dz.i++]; nameFlash(n); nameEffect(n[2]); }
-      if (dz.i >= NAMES.length && dz.t <= -0.6) { dz.on = false; dz.next = 90 + Math.random() * 40;   // and then: boom
+      if (dz.i >= NAMES.length && dz.t <= -0.6) { dz.on = false; dz.next = (90 + Math.random() * 40) * PACE;   // and then: boom
         flashEl.classList.remove("on"); void flashEl.offsetWidth; flashEl.classList.add("on"); st.shake = 1.2; st.kb = 4; st.stun = 1.4; ham.qt = 1; quake.position.set(crab.position.x, 0.08, crab.position.z + 3);
         say("📿 99 · " + tx().subhan, "", 2600); setTimeout(() => hud.cap.classList.remove("on"), 2000); } }
     // rage
@@ -1943,9 +1944,9 @@ export function start(root) {
       if (rage.t <= 0) { rage.phase = "after"; rage.t = 2; hud.cap.textContent = "⚖️ " + tx().wrath; hud.cap.classList.add("on"); setTimeout(() => hud.cap.classList.remove("on"), 6500); } }
     if (rage.phase === "after") { rage.t -= dt; rage.k = Math.max(0, rage.k - dt * 0.6);
       shrinkables.forEach(o => { o.rotation.z *= 0.95; }); houses.forEach(h2 => h2.rotation.x *= 0.9); shellMat.emissive.lerp(tmpCol.set(0x2a0500), dt * 2);
-      if (rage.t <= 0 && rage.k <= 0) { rage.phase = "idle"; rage.next = 70 + Math.random() * 30; shrinkables.forEach(o => o.rotation.z = 0); } }
+      if (rage.t <= 0 && rage.k <= 0) { rage.phase = "idle"; rage.next = (70 + Math.random() * 30) * PACE; shrinkables.forEach(o => o.rotation.z = 0); } }
     // the gratitude ayah
-    ayah.t -= dt; if (ayah.t <= 0 && st.playing) { ayah.t = 70 + Math.random() * 30; showAyah(); }
+    ayah.t -= dt; if (ayah.t <= 0 && st.playing) { ayah.t = (70 + Math.random() * 30) * PACE; showAyah(); }
     if (prayS.bow > 0) { if (!prayS.on) prayS.bow = Math.max(0, prayS.bow - dt); scorp.rotation.x = -0.5 * Math.min(1, prayS.bow * 2); if (prayS.bow === 0) scorp.rotation.x = 0; }   // the scorpion bows in prayer
     // when the game is going well, everyone grows a third eye; the crab's is the biggest
     if (!mystic.on && st.round >= 2) { mystic.on = true; hud.cap.textContent = "👁️ Everyone begins growing a third eye…"; hud.cap.classList.add("on"); setTimeout(() => hud.cap.classList.remove("on"), 3500); }
@@ -1975,7 +1976,7 @@ export function start(root) {
       ribbon.forEach((r2, i) => { const t3 = i / (ribbon.length - 1); r2.position.set(THREE.MathUtils.lerp(a0.x, a1.x, t3), THREE.MathUtils.lerp(a0.y + 5.5, a1.y + 5.5, t3) + Math.sin(t3 * Math.PI) * top * 0.5, THREE.MathUtils.lerp(a0.z, a1.z, t3)); r2.material.opacity = 0.55 + Math.sin(time * 4 - i * 0.6) * 0.35; });
       gcLabel.position.set(gx, 8.6 * st.crabScale + 4.5, crab.position.z + 1); gcLabel.material.opacity = Math.min(1, gcLabel.material.opacity + dt); }
     // TOUCH ME / KILL ME flashes
-    if (!reduce) { tauntEl.t -= dt; if (tauntEl.t <= 0) { tauntEl.t = 14 + Math.random() * 10; taunt(); } }
+    if (!reduce) { tauntEl.t -= dt; if (tauntEl.t <= 0) { tauntEl.t = (14 + Math.random() * 10) * PACE; taunt(); } }
     // the cologne and perfume care package
     if (pkg.phase === "idle" && st.playing) { pkg.next -= dt; if (pkg.next <= 0) { pkg.phase = "fall"; care.visible = true; care.userData.chute.visible = true; care.position.set(pos.x + (Math.random() < 0.5 ? -2.5 : 2.5), 24, pos.z - 1); say(tx().care, "", 2200); } }
     if (pkg.phase === "fall") { care.position.y -= dt * 4.5; care.rotation.y += dt * 0.6; care.position.x += Math.sin(time * 1.3) * dt;
@@ -1987,7 +1988,7 @@ export function start(root) {
       if (pkg.t <= 0) { pkg.phase = "after"; pkg.t = 7; care.visible = false; bottles.forEach(bt => bt.visible = false); mistS.forEach(m => m.material.opacity = 0);
         say(tx().nothing, "", 2200); humiliate(1.5); dmg("😳", pos.clone().add(new THREE.Vector3(0, 2.4, 0)), "miss"); st.stun = Math.max(st.stun, 1);
         pkg.bub = bubble("🦀 " + tx().comfort); pkg.bub.scale.multiplyScalar(0.9); pkg.bub.position.set(0, 6.2, 0); crab.add(pkg.bub); } }
-    if (pkg.phase === "after") { pkg.t -= dt; if (pkg.t <= 0) { if (pkg.bub) crab.remove(pkg.bub); pkg.phase = "idle"; pkg.next = 45 + Math.random() * 20; } }
+    if (pkg.phase === "after") { pkg.t -= dt; if (pkg.t <= 0) { if (pkg.bub) crab.remove(pkg.bub); pkg.phase = "idle"; pkg.next = (45 + Math.random() * 20) * PACE; } }
     // the energy drink
     if (drink.phase === "idle" && st.playing) { drink.next -= dt; if (drink.next <= 0) { drink.phase = "fall"; can.visible = true; can.position.set(pos.x + (Math.random() - 0.5) * 3, 26, (pos.z + crab.position.z) / 2); } }
     if (drink.phase === "fall") { can.position.y -= dt * 9; can.rotation.z += dt * 4; can.rotation.y += dt * 3;
@@ -1995,13 +1996,13 @@ export function start(root) {
     if (drink.phase === "snag") { drink.t += dt; const mouth = tmpV2.copy(crab.position).add(tmpV3.set(0, 2.2 * st.crabScale * 1.45, 1.2 * st.crabScale)); can.position.lerp(mouth, Math.min(1, dt * 5)); can.rotation.set(0, 0, 0);
       if (drink.t > 0.6) { drink.phase = "drink"; drink.t = 1.4; } }
     if (drink.phase === "drink") { drink.t -= dt; can.rotation.x = -1.8 + Math.sin(time * 12) * 0.1; can.position.copy(crab.position).add(tmpV3.set(0, 2.3 * st.crabScale * 1.45, 1.1 * st.crabScale));
-      if (drink.t <= 0) { drink.phase = "idle"; can.visible = false; drink.next = 30 + Math.random() * 15;
+      if (drink.t <= 0) { drink.phase = "idle"; can.visible = false; drink.next = (30 + Math.random() * 15) * PACE;
         st.crabScale = Math.min(4, st.crabScale * 1.08); st.wealth *= 1.25; st.hp = 100; st.shake = 0.6; strength(Math.min(8, st.round + 1)); setHud(); rampage = Math.max(rampage, 4);
         say(tx().drink, "", 2600); addGals(2); if (gals.length) { hud.cap.textContent = tx().squad; hud.cap.classList.add("on"); setTimeout(() => hud.cap.classList.remove("on"), 4200); }
         dmg("⚡⚡⚡", crab.position.clone().add(new THREE.Vector3(0, 4 * st.crabScale, 0)), "crab"); } }
     // the armed event: every woman grabs a gun and opens fire on the scorpion
     if (!armed.on && st.playing && (pickers.some(w => w.visible) || gals.length)) { armed.next -= dt; if (armed.next <= 0) { armed.on = true; armed.t = 13; say(tx().armed, "", 2400); } }
-    if (armed.on) { armed.t -= dt; if (armed.t <= 0) { armed.on = false; armed.next = 40 + Math.random() * 20; pickers.forEach(w => disarm(w.userData)); gals.forEach(w => disarm(w.userData)); } }
+    if (armed.on) { armed.t -= dt; if (armed.t <= 0) { armed.on = false; armed.next = (40 + Math.random() * 20) * PACE; pickers.forEach(w => disarm(w.userData)); gals.forEach(w => disarm(w.userData)); } }
     tracerPool.forEach(l => { if (l.userData.t > 0) { l.userData.t -= dt; if (l.userData.t <= 0) l.material.opacity = 0; } });
     heat.v = Math.max(0, heat.v - dt * 0.05); if (hud.heat) { const n = Math.round(heat.v); hud.heat.textContent = "😳 " + tx().heat + " " + "●".repeat(n) + "○".repeat(5 - n); hud.heat.classList.toggle("max", n >= 5); }
     // the women: gym, then back to serve the crab (unless they are armed)
@@ -2027,7 +2028,7 @@ export function start(root) {
     for (let i = 0; i < FF; i++) { const sd = ffSeed[i]; ffPos[i * 3] = sd[0] + Math.sin(time * 0.5 + sd[3]) * 1.5; ffPos[i * 3 + 1] = sd[1] + Math.sin(time * 1.3 + sd[3] * 2) * 0.5; ffPos[i * 3 + 2] = sd[2] + Math.cos(time * 0.4 + sd[3]) * 1.5; }
     ffGeo.attributes.position.needsUpdate = true; fireflies.material.opacity = 0.55 + Math.sin(time * 3) * 0.25;
     finalPass.uniforms.time.value = time % 100; finalPass.uniforms.vig.value = 0.55 + omen * 0.09;
-    if (!reduce) { horror.t -= dt; if (horror.t <= 0) { horror.t = 8 + Math.random() * 6 - Math.min(omen, 3) * 0.6; flash1315(); setTimeout(() => { if (window.coachWhisper && inView) window.coachWhisper(root); }, 1100); } }
+    if (!reduce) { horror.t -= dt; if (horror.t <= 0) { horror.t = (8 + Math.random() * 6) * PACE - Math.min(omen, 3) * 0.6; flash1315(); setTimeout(() => { if (window.coachWhisper && inView) window.coachWhisper(root); }, 1100); } }
 
     // the ring sequence: drop -> AL-MUDHILL -> AL-GHANI and the flood -> everything sucked into the crab and the mansion
     act.v = Math.max(0, act.v - dt * 0.3); seq.cool -= dt;
@@ -2065,7 +2066,7 @@ export function start(root) {
 
     // the shopping-spree joke
     if (st.playing && seq.phase === "idle" && ham.phase === "idle" && !pray.on && !fire.dying.length) { shop.t -= dt;
-      if (shop.t <= 0 && window.coachMall && !(window.coachCourt && window.coachCourt.busy())) { shop.t = 70 + Math.random() * 25; st.playing = false; Object.keys(keys).forEach(x => keys[x] = false);
+      if (shop.t <= 0 && window.coachMall && !(window.coachCourt && window.coachCourt.busy())) { shop.t = (70 + Math.random() * 25) * PACE; st.playing = false; Object.keys(keys).forEach(x => keys[x] = false);
         humiliate(2); window.coachMall.play(shop.level++, () => { st.playing = true; st.kb = 2; say(tx().hit, "", 400); }); } }
 
     // the Hammer of Justice
@@ -2078,7 +2079,7 @@ export function start(root) {
       if (ham.t <= 0) { ham.phase = "after"; ham.t = 1.2; hammer.rotation.x = 1.6; st.shake = 1.4; ham.qt = 1;
         quake.position.x = crab.position.x; quake.position.z = crab.position.z + 4 * st.crabScale;
         ham.vy = 16; ham.fly = 0.001; st.kb = 5; st.stun = 2.2; crabHits(["88888888", "622", "222222"]); drop(diamonds, 60, true, true); } }
-    if (ham.phase === "after") { ham.t -= dt; if (ham.t <= 0) { ham.phase = "idle"; hammer.visible = false; hammer.rotation.x = 0; ham.next = 50 + Math.random() * 20; } }
+    if (ham.phase === "after") { ham.t -= dt; if (ham.t <= 0) { ham.phase = "idle"; hammer.visible = false; hammer.rotation.x = 0; ham.next = (50 + Math.random() * 20) * PACE; } }
     if (ham.qt > 0) { ham.qt = Math.max(0, ham.qt - dt * 0.9); quake.scale.setScalar(2 + (1 - ham.qt) * 26); quake.material.opacity = ham.qt * 0.9; }
     if (ham.fly > 0) {   // the scorpion goes flying… and survives, so the case goes to court
       ham.vy -= 22 * dt; ham.fly += ham.vy * dt; scorp.position.y = ham.fly; scorp.rotation.x += dt * 9;
@@ -2110,7 +2111,7 @@ export function start(root) {
       slash.position.set(crab.position.x, 1.6 * st.crabScale, crab.position.z + 1.5 * st.crabScale); slash.rotation.set(-Math.PI / 2 + Math.sin(time * 9) * 0.6, 0, time * 22); slash.scale.setScalar(st.crabScale); slash.material.opacity = 0.35 + Math.abs(Math.sin(time * 18)) * 0.4;
       if (dist < 3.4 * st.crabScale + 2.6 && dual.hitCool <= 0) { dual.hitCool = 0.9; st.kb = 3.4; st.stun = 0.8; st.shake = 0.5; say(tx().sliced, "", 800); crabHits("3434343434"); }
       if (st.lunge <= 0 && Math.random() < dt * 0.8) st.lunge = 1;
-      if (dual.t <= 0) { dual.phase = "idle"; dual.next = 18 + Math.random() * 12 - Math.min(st.round, 5); knives.forEach(k => { k.parent && k.parent.remove(k); scene.add(k); k.visible = false; }); slash.material.opacity = 0; }
+      if (dual.t <= 0) { dual.phase = "idle"; dual.next = (18 + Math.random() * 12) * PACE - Math.min(st.round, 5); knives.forEach(k => { k.parent && k.parent.remove(k); scene.add(k); k.visible = false; }); slash.material.opacity = 0; }
     }
 
     // crab magic: a purple rune, then the scorpion is blasted away or dragged in for an attack
@@ -2123,7 +2124,7 @@ export function start(root) {
       scorp.position.y = Math.sin(time * 10) * 0.15 * k;
       if (magic.mode === "push") pos.z += dt * 9 * k;
       else { pos.z += (crab.position.z + 2.6 * st.crabScale + 1.6 - pos.z) * Math.min(1, dt * 3 * k); pos.x += (crab.position.x - pos.x) * Math.min(1, dt * 2 * k); }
-      if (magic.t <= 0) { const m = magic.mode; magic.mode = null; magic.next = 14 + Math.random() * 10 - Math.min(st.round, 5); rune.material.opacity = 0; magicLight.intensity = 0;
+      if (magic.t <= 0) { const m = magic.mode; magic.mode = null; magic.next = (14 + Math.random() * 10) * PACE - Math.min(st.round, 5); rune.material.opacity = 0; magicLight.intensity = 0;
         if (m === "pull") { if (dual.phase === "wield") { st.kb = 4; st.stun = 1; st.shake = 0.6; say(tx().sliced, "", 900); crabHits("3434343434"); } else { weap.next = 0; st.lunge = 1; } } }
     }
 
@@ -2135,7 +2136,7 @@ export function start(root) {
       buraq.userData.legs.forEach((lg, j) => { lg.rotation.z = Math.sin(time * 9 + j * 1.6) * 0.7; });
       buraq.userData.wings.forEach((w, j) => { w.rotation.x = Math.sin(time * 5) * 0.6 * (j ? 1 : -1); });
       buraq.userData.trail.forEach((t, j) => { t.position.set(x - flight.dir * (5 + j * 6), buraq.position.y - 1 - j * 0.4, -175); });
-      if (k >= 1) { flight.on = false; flight.next = 55 + Math.random() * 35; buraq.visible = false; buraq.userData.trail.forEach(t => t.visible = false); if (!qiy.on && !split.on && hud.cap.textContent === tx().buraq) hud.cap.classList.remove("on"); }
+      if (k >= 1) { flight.on = false; flight.next = (55 + Math.random() * 35) * PACE; buraq.visible = false; buraq.userData.trail.forEach(t => t.visible = false); if (!qiy.on && !split.on && hud.cap.textContent === tx().buraq) hud.cap.classList.remove("on"); }
     }
     // the moon splits in half on its own, sometimes (54:1)
     if (!split.on && !qiy.on && !reduce) { split.next -= dt; if (split.next <= 0) { split.on = true; split.t = 0; hud.cap.textContent = tx().moon; hud.cap.classList.add("on"); } }
@@ -2143,7 +2144,7 @@ export function start(root) {
       split.t += dt; const sep = 10 * Math.sin(Math.PI * Math.min(1, split.t / 9));
       moon.visible = false; craters.forEach(c => c.visible = false); moonL.visible = moonR.visible = true;
       moonL.position.copy(moonPos).add(new THREE.Vector3(-sep, 0, 0)); moonR.position.copy(moonPos).add(new THREE.Vector3(sep, 0, 0));
-      if (split.t >= 9) { split.on = false; split.next = 45 + Math.random() * 30; moon.visible = true; craters.forEach(c => c.visible = true); moonL.visible = moonR.visible = false; hud.cap.classList.remove("on"); }
+      if (split.t >= 9) { split.on = false; split.next = (45 + Math.random() * 30) * PACE; moon.visible = true; craters.forEach(c => c.visible = true); moonL.visible = moonR.visible = false; hud.cap.classList.remove("on"); }
     }
 
     // Qiyamah: the angel blows the Trumpet, shockwaves roll, the moon splits
@@ -2156,7 +2157,7 @@ export function start(root) {
       waves.forEach((w, i) => { const ph = ((life * 0.45 + i / 3) % 1); w.scale.setScalar(6 + ph * 70); w.material.opacity = (1 - ph) * 0.7; });
       st.shake = Math.max(st.shake, 0.12);
       if (life > 3) { if (!moonL.visible) { hud.cap.textContent = tx().moon; } moon.visible = false; craters.forEach(c => c.visible = false); moonL.visible = moonR.visible = true; const sep = Math.min(10, (life - 3) * 6); moonL.position.copy(moonPos).add(new THREE.Vector3(-sep, 0, 0)); moonR.position.copy(moonPos).add(new THREE.Vector3(sep, 0, 0)); }
-      if (qiy.t <= 0) { qiy.on = false; qiy.next = 60 + Math.random() * 30; sur.visible = false; waves.forEach(w => w.material.opacity = 0); moon.visible = true; craters.forEach(c => c.visible = true); moonL.visible = moonR.visible = false; hud.cap.classList.remove("on"); }
+      if (qiy.t <= 0) { qiy.on = false; qiy.next = (60 + Math.random() * 30) * PACE; sur.visible = false; waves.forEach(w => w.material.opacity = 0); moon.visible = true; craters.forEach(c => c.visible = true); moonL.visible = moonR.visible = false; hud.cap.classList.remove("on"); }
     }
 
     // camera: follow behind the scorpion, framing the crab, moon and mansion
