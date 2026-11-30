@@ -1,0 +1,38 @@
+name: Dub Mystery videos in Adeel's voice
+
+# Run by hand (Actions → "Dub Mystery videos" → Run workflow), or automatically when new
+# videos are added to portfolio/mystery/originals/. Needs the ELEVENLABS_API_KEY secret
+# (and optionally ELEVENLABS_VOICE_ID) in Settings → Secrets and variables → Actions.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/portfolio-website-setup-rpyerk]
+    paths: ["portfolio/mystery/originals/**", "portfolio/mystery/voice/**"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: { group: dub-mystery, cancel-in-progress: false }
+
+jobs:
+  dub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/portfolio-website-setup-rpyerk }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Dub every new video
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: node scripts/dub-mystery.mjs
+      - name: Publish the dubbed videos
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio/mystery/dubbed portfolio/mystery/manifest.json
+          git diff --cached --quiet || { git commit -m "chore: dub Mystery videos in Adeel's voice"; git push; gh workflow run pages.yml --ref claude/portfolio-website-setup-rpyerk || true; }
+        env: { GH_TOKEN: "${{ github.token }}" }

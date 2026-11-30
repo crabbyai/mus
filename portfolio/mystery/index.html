@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Mystery · Adeel Rahman</title>
+<meta name="description" content="Wisdom videos by @revivalofwisdom3, voiced by Adeel Rahman (used with permission)." />
+<meta name="theme-color" content="#07060c" />
+<link rel="stylesheet" href="../css/fonts.css" />
+<style>
+:root{--bg:#07060c;--gold:#e8c87e;--muted:#9b93ad;--line:rgba(232,200,126,.25)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a1a44,var(--bg) 60%);color:#f3eee3;font:400 1rem/1.6 "Manrope",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 110px}
+.top{text-align:center;padding:2rem 0 1.4rem}
+.q{font-size:3.4rem;display:inline-block;animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px) rotate(-6deg)}}
+h1{font:500 clamp(2.4rem,7vw,4rem) "Playfair Display",Georgia,serif;margin:.2rem 0;background:linear-gradient(180deg,#fff3c8,#e8c87e 55%,#a8752c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:620px;margin:0 auto}
+.credit{display:inline-flex;flex-wrap:wrap;gap:.4rem .8rem;justify-content:center;margin-top:1rem;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:.85rem}
+.credit a{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:1.6rem}
+.v{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:9/16;box-shadow:0 20px 50px -25px rgba(0,0,0,.9)}
+.v video{width:100%;height:100%;object-fit:cover;display:block}
+.v .tag{position:absolute;left:10px;top:10px;padding:.2rem .6rem;border-radius:999px;background:rgba(0,0,0,.6);font:700 .7rem system-ui,sans-serif;color:var(--gold);pointer-events:none}
+.v .t{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .7rem;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.85rem;pointer-events:none}
+.empty{margin:2rem auto;max-width:640px;text-align:center;padding:1.4rem;border-radius:20px;border:1px dashed var(--line);color:var(--muted)}
+.embed{margin:2.4rem auto 0;max-width:620px;text-align:center}
+.embed h2{font:500 1.6rem "Playfair Display",Georgia,serif;margin:0 0 .3rem}
+.embed .box{border-radius:20px;overflow:hidden;background:#fff;min-height:200px}
+.foot{margin-top:2.4rem;text-align:center;font-size:.8rem;color:var(--muted)}
+.back{position:fixed;left:16px;top:16px;z-index:5;padding:.5rem .9rem;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:700;font-size:.85rem}
+</style>
+</head>
+<body>
+<a class="back" href="../mangoes/">← Mangoes</a>
+<div class="wrap">
+  <div class="top">
+    <span class="q" aria-hidden="true">🔮</span>
+    <h1>Mystery</h1>
+    <p class="sub">Wisdom from @revivalofwisdom3, voiced by Adeel Rahman. The newest videos appear here first.</p>
+    <p class="credit"><span>🎬 Original videos: <a href="https://www.tiktok.com/@revivalofwisdom3" target="_blank" rel="noopener">@revivalofwisdom3</a>, used with permission</span><span>🎙️ Voice: Adeel Rahman (AI voice)</span></p>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>🔮 The first voiced videos are on their way. Meanwhile, watch the originals below.</p>
+  <div class="embed">
+    <h2>The originals on TikTok</h2>
+    <p class="sub" style="margin-bottom:.8rem">Straight from <a style="color:var(--gold)" href="https://www.tiktok.com/@revivalofwisdom3" target="_blank" rel="noopener">@revivalofwisdom3</a>, updated automatically.</p>
+    <div class="box"><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@revivalofwisdom3" data-unique-id="revivalofwisdom3" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@revivalofwisdom3">@revivalofwisdom3</a></section></blockquote></div>
+  </div>
+  <p class="foot">Videos © @revivalofwisdom3, shared with permission. The voice in the voiced versions is an AI recreation of Adeel Rahman's voice.</p>
+</div>
+<script>
+(function () {
+  var grid = document.getElementById("grid");
+  fetch("manifest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) {
+    var vids = (m && m.videos) || [];
+    if (!vids.length) { document.getElementById("empty").hidden = false; return; }
+    grid.innerHTML = vids.map(function (v, i) {
+      var t = String(v.title || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+      return '<div class="v"><video src="dubbed/' + encodeURIComponent(v.file) + '" poster="dubbed/' + encodeURIComponent(v.poster || "") + '" controls playsinline preload="none"></video>' + (i === 0 ? '<span class="tag">🆕 Latest</span>' : '<span class="tag">🎙️ Adeel\'s voice</span>') + (t ? '<span class="t">' + t + "</span>" : "") + "</div>";
+    }).join("");
+    // only one video plays at a time
+    grid.addEventListener("play", function (e) { [].forEach.call(grid.querySelectorAll("video"), function (x) { if (x !== e.target) x.pause(); }); }, true);
+  }).catch(function () { document.getElementById("empty").hidden = false; });
+})();
+</script>
+<script async src="https://www.tiktok.com/embed.js"></script>
+<script src="../coach/config.js?v=9"></script>
+<script src="../coach/live.js?v=25" defer></script>
+<script src="../coach/extras.js?v=7" defer></script>
+</body>
+</html>
