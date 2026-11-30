@@ -1,0 +1,43 @@
+name: Rap demo in Adeel's voice (free)
+
+# Voices every line of the lyrics in Adeel's cloned voice and mixes it over the beat -> rap/out/<beat>-demo.mp3
+on:
+  workflow_dispatch:
+    inputs:
+      lyrics: { description: "Lyrics file", default: "rap/lyrics/heart-cold-punjabi.txt" }
+      beat: { description: "Beat (without .mp3)", default: "rap/beats/heart-cold-punjabi" }
+  push:
+    branches: [claude/portfolio-website-setup-rpyerk]
+    paths: ["rap/lyrics/*.txt"]
+
+permissions:
+  contents: write
+
+concurrency: { group: rap-demo, cancel-in-progress: true }
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/portfolio-website-setup-rpyerk }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "coqui-tts[codec]" soundfile
+      - name: Voice the lyrics
+        env: { COQUI_TOS_AGREED: "1" }
+        run: python scripts/rap_demo.py "${{ inputs.lyrics || 'rap/lyrics/heart-cold-punjabi.txt' }}" "${{ inputs.beat || 'rap/beats/heart-cold-punjabi' }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: rap-demo, path: rap/out/*-demo.mp3, retention-days: 7 }
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rap/out
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: new rap demo in Adeel's voice"
+          git pull --rebase -q origin claude/portfolio-website-setup-rpyerk && git push

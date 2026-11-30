@@ -1,0 +1,46 @@
+{
+ "bpm": 95,
+ "bar": 2.526315789473684,
+ "sections": [
+  {
+   "name": "intro",
+   "start": 0.0,
+   "bars": 4
+  },
+  {
+   "name": "verse",
+   "start": 10.105,
+   "bars": 12
+  },
+  {
+   "name": "hook",
+   "start": 40.421,
+   "bars": 8
+  },
+  {
+   "name": "verse",
+   "start": 60.632,
+   "bars": 12
+  },
+  {
+   "name": "hook",
+   "start": 90.947,
+   "bars": 8
+  },
+  {
+   "name": "verse",
+   "start": 111.158,
+   "bars": 12
+  },
+  {
+   "name": "hook",
+   "start": 141.474,
+   "bars": 8
+  },
+  {
+   "name": "outro",
+   "start": 161.684,
+   "bars": 8
+  }
+ ]
+}
