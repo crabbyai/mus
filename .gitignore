@@ -4,3 +4,4 @@ adeel-rahman-website.zip
 
 # Installed on demand by the tax watcher and its tests; never committed.
 node_modules/
+__pycache__/
