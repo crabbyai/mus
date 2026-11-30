@@ -33,7 +33,7 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q yt-dlp demucs "coqui-tts[codec]"
+          pip install -q yt-dlp demucs six "coqui-tts[codec]"
       - name: Skip until Adeel's voice is added
         id: gate
         run: |

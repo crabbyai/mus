@@ -33,7 +33,7 @@ for e in todo:
     sep = f"{d}/htdemucs/a"
     ff("-i", f"{sep}/vocals.wav", "-ac", "1", "-ar", "24000", f"{d}/voice_in.wav")
     run("tts", "--model_name", "voice_conversion_models/multilingual/vctk/freevc24", "--source_wav", f"{d}/voice_in.wav", "--target_wav", W + "/ref.wav", "--out_path", f"{d}/voice_out.wav")
-    ff("-i", f"{d}/voice_out.wav", "-i", f"{sep}/no_vocals.wav", "-filter_complex", "[0:a]aresample=44100,volume=1.6[v];[1:a]volume=0.8[m];[v][m]amix=inputs=2:duration=longest:normalize=0[o]", "-map", "[o]", f"{d}/mix.wav")
+    ff("-i", f"{d}/voice_out.wav", "-i", f"{sep}/no_vocals.wav", "-filter_complex", "[0:a]aresample=44100,equalizer=f=1000:t=q:w=1.4:g=-4,equalizer=f=450:t=q:w=1.2:g=-2,volume=1.6[v];[1:a]volume=0.8[m];[v][m]amix=inputs=2:duration=longest:normalize=0[o]", "-map", "[o]", f"{d}/mix.wav")
     out = os.path.join(OUT, vid + ".mp4")
     ff("-i", src, "-i", f"{d}/mix.wav", "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out)
     ff("-ss", "1", "-i", src, "-frames:v", "1", "-q:v", "5", os.path.join(OUT, vid + ".jpg"))
