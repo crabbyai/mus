@@ -1,0 +1,46 @@
+"""Free re-voicing for the Mystery page (no paid services).
+yt-dlp gets @revivalofwisdom3's newest TikToks -> Demucs splits voice from music ->
+FreeVC (Coqui) turns the voice into Adeel's (reference: voice/adeel.*) -> music mixed back ->
+portfolio/mystery/dubbed/<id>.mp4 + manifest.json.  --test uses a stand-in voice and doesn't publish."""
+import argparse, glob, json, os, subprocess, sys, shutil, datetime
+ap = argparse.ArgumentParser(); ap.add_argument("--max", type=int, default=6); ap.add_argument("--test", action="store_true")
+ap.add_argument("--profile", default="https://www.tiktok.com/@revivalofwisdom3"); a = ap.parse_args()
+ROOT = "portfolio/mystery"; OUT = "/tmp/dub-test" if a.test else os.path.join(ROOT, "dubbed"); W = "/tmp/dubwork"
+os.makedirs(OUT, exist_ok=True); os.makedirs(W, exist_ok=True)
+def run(*c): print("+", " ".join(c)[:200], flush=True); subprocess.run(c, check=True)
+def ff(*c): run("ffmpeg", "-y", "-loglevel", "error", *c)
+
+# 1. the reference voice
+refs = sorted(glob.glob("voice/adeel.*"))
+if a.test or not refs:
+    if not a.test: sys.exit("Add a 15-60 second recording of Adeel talking as voice/adeel.m4a (or .mp3/.wav)")
+    run("espeak-ng", "-v", "en-us+m3", "-s", "150", "-w", W + "/ref.wav", "Assalamu alaikum. This is a stand in voice for testing the mystery page pipeline. It speaks for about ten seconds so the converter has something to learn from.")
+else:
+    ff("-i", refs[0], "-ac", "1", "-ar", "16000", "-t", "60", W + "/ref.wav")
+
+# 2. newest videos not done yet
+man_p = os.path.join(ROOT, "manifest.json"); man = json.load(open(man_p)) if os.path.exists(man_p) else {"creator": "@revivalofwisdom3", "videos": []}
+done = {v.get("id") for v in man["videos"]}
+info = json.loads(subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(a.max * 3), a.profile], check=True, capture_output=True, text=True).stdout)
+todo = [e for e in info.get("entries", []) if e.get("id") and e["id"] not in done][: (1 if a.test else a.max)]
+print("new videos:", [e["id"] for e in todo], flush=True)
+
+for e in todo:
+    vid = e["id"]; src = f"{W}/{vid}.mp4"; d = f"{W}/{vid}"; os.makedirs(d, exist_ok=True)
+    run("yt-dlp", "-q", "-f", "mp4/best", "-o", src, e.get("url") or f"{a.profile}/video/{vid}")
+    ff("-i", src, "-vn", "-ac", "2", "-ar", "44100", f"{d}/a.wav")
+    run(sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-d", "cpu", "-o", d, f"{d}/a.wav")
+    sep = f"{d}/htdemucs/a"
+    ff("-i", f"{sep}/vocals.wav", "-ac", "1", "-ar", "24000", f"{d}/voice_in.wav")
+    run("tts", "--model_name", "voice_conversion_models/multilingual/vctk/freevc24", "--source_wav", f"{d}/voice_in.wav", "--target_wav", W + "/ref.wav", "--out_path", f"{d}/voice_out.wav")
+    ff("-i", f"{d}/voice_out.wav", "-i", f"{sep}/no_vocals.wav", "-filter_complex", "[0:a]aresample=44100,volume=1.6[v];[1:a]volume=0.8[m];[v][m]amix=inputs=2:duration=longest:normalize=0[o]", "-map", "[o]", f"{d}/mix.wav")
+    out = os.path.join(OUT, vid + ".mp4")
+    ff("-i", src, "-i", f"{d}/mix.wav", "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out)
+    ff("-ss", "1", "-i", src, "-frames:v", "1", "-q:v", "5", os.path.join(OUT, vid + ".jpg"))
+    title = (e.get("title") or e.get("description") or "").strip().split("\n")[0][:90]
+    man["videos"] = [v for v in man["videos"] if v.get("id") != vid] + [{"id": vid, "file": vid + ".mp4", "poster": vid + ".jpg", "title": title, "added": datetime.datetime.utcfromtimestamp(e.get("timestamp") or 0).isoformat() if e.get("timestamp") else datetime.datetime.utcnow().isoformat()}]
+    shutil.rmtree(d, ignore_errors=True); os.remove(src)
+
+man["videos"].sort(key=lambda v: v.get("added", ""), reverse=True); man["updated"] = datetime.datetime.utcnow().isoformat()
+if not a.test: json.dump(man, open(man_p, "w"), indent=2)
+print("done:", len(todo), "dubbed" + (" (test, not published)" if a.test else ""))

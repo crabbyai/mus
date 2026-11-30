@@ -1,13 +1,18 @@
-name: Dub Mystery videos in Adeel's voice
+name: Dub Mystery videos in Adeel's voice (free)
 
-# Run by hand (Actions → "Dub Mystery videos" → Run workflow), or automatically when new
-# videos are added to portfolio/mystery/originals/. Needs the ELEVENLABS_API_KEY secret
-# (and optionally ELEVENLABS_VOICE_ID) in Settings → Secrets and variables → Actions.
+# Free pipeline: yt-dlp -> Demucs -> FreeVC voice conversion. No accounts or keys.
+# Runs every day for new @revivalofwisdom3 videos, or by hand from the Actions tab.
+# Needs a recording of Adeel talking at voice/adeel.m4a (15-60 seconds). "test" mode uses a stand-in voice.
 on:
   workflow_dispatch:
+    inputs:
+      test: { description: "Test with a stand-in voice (publishes nothing)", type: boolean, default: false }
+      max: { description: "How many new videos", default: "6" }
+  schedule:
+    - cron: "17 9 * * *"
   push:
     branches: [claude/portfolio-website-setup-rpyerk]
-    paths: ["portfolio/mystery/originals/**", "portfolio/mystery/voice/**"]
+    paths: ["voice/**"]
 
 permissions:
   contents: write
@@ -18,21 +23,36 @@ concurrency: { group: dub-mystery, cancel-in-progress: false }
 jobs:
   dub:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { ref: claude/portfolio-website-setup-rpyerk }
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-      - name: Dub every new video
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-        run: node scripts/dub-mystery.mjs
-      - name: Publish the dubbed videos
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q yt-dlp demucs coqui-tts
+      - name: Skip until Adeel's voice is added
+        id: gate
+        run: |
+          if [ "${{ inputs.test }}" = "true" ] || ls voice/adeel.* >/dev/null 2>&1; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "No voice/adeel.* yet - nothing to do."; fi
+      - name: Re-voice new videos
+        if: steps.gate.outputs.go == '1'
+        env: { COQUI_TOS_AGREED: "1" }
+        run: python scripts/dub_free.py --max "${{ inputs.max || '6' }}" ${{ inputs.test && '--test' || '' }}
+      - name: Keep the test result
+        if: inputs.test
+        uses: actions/upload-artifact@v4
+        with: { name: dub-test, path: /tmp/dub-test, retention-days: 3 }
+      - name: Publish
+        if: steps.gate.outputs.go == '1' && !inputs.test
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add portfolio/mystery/dubbed portfolio/mystery/manifest.json
-          git diff --cached --quiet || { git commit -m "chore: dub Mystery videos in Adeel's voice"; git push; gh workflow run pages.yml --ref claude/portfolio-website-setup-rpyerk || true; }
-        env: { GH_TOKEN: "${{ github.token }}" }
+          git add portfolio/mystery
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: new Mystery videos in Adeel's voice"
+          git pull --rebase -q origin claude/portfolio-website-setup-rpyerk && git push
+          gh workflow run pages.yml --ref claude/portfolio-website-setup-rpyerk || true
