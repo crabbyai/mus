@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/portfolio-website-setup-rpyerk]
-    paths: ["rap/in/**", "voice/ardadz.*"]
+    paths: ["rap/in/**"]
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
       - name: Skip until there is a voice and a verse
         id: gate
         run: |
-          if ls voice/ardadz.* voice/adeel.* >/dev/null 2>&1 && ls rap/in/ | grep -qv '^.gitkeep$'; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Need a verse in rap/in/ - nothing to do."; fi
+          if ls voice/ardadz.* voice/adeel.* 2>/dev/null | grep -q . && ls rap/in/ | grep -qv '^.gitkeep$'; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Need a verse in rap/in/ - nothing to do."; fi
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.go == '1'
         with: { python-version: "3.11" }

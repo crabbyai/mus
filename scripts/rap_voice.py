@@ -1,8 +1,8 @@
 """Grime voice studio (free). Put a recorded verse in rap/in/ (Adeel rapping, with or without the beat).
-Demucs splits the vocal from the beat -> FreeVC turns the vocal into the target voice (voice/ardadz.*)
+Demucs splits the vocal from the beat -> FreeVC turns the vocal into the reference voice (voice/adeel.*, nasal tone filtered)
 -> beat mixed back -> rap/out/<name>.mp3, tagged as an AI voice. Verses already in rap/out are skipped."""
 import glob, os, subprocess, sys
-VOICE = sorted(glob.glob("voice/ardadz.*")) or sorted(glob.glob("voice/adeel.*"))   # Adeel's own (de-nasal) voice unless another reference is added; W = "/tmp/rapwork"
+VOICE = sorted(glob.glob("voice/ardadz.*")) or sorted(glob.glob("voice/adeel.*")); W = "/tmp/rapwork"   # Adeel's own de-nasal voice unless another reference is added
 os.makedirs(W, exist_ok=True); os.makedirs("rap/out", exist_ok=True)
 def run(*c): print("+", " ".join(c)[:200], flush=True); subprocess.run(c, check=True)
 def ff(*c): run("ffmpeg", "-y", "-loglevel", "error", *c)
