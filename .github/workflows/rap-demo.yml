@@ -6,6 +6,7 @@ on:
     inputs:
       lyrics: { description: "Lyrics file", default: "rap/lyrics/heart-cold-punjabi.txt" }
       beat: { description: "Beat (without .mp3)", default: "rap/beats/heart-cold-punjabi" }
+      engine: { description: "Voice cloner", type: choice, options: [chatterbox, xtts], default: chatterbox }
 
 permissions:
   contents: write
@@ -24,11 +25,15 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q six coqui-tts "transformers<4.50" soundfile "torch==2.8.0" "torchaudio==2.8.0" --extra-index-url https://download.pytorch.org/whl/cpu
-          pip uninstall -y -q torchcodec || true
+          if [ "${{ inputs.engine || 'chatterbox' }}" = "chatterbox" ]; then
+            pip install -q chatterbox-tts soundfile --extra-index-url https://download.pytorch.org/whl/cpu
+          else
+            pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+            pip install -q six coqui-tts "transformers<4.50" soundfile "torch==2.8.0" "torchaudio==2.8.0" --extra-index-url https://download.pytorch.org/whl/cpu
+            pip uninstall -y -q torchcodec || true
+          fi
       - name: Voice the lyrics
-        env: { COQUI_TOS_AGREED: "1" }
+        env: { COQUI_TOS_AGREED: "1", ENGINE: "${{ inputs.engine || 'chatterbox' }}" }
         run: python scripts/rap_demo.py "${{ inputs.lyrics || 'rap/lyrics/heart-cold-punjabi.txt' }}" "${{ inputs.beat || 'rap/beats/heart-cold-punjabi' }}"
       - uses: actions/upload-artifact@v4
         with: { name: rap-demo, path: rap/out/*-demo.mp3, retention-days: 7 }

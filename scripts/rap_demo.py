@@ -1,6 +1,6 @@
-"""Demo vocal in Adeel's cloned voice (XTTS v2, from voice/adeel.*), one lyric line per bar, mixed over the beat.
+"""Demo vocal in Adeel's cloned voice (Chatterbox by default, or XTTS with ENGINE=xtts; reference from voice/adeel.*), one lyric line per bar, mixed over the beat.
 usage: python scripts/rap_demo.py rap/lyrics/heart-cold-punjabi.txt rap/beats/heart-cold-punjabi
-Writes rap/out/<lyrics name>-demo.mp3 (+ -vocal.wav). XTTS's model licence is non-commercial: this is a demo/guide vocal."""
+Writes rap/out/<lyrics name>-demo.mp3 (+ -vocal.wav). Chatterbox is MIT-licensed; XTTS is non-commercial."""
 import glob, json, os, re, subprocess, sys
 import numpy as np
 SR = 44100
@@ -24,14 +24,30 @@ if [s[0] for s in secs] != names: sys.exit(f"lyric sections {[s[0] for s in secs
 
 W = "/tmp/rapdemo"; os.makedirs(W, exist_ok=True)
 ref = sorted(glob.glob("voice/adeel.*"))[0]
-ff("-i", ref, "-ac", "1", "-ar", "22050", "-t", "30", W + "/ref.wav")
-from TTS.api import TTS
-tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2")
+# pick the cleanest, most continuous 12 seconds of speech as the cloning reference
+full = load(ref); hop = SR // 4; rms = np.array([np.sqrt(np.mean(full[i:i + hop] ** 2)) for i in range(0, len(full) - hop, hop)])
+voiced = rms > np.percentile(rms, 35); win = 48   # 12 s in 0.25 s frames
+best = max(range(0, max(1, len(voiced) - win)), key=lambda i: voiced[i:i + win].sum() - 0.3 * np.std(rms[i:i + win]) / (rms.mean() + 1e-9))
+ff("-ss", f"{best * 0.25:.2f}", "-t", "12", "-i", ref, "-ac", "1", "-ar", "24000", "-af", "highpass=f=80,equalizer=f=1000:t=q:w=1.4:g=-3,loudnorm=I=-18", W + "/ref.wav")
+print(f"reference: {best * 0.25:.1f}s-{best * 0.25 + 12:.1f}s of {ref}", flush=True)
+ENGINE = os.environ.get("ENGINE", "chatterbox")
+if ENGINE == "chatterbox":   # Resemble AI Chatterbox (MIT licence): natural zero-shot cloning with an energy control
+    import torch, torchaudio
+    from chatterbox.tts import ChatterboxTTS
+    model = ChatterboxTTS.from_pretrained(device="cpu")
+    def synth(text, path):
+        torch.manual_seed(7)
+        wav = model.generate(text, audio_prompt_path=W + "/ref.wav", exaggeration=0.75, cfg_weight=0.35, temperature=0.7)
+        torchaudio.save(path, wav, model.sr)
+else:
+    from TTS.api import TTS
+    tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2")
+    def synth(text, path): tts.tts_to_file(text=text, speaker_wav=W + "/ref.wav", language="en", file_path=path, speed=1.15)
 cache = {}
 def say(text):
     if text in cache: return cache[text]
     raw = f"{W}/l{len(cache):03d}.wav"; out = raw.replace(".wav", "_t.wav")
-    tts.tts_to_file(text=text, speaker_wav=W + "/ref.wav", language="en", file_path=raw, speed=1.15)
+    print(f"  line {len(cache) + 1}: {text}", flush=True); synth(text, raw)
     # trim silence at both ends
     ff("-i", raw, "-af", "silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse", out)
     cache[text] = load(out); return cache[text]

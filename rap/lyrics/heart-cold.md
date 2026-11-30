@@ -27,7 +27,7 @@ Took my ring and the gold, now my heart's cold
 But I'm planting seeds where the soil's gold
 Diamond coming back, that's a promise, heart cold
 My heart's cold, my heart's cold
-Multani boy with a story untold
+Pakistani boy with a story untold
 Every bar is a seed, watch it grow
 Diamond coming back — Assalamualaikum, heart cold
 
@@ -48,7 +48,7 @@ Couldn't take the man that I'm building to be
 ## Hook
 
 ## Verse 3 — the farm
-Close my eyes, see Multan in the summer
+Close my eyes, see the farm in the summer
 Chaunsa trees, rows deep, mangoes on mangoes
 Sindhri, Anwar Ratol, my own little kingdom
 Sun on the land and the barakah in it
