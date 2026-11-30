@@ -3,6 +3,7 @@ yt-dlp gets @revivalofwisdom3's newest TikToks -> Demucs splits voice from music
 FreeVC (Coqui) turns the voice into Adeel's (reference: voice/adeel.*) -> music mixed back ->
 portfolio/mystery/dubbed/<id>.mp4 + manifest.json.  --test uses a stand-in voice and doesn't publish."""
 import argparse, glob, json, os, subprocess, sys, shutil, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import vc   # chunked voice conversion
 ap = argparse.ArgumentParser(); ap.add_argument("--max", type=int, default=6); ap.add_argument("--test", action="store_true")
 ap.add_argument("--profile", default="https://www.tiktok.com/@revivalofwisdom3"); a = ap.parse_args()
 ROOT = "portfolio/mystery"; OUT = "/tmp/dub-test" if a.test else os.path.join(ROOT, "dubbed"); W = "/tmp/dubwork"
@@ -43,7 +44,7 @@ def dub(e):
     run(sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-d", "cpu", "-o", d, f"{d}/a.wav")
     sep = f"{d}/htdemucs/a"
     ff("-i", f"{sep}/vocals.wav", "-ac", "1", "-ar", "24000", f"{d}/voice_in.wav")
-    run("tts", "--model_name", "voice_conversion_models/multilingual/vctk/freevc24", "--source_wav", f"{d}/voice_in.wav", "--target_wav", W + "/ref.wav", "--out_path", f"{d}/voice_out.wav")
+    vc.convert(f"{d}/voice_in.wav", W + "/ref.wav", f"{d}/voice_out.wav")
     ff("-i", f"{d}/voice_out.wav", "-i", f"{sep}/no_vocals.wav", "-filter_complex", "[0:a]aresample=44100,equalizer=f=1000:t=q:w=1.4:g=-4,equalizer=f=450:t=q:w=1.2:g=-2,volume=1.6[v];[1:a]volume=0.8[m];[v][m]amix=inputs=2:duration=longest:normalize=0[o]", "-map", "[o]", f"{d}/mix.wav")
     out = os.path.join(OUT, vid + ".mp4")
     if has_video:

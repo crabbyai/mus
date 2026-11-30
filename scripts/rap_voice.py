@@ -2,6 +2,7 @@
 Demucs splits the vocal from the beat -> FreeVC turns the vocal into the reference voice (voice/adeel.*, nasal tone filtered)
 -> beat mixed back -> rap/out/<name>.mp3, tagged as an AI voice. Verses already in rap/out are skipped."""
 import glob, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import vc   # chunked voice conversion
 VOICE = sorted(glob.glob("voice/ardadz.*")) or sorted(glob.glob("voice/adeel.*")); W = "/tmp/rapwork"   # Adeel's own de-nasal voice unless another reference is added
 os.makedirs(W, exist_ok=True); os.makedirs("rap/out", exist_ok=True)
 def run(*c): print("+", " ".join(c)[:200], flush=True); subprocess.run(c, check=True)
@@ -17,8 +18,7 @@ for p in todo:
     run(sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-d", "cpu", "-o", d, f"{d}/a.wav")
     sep = f"{d}/htdemucs/a"
     ff("-i", f"{sep}/vocals.wav", "-ac", "1", "-ar", "24000", f"{d}/v_in.wav")
-    run("tts", "--model_name", "voice_conversion_models/multilingual/vctk/freevc24", "--source_wav", f"{d}/v_in.wav",
-        "--target_wav", W + "/ref.wav", "--out_path", f"{d}/v_out.wav")
+    vc.convert(f"{d}/v_in.wav", W + "/ref.wav", f"{d}/v_out.wav")
     # grime vocal chain: tight low end, presence, compression, then the beat back underneath
     ff("-i", f"{d}/v_out.wav", "-i", f"{sep}/no_vocals.wav", "-filter_complex",
        "[0:a]aresample=44100,highpass=f=90,equalizer=f=1000:t=q:w=1.4:g=-4,equalizer=f=450:t=q:w=1.2:g=-2,equalizer=f=3000:t=q:w=1.2:g=3,acompressor=threshold=-18dB:ratio=4:attack=5:release=80,volume=1.7[v];"
