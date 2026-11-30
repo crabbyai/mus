@@ -7,13 +7,16 @@ SR = 44100; BPM = 140; BEAT = 60 / BPM; BAR = 4 * BEAT; STEP = BEAT / 4
 rng = np.random.default_rng(11)
 SECTIONS = [("intro", 8), ("verse", 16), ("hook", 8), ("verse", 16), ("hook", 8), ("verse", 16), ("hook", 8), ("outro", 8)]
 N = int((sum(n for _, n in SECTIONS) * BAR + 6) * SR)
-L = np.zeros(N); R = np.zeros(N)
+L = np.zeros(N); R = np.zeros(N); ML = np.zeros(N); MR = np.zeros(N); WL = np.zeros(N); WR = np.zeros(N)
+KICKS = []
 
 def hz(m): return 440 * 2 ** ((m - 69) / 12)
 def t(n): return np.arange(n) / SR
-def add(sig, at, gain=1.0, pan=0.0):
-    i = int(at * SR); sig = sig[: max(0, N - i)]
-    L[i:i + len(sig)] += sig * gain * (1 - max(0, pan)); R[i:i + len(sig)] += sig * gain * (1 + min(0, pan))
+def add(sig, at, gain=1.0, pan=0.0, bus="d", send=0.0):
+    i = int(at * SR); sig = sig[: max(0, N - i)] * gain; j = i + len(sig)
+    a, b = (L, R) if bus == "d" else (ML, MR)
+    a[i:j] += sig * (1 - max(0, pan)); b[i:j] += sig * (1 + min(0, pan))
+    if send: WL[i:j] += sig * send * (1 - max(0, pan)); WR[i:j] += sig * send * (1 + min(0, pan))
 def fir_lp(x, fc, taps=255):
     n = np.arange(taps) - (taps - 1) / 2; h = np.sinc(2 * fc / SR * n) * np.hanning(taps); h /= h.sum()
     m = len(x) + taps - 1; k = 1 << (m - 1).bit_length(); d = (taps - 1) // 2
@@ -66,8 +69,20 @@ def choir(notes, dur, v=1.0):   # "aah" choir: detuned saws through two vowel fo
     env = np.minimum(1, tt / 0.9) * np.minimum(1, (dur - tt) / 0.8).clip(0)
     return s * env * 0.045 * v
 
+def strings(m, dur, v=1.0):   # cinematic low strings: detuned saws, slow bow, vibrato
+    n = int(dur * SR); tt = t(n); s = np.zeros(n)
+    for det in (-0.1, 0.0, 0.1):
+        vib = 1 + 0.003 * np.sin(2 * np.pi * 5.5 * tt + rng.random() * 6) * np.minimum(1, tt / 0.8)
+        s += 2 * ((np.cumsum(np.full(n, hz(m + det)) * vib) / SR) % 1) - 1
+    env = np.minimum(1, tt / 0.35) * np.minimum(1, (dur - tt) / 0.4).clip(0)
+    return fir_lp(s, 1800) * env * 0.07 * v
+def crackle(n):
+    c = np.zeros(n); k = rng.integers(0, n, n // 900); c[k] = rng.standard_normal(len(k)) * 0.5
+    return fir_lp(c, 6000) + fir_lp(rng.standard_normal(n), 300) * 0.01
+
 # ---------- harmony: Em | Cmaj7 | Am | B7  (sad i - VI - iv - V) ----------
 ROOT = [28, 24, 33, 23]                                    # E1 C1 A1 B0
+CELLO = [[40, 47], [36, 43], [45, 52], [35, 42]]           # low string pairs
 LH = [[40, 47, 52], [36, 43, 52], [45, 52, 57], [35, 42, 51]]   # piano left hand
 CH = [[64, 67, 71], [64, 67, 71], [64, 69, 72], [63, 66, 71]]   # choir
 # piano right hand, 2-bar phrase in 16th steps (0-31): sad, sparse, leaves room for the vocal
@@ -86,15 +101,20 @@ for name, nbars in SECTIONS:
         full = name in ("verse", "hook")
         # piano: left hand every bar, right hand phrase every 2 bars (hook uses the higher phrase)
         lh_v = 0.8 if name != "outro" else 0.8 * (1 - prog * 0.8)
-        for i, m in enumerate(LH[ci]): add(piano(m, BAR * 1.2, 0.9), at + i * 0.012, lh_v, -0.2)
+        for i, m in enumerate(LH[ci]): add(piano(m, BAR * 1.2, 0.9), at + i * 0.012, lh_v, -0.2, 'm', 0.25)
         if b % 2 == 0:
             ph = RH_B if name == "hook" else RH_A
             for s, m in ph:
                 if name == "verse" and s % 8 == 4 and b % 4 == 2: continue   # thin out under verses
-                add(piano(m, 2.2, 1.0), at + s * STEP, 0.85 if name != "verse" else 0.6, 0.15)
-                add(piano(m, 2.2, 1.0), at + s * STEP + 0.375, 0.18, -0.4)   # soft echo
+                add(piano(m, 2.2, 1.0), at + s * STEP, 0.85 if name != "verse" else 0.6, 0.15, 'm', 0.35)
+                add(piano(m, 2.2, 1.0), at + s * STEP + 0.375, 0.18, -0.4, 'm', 0.3)   # soft echo
         if name in ("intro", "hook", "outro"):
-            add(choir(CH[ci], BAR + 0.5, 1.0), at, 0.9 if name == "hook" else 0.6)
+            add(choir(CH[ci], BAR + 0.5, 1.0), at, 0.9 if name == "hook" else 0.6, 0, 'm', 0.6)
+        if name == "hook" or (name == "verse" and b >= 8) or (name == "intro" and b >= 4):
+            for i, m in enumerate(CELLO[ci]): add(strings(m, BAR + 0.3), at, 0.8 if name == "hook" else 0.5, -0.35 + 0.7 * i, 'm', 0.4)
+        if name == "hook" and b % 2 == 1:   # choir "hey" stab on the last 16th
+            add(choir([CH[ci][0] + 12, CH[ci][2] + 12], 0.35) * np.linspace(1, 0, int(0.35 * SR)) ** 2 * 3, at + 14 * STEP, 0.7, 0.2, 'm', 0.5)
+        if name in ("intro", "outro"): add(crackle(int(BAR * SR)), at, 0.5, 0, 'm')
         if not full:
             if name == "intro" and b == 7:   # 808 teaser + hat roll into verse 1
                 add(b808(ROOT[ci], BAR * 0.5, None, 0.8), at, 0.7)
@@ -103,8 +123,8 @@ for name, nbars in SECTIONS:
         stop = 12 if (last and name == "verse") else 16      # drop the last beat before the hook
         # drums
         for s in (K_B if b % 2 else K_A):
-            if s < stop: add(kick(), at + s * STEP, 0.75)
-        add(snare(), at + 8 * STEP, 0.7, 0.05)                 # half-time snare on beat 3
+            if s < stop: add(kick(), at + s * STEP, 0.75); KICKS.append(at + s * STEP)
+        add(snare(), at + 8 * STEP, 0.7, 0.05, 'd', 0.25)                 # half-time snare on beat 3
         if b % 4 == 3 and stop == 16: add(snare(0.5), at + 15 * STEP, 0.4, 0.05)   # drill ghost snare
         if b % 2 == 1: add(rim(), at + 13 * STEP, 0.6, -0.3)
         pat = b % 4
@@ -128,6 +148,26 @@ for name, nbars in SECTIONS:
     bar0 += nbars * BAR
 
 # ---------- master ----------
+INTRO_END = 8 * BAR
+ir_n = int(2.4 * SR); it = t(ir_n)
+def make_ir():
+    x = rng.standard_normal(ir_n) * np.exp(-it * 2.9); x[: int(0.018 * SR)] = 0   # pre-delay
+    return fir_lp(x, 5000)
+def conv(x, h):
+    k = 1 << (len(x) + len(h) - 2).bit_length()
+    return np.fft.irfft(np.fft.rfft(x, k) * np.fft.rfft(h, k), k)[: len(x)]
+WL = fir_hp(WL, 250); WR = fir_hp(WR, 250)
+revL = conv(WL, make_ir()); revR = conv(WR, make_ir())
+rs = 0.6 / max(1e-9, np.abs(np.stack([revL, revR])).max()) * max(np.abs(ML).max(), np.abs(MR).max())
+ML += revL * rs * 0.55; MR += revR * rs * 0.55
+duck = np.ones(N); tt = t(int(0.25 * SR))
+for k in KICKS:
+    i = int(k * SR); seg = duck[i:i + len(tt)]; seg[:] = np.minimum(seg, 1 - 0.4 * np.exp(-tt / 0.09)[: len(seg)])
+ML *= duck; MR *= duck
+ie = int(INTRO_END * SR)   # intro sounds like an old record, then opens up on the drop
+for a in (ML, MR):
+    lo = fir_lp(a[:ie], 1400); a[:ie] = fir_hp(lo, 180) * 2.2
+L += ML; R += MR
 mix = np.stack([L, R])[:, : int((bar0 + 4) * SR)]
 fade = int(4 * SR); mix[:, -fade:] *= np.linspace(1, 0, fade)
 mix = np.tanh(mix / np.abs(mix).max() * 1.3); mix *= 0.95 / np.abs(mix).max()
