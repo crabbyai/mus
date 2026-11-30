@@ -1,19 +1,16 @@
 name: Rap demo in Adeel's voice (free)
 
-# Voices every line of the lyrics in Adeel's cloned voice and mixes it over the beat -> rap/out/<beat>-demo.mp3
+# Voices every line of the lyrics in Adeel's cloned voice and mixes it over the beat -> rap/out/<lyrics>-demo.mp3
 on:
   workflow_dispatch:
     inputs:
       lyrics: { description: "Lyrics file", default: "rap/lyrics/heart-cold-punjabi.txt" }
       beat: { description: "Beat (without .mp3)", default: "rap/beats/heart-cold-punjabi" }
-  push:
-    branches: [claude/portfolio-website-setup-rpyerk]
-    paths: ["rap/lyrics/*.txt"]
 
 permissions:
   contents: write
 
-concurrency: { group: rap-demo, cancel-in-progress: true }
+concurrency: { group: "rap-demo-${{ inputs.lyrics }}", cancel-in-progress: true }
 
 jobs:
   demo:

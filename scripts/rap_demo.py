@@ -1,6 +1,6 @@
 """Demo vocal in Adeel's cloned voice (XTTS v2, from voice/adeel.*), one lyric line per bar, mixed over the beat.
 usage: python scripts/rap_demo.py rap/lyrics/heart-cold-punjabi.txt rap/beats/heart-cold-punjabi
-Writes rap/out/<beat name>-demo.mp3 (+ -vocal.wav). XTTS's model licence is non-commercial: this is a demo/guide vocal."""
+Writes rap/out/<lyrics name>-demo.mp3 (+ -vocal.wav). XTTS's model licence is non-commercial: this is a demo/guide vocal."""
 import glob, json, os, re, subprocess, sys
 import numpy as np
 SR = 44100
@@ -51,7 +51,7 @@ for (name, lines), s in zip(secs, meta["sections"]):
             d = int(0.017 * SR); dbl[at + d:at + d + len(v)] += v[: max(0, total - at - d)] * 0.55
 import soundfile
 soundfile.write(f"{W}/vox.wav", np.stack([vox + dbl * 0.3, vox + dbl]).T * 0.9 / max(1e-9, np.abs(vox + dbl).max()), SR)
-name = os.path.basename(beat); os.makedirs("rap/out", exist_ok=True)
+name = os.path.splitext(os.path.basename(lyrics_p))[0]; os.makedirs("rap/out", exist_ok=True)
 # vocal chain: clean lows, keep the nasal band down, presence, compression, a little room
 chain = ("highpass=f=90,equalizer=f=1000:t=q:w=1.4:g=-4,equalizer=f=450:t=q:w=1.2:g=-2,equalizer=f=3500:t=q:w=1.0:g=3,"
          "acompressor=threshold=-20dB:ratio=4:attack=4:release=90:makeup=3,aecho=0.8:0.5:60|110:0.18|0.10")
@@ -59,6 +59,6 @@ ff("-i", f"{W}/vox.wav", "-af", chain, f"rap/out/{name}-vocal.wav")
 ff("-i", f"rap/out/{name}-vocal.wav", "-i", beat + ".mp3", "-filter_complex",
    "[0:a]volume=1.0[v];[1:a]volume=0.62[b];[v][b]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-12:TP=-1:LRA=9[o]",
    "-map", "[o]", "-c:a", "libmp3lame", "-b:a", "224k",
-   "-metadata", f"title=Heart Cold (demo)", "-metadata", "artist=Adeel Rahman", "-metadata", "comment=Guide vocal in Adeel's AI-cloned voice", f"rap/out/{name}-demo.mp3")
+   "-metadata", f"title={name.replace('-', ' ').title()} (demo)", "-metadata", "artist=Adeel Rahman", "-metadata", "comment=Guide vocal in Adeel's AI-cloned voice", f"rap/out/{name}-demo.mp3")
 os.remove(f"rap/out/{name}-vocal.wav")
 print("done:", f"rap/out/{name}-demo.mp3", len(cache), "lines voiced")
