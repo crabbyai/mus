@@ -69,3 +69,7 @@ Heart's cold now
 But cold keeps things fresh, innit
 Like mangoes
 Assalamualaikum
+
+---
+**Beat:** `rap/beats/heart-cold-beat.mp3` (original, 140 BPM, E minor). Made by `scripts/make_beat.py`.
+Map: 0:00 intro (spoken intro) · 0:13 verse 1 · 0:41 hook · 0:54 verse 2 · 1:22 hook · 1:35 verse 3 · 2:03 hook · 2:17 outro (spoken outro)
