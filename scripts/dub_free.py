@@ -22,15 +22,23 @@ else:
 man_p = os.path.join(ROOT, "manifest.json"); man = json.load(open(man_p)) if os.path.exists(man_p) else {"creator": "@revivalofwisdom3", "videos": []}
 done = {v.get("id") for v in man["videos"]}
 info = json.loads(subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(a.max * 3), a.profile], check=True, capture_output=True, text=True).stdout)
-todo = [e for e in info.get("entries", []) if e.get("id") and e["id"] not in done][: (1 if a.test else a.max)]
+todo = [e for e in info.get("entries", []) if e.get("id") and e["id"] not in done][: (3 if a.test else a.max)]
 print("new videos:", [e["id"] for e in todo], flush=True)
 
-for e in todo:
-    vid = e["id"]; src = f"{W}/{vid}.mp4"; d = f"{W}/{vid}"; os.makedirs(d, exist_ok=True)
-    run("yt-dlp", "-q", "-f", "bv*+ba/b", "--merge-output-format", "mp4", "--write-thumbnail", "--convert-thumbnails", "jpg", "-o", f"{W}/{vid}.%(ext)s", e.get("url") or f"{a.profile}/video/{vid}")
-    if not os.path.exists(src): src = (glob.glob(f"{W}/{vid}.mp4") + [p for p in glob.glob(f"{W}/{vid}.*") if not p.endswith(".jpg")])[0]
-    has_video = bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=index", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip())
+IMG = (".jpg", ".jpeg", ".png", ".webp", ".image")
+def dub(e):
+    vid = e["id"]; d = f"{W}/{vid}"; os.makedirs(d, exist_ok=True)
+    run("yt-dlp", "-q", "-f", "bv*+ba/b/ba", "--merge-output-format", "mp4", "--write-thumbnail", "--convert-thumbnails", "jpg", "-o", f"{W}/{vid}.%(ext)s", e.get("url") or f"{a.profile}/video/{vid}")
+    files = glob.glob(f"{W}/{vid}.*")
+    media = sorted([p for p in files if not p.lower().endswith(IMG)], key=lambda p: not p.endswith(".mp4"))
+    imgs = [p for p in files if p.lower().endswith(IMG)]
+    if not media: print("skip", vid, "- no audio/video downloaded (photo post without sound?)", flush=True); return False
+    src = media[0]
+    probe = lambda kind: bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", kind, "-show_entries", "stream=index", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip())
+    if not probe("a"): print("skip", vid, "- no sound track", flush=True); return False
+    has_video = probe("v")
     thumb = f"{W}/{vid}.jpg"
+    if not os.path.exists(thumb) and imgs: ff("-i", imgs[0], "-frames:v", "1", thumb)
     ff("-i", src, "-vn", "-ac", "2", "-ar", "44100", f"{d}/a.wav")
     run(sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-d", "cpu", "-o", d, f"{d}/a.wav")
     sep = f"{d}/htdemucs/a"
@@ -47,9 +55,20 @@ for e in todo:
         shutil.copy(thumb, os.path.join(OUT, vid + ".jpg"))
     title = (e.get("title") or e.get("description") or "").strip().split("\n")[0][:90]
     man["videos"] = [v for v in man["videos"] if v.get("id") != vid] + [{"id": vid, "file": vid + ".mp4", "poster": vid + ".jpg", "title": title, "added": datetime.datetime.utcfromtimestamp(e.get("timestamp") or 0).isoformat() if e.get("timestamp") else datetime.datetime.utcnow().isoformat()}]
-    shutil.rmtree(d, ignore_errors=True)
-    for p in glob.glob(f"{W}/{vid}.*"): os.remove(p)
+    return True
+
+
+n = 0
+for e in todo:
+    try:
+        n += bool(dub(e))
+    except Exception as x:
+        print("failed", e["id"], x, flush=True)
+    shutil.rmtree(f"{W}/{e['id']}", ignore_errors=True)
+    for p in glob.glob(f"{W}/{e['id']}.*"): os.remove(p)
+    if a.test and n: break
+if todo and not n: sys.exit("nothing could be dubbed")
 
 man["videos"].sort(key=lambda v: v.get("added", ""), reverse=True); man["updated"] = datetime.datetime.utcnow().isoformat()
 if not a.test: json.dump(man, open(man_p, "w"), indent=2)
-print("done:", len(todo), "dubbed" + (" (test, not published)" if a.test else ""))
+print("done:", n, "dubbed" + (" (test, not published)" if a.test else ""))
