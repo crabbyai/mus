@@ -1,0 +1,46 @@
+name: Grime voice studio (free)
+
+# Drop a recorded verse into rap/in/ and it comes back in rap/out/ in the voice from voice/ardadz.*.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/portfolio-website-setup-rpyerk]
+    paths: ["rap/in/**", "voice/ardadz.*"]
+
+permissions:
+  contents: write
+
+concurrency: { group: rap-voice, cancel-in-progress: false }
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/portfolio-website-setup-rpyerk }
+      - name: Skip until there is a voice and a verse
+        id: gate
+        run: |
+          if ls voice/ardadz.* >/dev/null 2>&1 && ls rap/in/ | grep -qv '^.gitkeep$'; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Need voice/ardadz.* and a verse in rap/in/ - nothing to do."; fi
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with: { python-version: "3.11" }
+      - name: Tools
+        if: steps.gate.outputs.go == '1'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs six "coqui-tts[codec]"
+      - name: Convert verses
+        if: steps.gate.outputs.go == '1'
+        env: { COQUI_TOS_AGREED: "1" }
+        run: python scripts/rap_voice.py
+      - name: Save results
+        if: steps.gate.outputs.go == '1'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rap/out
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: new grime verses converted"
+          git pull --rebase -q origin claude/portfolio-website-setup-rpyerk && git push
