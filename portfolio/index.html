@@ -1192,7 +1192,7 @@ html{scroll-padding-top:70px}
 .lv__galinks{display:flex;flex-wrap:wrap;gap:.4rem}.lv__galinks a{padding:.35rem .8rem;border-radius:999px;background:rgba(110,180,255,.15);border:1px solid rgba(110,180,255,.45);color:#d8ecff!important;font:700 .78rem system-ui,sans-serif;text-decoration:none}
 
 /* 3D game full screen */
-.g3--full{position:fixed!important;inset:0!important;z-index:5000!important;border-radius:0!important;border:0!important;width:100vw;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.g3--full{position:fixed!important;inset:0!important;z-index:2147483000!important;transform:none!important;margin:0!important;border-radius:0!important;border:0!important;width:100vw;height:100vh;height:100dvh;display:flex;flex-direction:column}
 .g3--full .g3__head,.g3--full .g3__keys{display:none}
 .g3--full .g3__stage{flex:1;aspect-ratio:auto!important;height:100%}
 .g3-lock,.g3-lock body{overflow:hidden!important}
@@ -2011,10 +2011,15 @@ html{scroll-padding-top:70px}
   var hint = document.createElement("button"); hint.type = "button"; hint.className = "g3__fsh"; hint.innerHTML = "⛶ Tap to play full screen";
   stage.appendChild(x); stage.appendChild(hint);
   function nudge() { [50, 250, 600].forEach(function (t) { setTimeout(function () { window.dispatchEvent(new Event("resize")); }, t); }); }
+  var lockY = 0;
   function isFull() { return box.classList.contains("g3--full"); }
   function enter() {
     if (isFull()) return;
+    // move the game to the top of the page so nothing on the page can sit on top of it
+    if (!box.__home) { box.__home = document.createComment("g3-home"); box.parentNode.insertBefore(box.__home, box); }
+    document.body.appendChild(box);
     box.classList.add("g3--full"); document.documentElement.classList.add("g3-lock");
+    lockY = window.scrollY; document.body.style.position = "fixed"; document.body.style.top = -lockY + "px"; document.body.style.left = "0"; document.body.style.right = "0";
     var rq = box.requestFullscreen || box.webkitRequestFullscreen;
     if (rq) { try { var r = rq.call(box); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
     try { screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(function () {}); } catch (e) {}
@@ -2023,6 +2028,8 @@ html{scroll-padding-top:70px}
   function exit() {
     if (!isFull()) return;
     box.classList.remove("g3--full"); document.documentElement.classList.remove("g3-lock");
+    if (box.__home && box.__home.parentNode) box.__home.parentNode.insertBefore(box, box.__home);
+    document.body.style.position = ""; document.body.style.top = ""; document.body.style.left = ""; document.body.style.right = ""; window.scrollTo(0, lockY);
     if (document.fullscreenElement || document.webkitFullscreenElement) { var ex = document.exitFullscreen || document.webkitExitFullscreen; try { ex && ex.call(document); } catch (e) {} }
     nudge();
   }
