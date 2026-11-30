@@ -1,6 +1,6 @@
 name: Grime voice studio (free)
 
-# Drop a recorded verse into rap/in/ and it comes back in rap/out/ in the voice from voice/ardadz.*.
+# Drop a recorded verse into rap/in/ and it comes back in rap/out/ in Adeel's clean (non-nasal) voice.
 on:
   workflow_dispatch:
   push:
@@ -22,7 +22,7 @@ jobs:
       - name: Skip until there is a voice and a verse
         id: gate
         run: |
-          if ls voice/ardadz.* >/dev/null 2>&1 && ls rap/in/ | grep -qv '^.gitkeep$'; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Need voice/ardadz.* and a verse in rap/in/ - nothing to do."; fi
+          if ls voice/ardadz.* voice/adeel.* >/dev/null 2>&1 && ls rap/in/ | grep -qv '^.gitkeep$'; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Need a verse in rap/in/ - nothing to do."; fi
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.go == '1'
         with: { python-version: "3.11" }
