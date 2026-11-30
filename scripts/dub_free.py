@@ -27,7 +27,10 @@ print("new videos:", [e["id"] for e in todo], flush=True)
 
 for e in todo:
     vid = e["id"]; src = f"{W}/{vid}.mp4"; d = f"{W}/{vid}"; os.makedirs(d, exist_ok=True)
-    run("yt-dlp", "-q", "-f", "mp4/best", "-o", src, e.get("url") or f"{a.profile}/video/{vid}")
+    run("yt-dlp", "-q", "-f", "bv*+ba/b", "--merge-output-format", "mp4", "--write-thumbnail", "--convert-thumbnails", "jpg", "-o", f"{W}/{vid}.%(ext)s", e.get("url") or f"{a.profile}/video/{vid}")
+    if not os.path.exists(src): src = (glob.glob(f"{W}/{vid}.mp4") + [p for p in glob.glob(f"{W}/{vid}.*") if not p.endswith(".jpg")])[0]
+    has_video = bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=index", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip())
+    thumb = f"{W}/{vid}.jpg"
     ff("-i", src, "-vn", "-ac", "2", "-ar", "44100", f"{d}/a.wav")
     run(sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-d", "cpu", "-o", d, f"{d}/a.wav")
     sep = f"{d}/htdemucs/a"
@@ -35,11 +38,17 @@ for e in todo:
     run("tts", "--model_name", "voice_conversion_models/multilingual/vctk/freevc24", "--source_wav", f"{d}/voice_in.wav", "--target_wav", W + "/ref.wav", "--out_path", f"{d}/voice_out.wav")
     ff("-i", f"{d}/voice_out.wav", "-i", f"{sep}/no_vocals.wav", "-filter_complex", "[0:a]aresample=44100,equalizer=f=1000:t=q:w=1.4:g=-4,equalizer=f=450:t=q:w=1.2:g=-2,volume=1.6[v];[1:a]volume=0.8[m];[v][m]amix=inputs=2:duration=longest:normalize=0[o]", "-map", "[o]", f"{d}/mix.wav")
     out = os.path.join(OUT, vid + ".mp4")
-    ff("-i", src, "-i", f"{d}/mix.wav", "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out)
-    ff("-ss", "1", "-i", src, "-frames:v", "1", "-q:v", "5", os.path.join(OUT, vid + ".jpg"))
+    if has_video:
+        ff("-i", src, "-i", f"{d}/mix.wav", "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out)
+        ff("-ss", "1", "-i", src, "-frames:v", "1", "-q:v", "5", os.path.join(OUT, vid + ".jpg"))
+    else:   # photo/slideshow post: show its cover picture under the new voice
+        if not os.path.exists(thumb): ff("-f", "lavfi", "-i", "color=c=0x14081f:s=720x1280", "-frames:v", "1", thumb)
+        ff("-loop", "1", "-i", thumb, "-i", f"{d}/mix.wav", "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2:color=0x14081f,format=yuv420p", "-c:v", "libx264", "-tune", "stillimage", "-preset", "veryfast", "-r", "24", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out)
+        shutil.copy(thumb, os.path.join(OUT, vid + ".jpg"))
     title = (e.get("title") or e.get("description") or "").strip().split("\n")[0][:90]
     man["videos"] = [v for v in man["videos"] if v.get("id") != vid] + [{"id": vid, "file": vid + ".mp4", "poster": vid + ".jpg", "title": title, "added": datetime.datetime.utcfromtimestamp(e.get("timestamp") or 0).isoformat() if e.get("timestamp") else datetime.datetime.utcnow().isoformat()}]
-    shutil.rmtree(d, ignore_errors=True); os.remove(src)
+    shutil.rmtree(d, ignore_errors=True)
+    for p in glob.glob(f"{W}/{vid}.*"): os.remove(p)
 
 man["videos"].sort(key=lambda v: v.get("added", ""), reverse=True); man["updated"] = datetime.datetime.utcnow().isoformat()
 if not a.test: json.dump(man, open(man_p, "w"), indent=2)
