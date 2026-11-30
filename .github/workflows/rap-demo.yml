@@ -28,7 +28,7 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "coqui-tts[codec]" soundfile
+          pip install -q six "coqui-tts[codec]" soundfile
       - name: Voice the lyrics
         env: { COQUI_TOS_AGREED: "1" }
         run: python scripts/rap_demo.py "${{ inputs.lyrics || 'rap/lyrics/heart-cold-punjabi.txt' }}" "${{ inputs.beat || 'rap/beats/heart-cold-punjabi' }}"
