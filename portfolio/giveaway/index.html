@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Win an iPhone 18 Pro · Giveaway · Adeel Rahman</title>
+<meta name="description" content="Free to enter: win a PTA-Approved iPhone 18 Pro from @PakistaniMangoes. One winner, drawn at random. Official rules inside." />
+<meta name="theme-color" content="#0b0a14" />
+<meta property="og:title" content="Win a PTA-Approved iPhone 18 Pro" />
+<meta property="og:description" content="Free to enter. One winner drawn at random." />
+<meta property="og:image" content="../assets/giveaway/iphone-blue.webp" />
+<link rel="stylesheet" href="../css/fonts.css" />
+<style>
+:root{--bg:#0b0a14;--gold:#e8c87e;--muted:#a59fb5;--line:rgba(232,200,126,.25)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2b1d48,var(--bg) 60%);color:#f3eee3;font:400 1rem/1.65 "Manrope",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 120px}
+.back{display:inline-block;margin-bottom:1rem;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;background:rgba(0,0,0,.35)}
+.rules{margin-top:2.4rem;padding:1.3rem 1.3rem 1rem;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.rules h2{margin:0 0 .6rem;font:500 1.7rem "Playfair Display",Georgia,serif;color:#fff3c8}
+.rules h3{margin:1.2rem 0 .2rem;font-size:1rem;color:var(--gold)}
+.rules p,.rules li{color:#d9d3e4;font-size:.92rem}
+.rules ol{padding-left:1.2rem}
+.rules a{color:var(--gold)}
+.note{font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Home</a>
+  <div id="gw-inline"></div>
+
+  <section class="rules" id="rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">Official Rules</h2>
+    <div id="rules-body"><p class="note">Loading the rules…</p></div>
+  </section>
+</div>
+<script src="../coach/config.js?v=10"></script>
+<script>
+(function () {
+  var C = window.COACH || {}, G = C.giveaway || {};
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function day(iso) { return iso ? new Date(iso + "T12:00:00Z").toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }) : "to be announced"; }
+  var prize = esc(G.prize || "PTA-Approved iPhone 18 Pro"), wa = esc(C.whatsappName || "@PakistaniMangoes");
+  var phone = C.whatsapp ? "+" + esc(C.whatsapp).replace(/^1(\d{3})(\d{3})(\d{4})$/, "1 $1 $2 $3") : "";
+  document.getElementById("rules-body").innerHTML =
+    "<h3>1. Sponsor</h3><p>This giveaway is run by Adeel Rahman (" + wa + " on WhatsApp" + (phone ? ", " + phone : "") + (C.email ? ", " + esc(C.email) : "") + "). " +
+    "<b>Apple Inc. is not a sponsor of this giveaway and is not involved in it in any way.</b> iPhone is a trademark of Apple Inc.</p>" +
+    "<h3>2. Giveaway period</h3><p>Entries are accepted from " + day(G.startDate) + " until " + day(G.drawDate) + " at 7:59 pm Eastern Time.</p>" +
+    "<h3>3. Who can enter</h3><p>" + esc(G.eligibility) + " Adeel Rahman and his immediate family and household members can't win.</p>" +
+    "<h3>4. How to enter</h3><p><b>No purchase necessary.</b> Entering is free. Fill in the entry form on this page (or tap one of the parachute drops on the site) with your name, email and WhatsApp number, answer the skill-testing question, and agree to these rules. " +
+    "Limit one entry per person. Duplicate entries, entries made with fake details, or entries made with bots or scripts are void. Buying anything does not improve your chances.</p>" +
+    "<h3>5. Prize</h3><p>One (1) " + prize + " in the winner's choice of available colour (Blue, Silver, Burgundy or Black)" + (G.prizeValue ? ", approximate retail value " + esc(G.prizeValue) : "") + ". " + esc(G.delivery) +
+    " The prize must be accepted as awarded and can't be exchanged for cash, except that the sponsor may substitute a prize of equal or greater value if this one becomes unavailable.</p>" +
+    "<h3>6. The draw</h3><p>One winner will be drawn at random from all eligible entries on " + day(G.drawDate) + " at 8:00 pm Eastern Time. The chances of winning depend on the number of eligible entries received.</p>" +
+    "<h3>7. Claiming the prize</h3><p>The selected entrant will be contacted by WhatsApp and email within 2 days of the draw. To win, they must reply within 7 days, correctly answer a skill-testing question without help, and confirm they meet the eligibility rules. " +
+    "If they can't be reached in time or don't meet these rules, another entry will be drawn. The winner's first name and city may be announced on the sponsor's pages, with their permission.</p>" +
+    "<h3>8. Your information</h3><p>Your name, email and WhatsApp number are used only to run this giveaway and contact the winner. They are kept in the sponsor's private Google account, never sold or shared, and deleted 60 days after the draw, unless you ticked the optional box to hear about future giveaways and mango shipments. " +
+    "You can unsubscribe from those messages at any time by replying STOP or emailing the sponsor.</p>" +
+    "<h3>9. General</h3><p>The sponsor isn't responsible for entries that are lost, late or incomplete because of technical problems. If the giveaway can't run as planned, the sponsor may cancel or change it, and will award the prize by random draw from eligible entries received before the change. Void where prohibited by law. By entering you agree to these rules.</p>";
+})();
+</script>
+<script src="../coach/giveaway.js?v=1"></script>
+<script src="../coach/live.js?v=25" defer></script>
+<script src="../coach/extras.js?v=8" defer></script>
+</body>
+</html>

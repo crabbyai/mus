@@ -35,5 +35,22 @@ window.COACH = {
   analyticsEmbed: "",
 
   // Google Tag Manager container (manages Google Analytics and other tags from tagmanager.google.com)
-  googleTagManager: ""   // was GTM-WTZCNTXN; off so visits aren't counted twice now Analytics is connected directly
+  googleTagManager: "",   // was GTM-WTZCNTXN; off so visits aren't counted twice now Analytics is connected directly
+
+  // iPhone giveaway: parachute drops on every page + entry form + official rules at /giveaway/.
+  // It only goes live for visitors once drawDate AND formAction are filled in (until then only your
+  // unlocked devices, or any link ending in ?giveaway=preview, can see it). Entries go to your private Google Sheet.
+  giveaway: {
+    prize: "PTA-Approved iPhone 18 Pro",
+    prizeValue: "",              // approximate retail value, e.g. "CA$1,750": required in the rules
+    startDate: "2026-12-05",
+    drawDate: "",                // e.g. "2027-01-15": the random draw happens this day at 8 pm Eastern
+    eligibility: "Open to residents of Canada (excluding Quebec) and Pakistan who are 18 or older at the time of entry.",
+    delivery: "Picked up in Ottawa, or shipped free to the winner in Canada or Pakistan.",
+    skillQuestion: "(12 × 3) + 6 − 4 = ?",
+    skillAnswer: "38",
+    // From the Google Form script (tools/google-form-giveaway.gs): paste the two lines it prints.
+    formAction: "",              // "https://docs.google.com/forms/d/e/…/formResponse"
+    fields: { name: "", email: "", whatsapp: "", colour: "", answer: "", rules: "", updates: "" }
+  }
 };
