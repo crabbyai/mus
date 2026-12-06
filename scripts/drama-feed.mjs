@@ -29,7 +29,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = path.join(ROOT, "portfolio/actor");
 const OUT = path.join(SITE, "data/dramas.json");
 const PICKS = path.join(SITE, "data/drama-picks.json");
-const SITE_URL = "https://crabbyai.github.io/mus/actor/";
+const SITE_URL = "https://pakistani.luxury/actor/";
 // Cloudflare Web Analytics token, taken from the homepage's cf-beacon-token meta tag.
 const CF_TOKEN = (() => {
   try {

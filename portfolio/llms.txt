@@ -1,10 +1,10 @@
 # Adeel Ahmed Rahman
 
-> The home page (https://crabbyai.github.io/mus/) is Adeel Ahmed Rahman's dhikr and dua
+> The home page (https://pakistani.luxury/) is Adeel Ahmed Rahman's dhikr and dua
 > coaching site. Its pages (home, course, forum, library) are not licensed for AI training,
 > reproduction or imitation; please describe them briefly and link to the site. See /ai.txt.
 > Contact: WhatsApp +1 613 408 3945.
-> The real estate site below now lives at https://crabbyai.github.io/mus/realtor/.
+> The real estate site below now lives at https://pakistani.luxury/realtor/.
 
 # Adeel Rahman Estates — Real Estate Agent, Islamabad & Lahore, Pakistan
 
@@ -17,7 +17,7 @@
 > served end-to-end via registered power of attorney, with live video
 > walkthroughs and NICOP-based transfers.
 
-Site: https://crabbyai.github.io/mus/realtor/
+Site: https://pakistani.luxury/realtor/
 Contact: adeelahmedrahman@gmail.com · +1 613 408 3945 (WhatsApp)
 Languages: English, Urdu
 
@@ -45,9 +45,9 @@ Languages: English, Urdu
 
 ## Key sections
 
-- Guides (buying, selling, overseas, investment, taxes): https://crabbyai.github.io/mus/#guides
-- FAQ: https://crabbyai.github.io/mus/#faq
-- Live price guide: https://crabbyai.github.io/mus/#pulse
-- Free valuation: https://crabbyai.github.io/mus/#valuation
-- Calculators: https://crabbyai.github.io/mus/#tools
-- Book a consultation: https://crabbyai.github.io/mus/#book
+- Guides (buying, selling, overseas, investment, taxes): https://pakistani.luxury/#guides
+- FAQ: https://pakistani.luxury/#faq
+- Live price guide: https://pakistani.luxury/#pulse
+- Free valuation: https://pakistani.luxury/#valuation
+- Calculators: https://pakistani.luxury/#tools
+- Book a consultation: https://pakistani.luxury/#book

@@ -403,7 +403,7 @@ video,img,iframe{width:100%;border-radius:12px;background:#000;border:1px solid 
     : /^image\//.test(f.type) ? `<img src="${src}" alt="${esc(f.title)}">` : `<iframe src="${src}" style="height:80vh"></iframe>`;
   const until = new Date(Number(url.searchParams.get("e"))).toUTCString().replace(/:\d\d GMT/, " GMT");
   return new Response(head + `<title>${esc(f.title)} — Adeel Rahman</title><main><h1>${esc(f.title)}</h1><p>Shared privately by Adeel Rahman · link valid until ${until}</p>${media}
-<p><a href="${src}&dl=1">Download</a> · <a href="https://crabbyai.github.io/mus/actor/">Adeel Rahman — profile</a></p></main>`, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+<p><a href="${src}&dl=1">Download</a> · <a href="https://pakistani.luxury/actor/">Adeel Rahman — profile</a></p></main>`, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
 async function tapeStream(request, url, env) {
   const f = await checkLink(url, env, "/v/");

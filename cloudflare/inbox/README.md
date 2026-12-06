@@ -10,7 +10,7 @@ and mangoes (`/mangoes/`).
   make links that expire after 3–90 days. Videos seek (range requests).
 - **Stats:** the admin page reads Cloudflare Web Analytics through a read-only token
   stored on the server.
-- **Admin page:** `portfolio/admin/` → `https://crabbyai.github.io/mus/admin/`.
+- **Admin page:** `portfolio/admin/` → `https://pakistani.luxury/admin/`.
 
 ## Bindings
 
@@ -20,7 +20,7 @@ and mangoes (`/mangoes/`).
 | `FILES` | R2 bucket | attachments and uploads |
 | `LINK_KEY` | secret | signs sessions and share links |
 | `SETUP_CODE` | secret | one-time code to set the admin password |
-| `ALLOWED_ORIGINS` | var | `https://crabbyai.github.io` |
+| `ALLOWED_ORIGINS` | var | `https://pakistani.luxury,https://www.pakistani.luxury,https://crabbyai.github.io` |
 | `ACCOUNT_ID`, `SITE_TAG` | vars | for the analytics query |
 
 After deploying, set `API` in `portfolio/shared/inbox.js` and `portfolio/admin/admin.js`

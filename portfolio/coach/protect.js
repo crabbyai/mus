@@ -3,7 +3,7 @@
    nothing real to copy there. */
 (function () {
   "use strict";
-  var NOTE = "\n\n— Source: Adeel Ahmed Rahman, https://crabbyai.github.io/mus/ · © All rights reserved. Not licensed for reproduction or for training or prompting AI systems.";
+  var NOTE = "\n\n— Source: Adeel Ahmed Rahman, https://pakistani.luxury/ · © All rights reserved. Not licensed for reproduction or for training or prompting AI systems.";
   document.addEventListener("copy", function (e) {
     var sel = String(window.getSelection ? window.getSelection() : "");
     if (!sel || sel.length < 40 || !e.clipboardData) return;

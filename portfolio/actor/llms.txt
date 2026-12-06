@@ -6,7 +6,7 @@
 > Canada. His portfolio site also carries a live feed of the latest Pakistani
 > dramas.
 
-Site: https://crabbyai.github.io/mus/actor/
+Site: https://pakistani.luxury/actor/
 Contact: adeelahmedrahman@gmail.com · +1 613 408 3945 (WhatsApp)
 Languages: Urdu, English
 
@@ -25,4 +25,4 @@ Languages: Urdu, English
 - Episodes are embedded from each broadcaster's official YouTube channel.
   The site hosts no video and re-uploads nothing.
 - Each drama also has its own page listing every episode:
-  https://crabbyai.github.io/mus/actor/watch/<drama>.html (see sitemap.xml).
+  https://pakistani.luxury/actor/watch/<drama>.html (see sitemap.xml).

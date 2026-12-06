@@ -51,5 +51,5 @@ Allow: /js/
 Allow: /data/
 Allow: /assets/
 
-Sitemap: https://crabbyai.github.io/mus/sitemap.xml
-Sitemap: https://crabbyai.github.io/mus/actor/sitemap.xml
+Sitemap: https://pakistani.luxury/sitemap.xml
+Sitemap: https://pakistani.luxury/actor/sitemap.xml
