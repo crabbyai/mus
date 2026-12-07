@@ -37,7 +37,7 @@
     ".xit__btns{display:grid;gap:.5rem;margin-top:1rem}" +
     ".xit__btns a,.xit__btns button{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1rem;border-radius:999px;font:600 .92rem 'Manrope',system-ui,sans-serif;text-decoration:none;cursor:pointer}" +
     ".xit__sun{background:linear-gradient(135deg,#e8c87e,#c9a45c 55%,#a88540);color:#0a0f1e;border:0}" +
-    ".xit__wa{background:#1fa855;color:#fff;border:0}" +
+    ".xit__wa{background:#168044;color:#fff;border:0}" +
     ".xit__ghost{background:transparent;color:#f3eee3;border:1px solid #c9a45c}" +
     ".xit__stay{background:none;border:0;color:#8b93a7;text-decoration:underline}" +
     ".xit__row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}";

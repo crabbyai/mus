@@ -81,7 +81,7 @@
 
   (function () {   // Apple-style emojis on every device
     var me = document.querySelector('script[src*="coach/extras.js"]'); if (!me || document.querySelector('script[src*="apple-emoji.js"]')) return;
-    var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "apple-emoji.js?v=1"); document.head.appendChild(s);
+    var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "apple-emoji.js?v=2"); document.head.appendChild(s);
   })();
 
   /* ---------- 0. Site-wide: one big WhatsApp button, a reading-progress bar, no sideways wobble ---------- */
@@ -239,6 +239,32 @@
       }).catch(function () {});
     }
     setTimeout(poll, 6000); setInterval(poll, 20000);
+  })();
+
+  /* Pause the looping animations of sections that are off screen: nobody can see them, but they keep
+     phones busy and slow the page down. They start again just before the section scrolls back into view.
+     Sections holding anything fixed on screen (pop-ups, bars, players) are left alone. */
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    function setup() {
+      var st = document.createElement("style");
+      st.textContent = ".anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}";
+      document.head.appendChild(st);
+      var fixed = function (el) { var p = getComputedStyle(el).position; return p === "fixed" || p === "sticky"; };
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target.classList.toggle("anim-off", !e.isIntersecting); });
+      }, { rootMargin: "300px 0px" });
+      [].forEach.call(document.querySelectorAll("section,article,footer"), function (sec) {
+        if (sec.parentElement && sec.parentElement.closest("section,article,footer")) return;   // outermost only
+        if (sec.offsetHeight < 240 || fixed(sec)) return;
+        var all = sec.getElementsByTagName("*");
+        for (var i = 0; i < all.length; i++) if (fixed(all[i])) return;
+        io.observe(sec);
+      });
+    }
+    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 200); };
+    if (document.readyState === "complete") idle(setup, { timeout: 3000 });
+    else addEventListener("load", function () { idle(setup, { timeout: 3000 }); });
   })();
 
   /* iPhone giveaway parachute drops (settings in config.js → giveaway) */

@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://pakistani.luxury/assets/share/library.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="coach/pages.css?v=2">
+<link rel="stylesheet" href="coach/pages.css?v=4">
 <style>
 .today{display:grid;gap:1rem;grid-template-columns:1fr;margin-top:1.6rem}
 @media(min-width:820px){.today{grid-template-columns:1fr 1fr}}
@@ -137,7 +137,7 @@
   var qs = L.filter(function (x) { return x.k === "q" && x.a; }), hs = L.filter(function (x) { return x.k === "h"; });
   var v = qs[day % qs.length], h = hs[(day * 7) % hs.length];
   document.getElementById("vday").innerHTML = '<span class="k">Verse of the day</span><p class="ar" lang="ar" style="margin:.6rem 0">' + esc(v.a) + "</p><p>" + esc(v.e) + '</p><p class="fine">' + src(v) + "</p>";
-  document.getElementById("hday").innerHTML = '<span class="k">Hadith of the day</span><h3 style="margin:.6rem 0 .4rem">' + esc(h.r) + "</h3><p>" + esc(h.e) + '</p><p class="fine">' + src(h) + "</p>";
+  document.getElementById("hday").innerHTML = '<span class="k">Hadith of the day</span><h2 class="hday__t" style="margin:.6rem 0 .4rem;font-size:1.3rem;line-height:1.3">' + esc(h.r) + "</h2><p>" + esc(h.e) + '</p><p class="fine">' + src(h) + "</p>";
 
   // Browse
   var theme = "all", kind = "all", shown = 30, q = document.getElementById("q");
@@ -170,13 +170,13 @@
 })();
 </script>
 <script src="coach/featured.js?v=2"></script>
-<script src="coach/exit.js?v=2"></script>
-<script src="coach/chat.js?v=1"></script>
-<script src="coach/reminder.js?v=2"></script>
+<script src="coach/exit.js?v=4"></script>
+<script src="coach/chat.js?v=2"></script>
+<script src="coach/reminder.js?v=5"></script>
 <script src="coach/numbers.js?v=3"></script>
 <script src="coach/protect.js?v=2"></script>
 <!-- anonymous visit stats (same as the coach page) -->
 <script src="coach/live.js?v=25" defer></script>
-<script src="coach/extras.js?v=9" defer></script>
+<script src="coach/extras.js?v=10" defer></script>
 </body>
 </html>

@@ -57,7 +57,15 @@
   function clamp() { x = Math.max(0.05, Math.min(0.92, x)); y = Math.max(0.15, Math.min(0.85, y)); }
   place();
 
+  // Only animate while the street is on screen, and only move the scorpion when it's actually moving:
+  // the old loop re-measured the street every frame forever, which kept phones busy on the whole page.
+  var onScreen = !("IntersectionObserver" in window), running = false, wasMoving = true;
+  function kick() { if (!running && onScreen && !document.hidden) { running = true; last = 0; requestAnimationFrame(loop); } }
+  if (!onScreen) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; kick(); }, { rootMargin: "100px" }).observe(road);
+  document.addEventListener("visibilitychange", kick);
+  addEventListener("resize", function () { place(); });
   function loop(ts) {
+    if (!onScreen || document.hidden) { running = false; return; }
     requestAnimationFrame(loop);
     var dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts;
     var dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), dy = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), moving = dx || dy;
@@ -66,9 +74,10 @@
       if (d < 0.03) { var cb = dash; dash = null; cb(); }
       else { var sp = Math.min(d, dt * 2.6); x += ddx / d * sp; y += ddy / d * sp; moving = true; if (ddx < 0) me.classList.add("face-l"); else me.classList.remove("face-l"); }
     } else if (moving) { x += dx * dt * 0.55; y += dy * dt * 0.9; if (dx) me.classList.toggle("face-l", dx < 0); }
-    clamp(); me.classList.toggle("walk", !!moving && !reduce); place();
+    if (moving || wasMoving || dragging) { clamp(); me.classList.toggle("walk", !!moving && !reduce); place(); }
+    wasMoving = !!moving;
   }
-  requestAnimationFrame(loop);
+  kick();
 
   function inRange() { var b = bossPos(); return Math.abs(b.x - x) < 0.22 && Math.abs(b.y - y) < 0.4; }
   function stingAnim() {

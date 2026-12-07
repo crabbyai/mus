@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Page not found — Adeel Rahman, MBA</title>
 <meta name="robots" content="noindex" />
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <style>
   :root { color-scheme: dark; }
   * { margin: 0; box-sizing: border-box; }
@@ -30,15 +30,60 @@
     font-weight: 700; text-decoration: none; letter-spacing: 0.02em;
   }
   a.wa { display: block; margin-top: 1.2rem; color: #c9a45c; text-decoration: none; font-size: 0.9rem; }
+  .sug { margin: -0.8rem 0 1.6rem; color: #f3eee3; }
+  .sug a { color: #e8c87e; font-weight: 700; }
+  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+  .sites a { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.75rem 0.6rem; border-radius: 14px; border: 1px solid rgba(201,164,92,.35); background: rgba(255,255,255,.03); color: #f3eee3; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  .sites a:hover, .sites a:focus-visible { border-color: #e8c87e; background: rgba(232,200,126,.08); }
+  a:focus-visible { outline: 2px solid #e8c87e; outline-offset: 3px; }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="mono">AR</div>
+  <main class="wrap">
+    <div class="mono" aria-hidden="true">AR</div>
     <h1>This page took a <em>wrong turn.</em></h1>
-    <p>The address you're looking for isn't here — but the right home might be. Head back and let's find it together.</p>
-    <a class="btn" href="./">← Back to the homepage</a>
+    <p>The address you're looking for isn't here, but the right page might be one tap away.</p>
+    <p class="sug" id="sug" hidden></p>
+    <a class="btn" href="/">← Back to the homepage</a>
+    <ul class="sites" aria-label="My sites">
+      <li><a href="/">🕌 Coach</a></li>
+      <li><a href="/realtor/">🏡 Real estate</a></li>
+      <li><a href="/actor/">🎬 Actor</a></li>
+      <li><a href="/teacher/">📚 Teacher</a></li>
+      <li><a href="/mangoes/">🥭 Mangoes</a></li>
+      <li><a href="/tools.html">🧮 Property tools</a></li>
+    </ul>
     <a class="wa" href="https://wa.me/16134083945?text=Hello%20Adeel%2C%20I%20was%20on%20your%20site%20and%20have%20a%20question." target="_blank" rel="noopener">Or message me directly on WhatsApp →</a>
-  </div>
+  </main>
+<script>
+/* Old links from the github.io address (/mus/...) go straight to the same page here;
+   anything else gets the closest real page suggested. */
+(function () {
+  var path = location.pathname;
+  if (/(^|\.)github\.io$/.test(location.hostname)) {   // still reachable at the old project address: keep links inside /mus/
+    [].forEach.call(document.querySelectorAll('a[href^="/"]'), function (a) { a.setAttribute("href", "/mus" + a.getAttribute("href")); });
+    path = path.replace(/^\/mus/, "");
+  } else if (/^\/mus(\/|$)/.test(path)) { location.replace(path.replace(/^\/mus/, "") + location.search + location.hash); return; }
+  var pre = /(^|\.)github\.io$/.test(location.hostname) ? "/mus" : "";
+  var PAGES = [["/", "Coach"], ["/realtor/", "Real estate"], ["/actor/", "Actor"], ["/teacher/", "English teacher"], ["/mangoes/", "Multani mangoes"],
+    ["/saleem/", "Dr. Saleem Rahman"], ["/giveaway/", "iPhone giveaway"], ["/course.html", "The King's Table course"], ["/forum.html", "Forum"],
+    ["/library.html", "Qur'an & Hadith library"], ["/tools.html", "Property tools"], ["/explore.html", "Explore the map"], ["/size.html", "Plot sizes"],
+    ["/sun-study.html", "Sun study"], ["/payment-plan.html", "Instalment planner"], ["/transfer-costs.html", "Transfer costs"], ["/mystery/", "Mystery"]];
+  function key(s) { return s.toLowerCase().replace(/\.html?$/, "").replace(/[^a-z0-9]/g, ""); }
+  function dist(a, b) {
+    var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  var first = key(path.split("/").filter(Boolean)[0] || ""); if (!first) return;
+  var best = null, bd = 99;
+  PAGES.forEach(function (p) { var k = key(p[0]); if (!k) return; var dd = k.indexOf(first) === 0 || first.indexOf(k) === 0 ? 0 : dist(first, k); if (dd < bd) { bd = dd; best = p; } });
+  if (best && bd <= Math.max(2, Math.floor(first.length / 3))) {
+    var el = document.getElementById("sug"); el.hidden = false;
+    el.innerHTML = 'Did you mean <a href="' + pre + best[0] + '">' + best[1] + "</a>?";
+  }
+})();
+</script>
 </body>
 </html>

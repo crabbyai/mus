@@ -2264,7 +2264,7 @@ h3.likethis__reftitle:focus-visible {   /* beats the global [tabindex] ring belo
 .guide__body a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .guide__body a:hover { color: var(--gold-bright); }
 .guides__cta { text-align: center; margin-top: 2.2rem; color: var(--muted); font-size: 0.92rem; }
-.guides__cta a { color: var(--gold); }
+.guides__cta a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .guides__cta a:hover { color: var(--gold-bright); }
 @media (max-width: 640px) {
   .guide summary { padding: 1.2rem 1.2rem; gap: 0.9rem; }
@@ -3447,7 +3447,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   font-size: 1.3rem; color: var(--gold-bright);
   background: rgba(201,164,92,0.12); border: 1px solid rgba(201,164,92,0.3);
 }
-.toolcard h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; color: var(--cream); }
+.toolcard h2, .toolcard h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; color: var(--cream); }
 .toolcard p { color: #c9cedb; font-size: 0.88rem; line-height: 1.65; margin: 0; flex: 1 1 auto; }
 .toolcard__go {
   font-size: 0.74rem; letter-spacing: 0.12em; font-weight: 600; color: var(--gold-bright);
@@ -3851,7 +3851,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.4rem;
 }
 .sizetool__card { padding: 1.3rem 1.5rem; border-radius: 16px; }
-.sizetool__card h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; }
+.sizetool__card h2, .sizetool__card h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; }
 .sizetool__loc {
   color: var(--muted); font-size: 0.7rem; letter-spacing: 0.2em;
   text-transform: uppercase; margin: 0.3rem 0 0.9rem;

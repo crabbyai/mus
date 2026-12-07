@@ -312,11 +312,11 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
       <h2>Start with a free trial lesson</h2>
       <p>Tell me your goal and I'll reply on WhatsApp. Schools and recruiters are welcome too. 無料体験レッスンのお申し込みはこちら。</p>
       <form id="tform">
-        <input name="name" placeholder="Name / お名前" required>
-        <input name="contact" placeholder="WhatsApp or email / 連絡先" required>
-        <select name="who"><option>Student (adult) / 大人</option><option>Child (parent booking) / お子さま</option><option>University student / 大学生</option><option>Company / 企業</option><option>School or recruiter / 学校・採用担当</option></select>
-        <select name="goal"><option>Conversation / 英会話</option><option>Eiken / 英検</option><option>TOEIC</option><option>TOEFL / IELTS</option><option>Entrance exams / 大学受験</option><option>Business English</option><option>Pronunciation / 発音</option><option>Teaching position / 求人</option></select>
-        <textarea class="w" name="msg" rows="3" placeholder="Your level, goal and preferred times (JST) / レベル・目標・希望時間"></textarea>
+        <input name="name" placeholder="Name / お名前" aria-label="Name / お名前" autocomplete="name" required>
+        <input name="contact" placeholder="WhatsApp or email / 連絡先" aria-label="WhatsApp or email / 連絡先" required>
+        <select name="who" aria-label="Who the lessons are for / どなたのレッスンですか"><option>Student (adult) / 大人</option><option>Child (parent booking) / お子さま</option><option>University student / 大学生</option><option>Company / 企業</option><option>School or recruiter / 学校・採用担当</option></select>
+        <select name="goal" aria-label="Your goal / 目標"><option>Conversation / 英会話</option><option>Eiken / 英検</option><option>TOEIC</option><option>TOEFL / IELTS</option><option>Entrance exams / 大学受験</option><option>Business English</option><option>Pronunciation / 発音</option><option>Teaching position / 求人</option></select>
+        <textarea class="w" name="msg" rows="3" placeholder="Your level, goal and preferred times (JST) / レベル・目標・希望時間" aria-label="Your level, goal and preferred times (JST) / レベル・目標・希望時間"></textarea>
         <button type="submit">💬 Send on WhatsApp</button>
       </form>
       <p style="margin-top:1rem">Or email <a style="color:#ffd1dc" href="mailto:adeel.rahman@uwaterloo.ca">adeel.rahman@uwaterloo.ca</a> · WhatsApp <a style="color:#ffd1dc" href="https://wa.me/16134083945" target="_blank" rel="noopener">+1 613 408 3945</a></p>
@@ -344,6 +344,6 @@ footer{padding:2rem 0 6rem;text-align:center;color:var(--muted);font-size:.88rem
 <script src="translate.js?v=2"></script>
 <script src="../coach/config.js?v=10"></script>
 <script src="../coach/live.js?v=25" defer></script>
-<script src="../coach/extras.js?v=9" defer></script>
+<script src="../coach/extras.js?v=10" defer></script>
 </body>
 </html>

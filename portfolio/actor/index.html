@@ -63,7 +63,7 @@
 <link rel="preload" href="../assets/fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../assets/fonts/manrope-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../css/fonts.css" />
-<link rel="stylesheet" href="../css/style.css?v=75" />
+<link rel="stylesheet" href="../css/style.css?v=76" />
 <link rel="stylesheet" href="../css/enhance.css" />
 <link rel="stylesheet" href="../css/upgrade.css?v=3" />
 <link rel="stylesheet" href="css/dramas.css?v=14" />
@@ -108,7 +108,7 @@
   <button class="nav__burger" id="navBurger" aria-label="Menu"><span></span><span></span></button>
 </header>
 
-<div class="mobile-menu" id="mobileMenu">
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
   <button type="button" class="mobile-menu__quick" data-quick-open>⚡ 30-second profile</button>
   <a href="#watch">Latest Episodes</a>
   <a href="#featured">Most Watched This Week</a>
@@ -126,7 +126,7 @@
   <a href="#kit">Press Kit</a>
   <a href="#faq">FAQ</a>
   <a href="#contact">Book an Audition</a>
-</div>
+</nav>
 
 <main id="top">
 
@@ -807,7 +807,7 @@
           <button type="button" role="tab" class="book__tab" id="tabHold" aria-selected="false" aria-controls="holdForm" tabindex="-1">📅 Hold my dates</button>
           <button type="button" role="tab" class="book__tab" id="tabBrand" aria-selected="false" aria-controls="brandForm" tabindex="-1">✨ Brand deal</button>
         </div>
-      <form class="lead book__panel" id="leadForm" data-inbox="actor:audition" role="tabpanel" aria-labelledby="tabAudition">
+      <form class="lead book__panel" id="leadForm" data-inbox="actor:audition" aria-labelledby="tabAudition">
         <p class="lead__title">Book an audition or make an offer — it opens in WhatsApp, ready to send:</p>
         <div class="lead__grid">
           <input name="name" placeholder="Your name / production house" aria-label="Your name or production house" required />
@@ -828,7 +828,7 @@
         </div>
         <button type="submit" class="btn btn--wa">Book on WhatsApp</button>
       </form>
-      <form class="lead book__panel" id="holdForm" data-inbox="actor:hold" role="tabpanel" aria-labelledby="tabHold" hidden>
+      <form class="lead book__panel" id="holdForm" data-inbox="actor:hold" aria-labelledby="tabHold" hidden>
         <p class="lead__title">Pencil me in. A first-option hold keeps the dates for you until you confirm:</p>
         <div class="lead__grid">
           <input name="name" placeholder="Your name / production house" aria-label="Your name or production house" required />
@@ -846,7 +846,7 @@
         </div>
         <button type="submit" class="btn btn--wa">Request the hold on WhatsApp</button>
       </form>
-      <form class="lead book__panel" id="brandForm" data-inbox="actor:brand" role="tabpanel" aria-labelledby="tabBrand" hidden>
+      <form class="lead book__panel" id="brandForm" data-inbox="actor:brand" aria-labelledby="tabBrand" hidden>
         <p class="lead__title">TVCs, integrations, launches and ambassador work — tell me about the brand:</p>
         <div class="lead__grid">
           <input name="name" placeholder="Your name" aria-label="Your name" required />
@@ -1055,6 +1055,6 @@
 <!-- anonymous visit stats (same as the coach page) -->
 <script src="../coach/config.js?v=10"></script>
 <script src="../coach/live.js?v=25" defer></script>
-<script src="../coach/extras.js?v=9" defer></script>
+<script src="../coach/extras.js?v=10" defer></script>
 </body>
 </html>

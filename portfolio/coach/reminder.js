@@ -37,7 +37,7 @@
     ".rmd__btns{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}" +
     ".rmd__btns a{display:flex;align-items:center;justify-content:center;padding:.85rem .8rem;border-radius:999px;font:600 .9rem 'Manrope',system-ui,sans-serif;text-decoration:none}" +
     ".rmd__pray{background:linear-gradient(135deg,#e8c87e,#c9a45c 55%,#a88540);color:#0a0f1e}" +
-    ".rmd__wa{background:#1fa855;color:#fff}" +
+    ".rmd__wa{background:#168044;color:#fff}" +
     ".rmd__close{margin-top:.8rem;background:none;border:0;color:#8b93a7;text-decoration:underline;cursor:pointer;font:500 .85rem 'Manrope',system-ui,sans-serif}";
   document.head.appendChild(css);
 

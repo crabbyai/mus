@@ -2129,11 +2129,15 @@
 
   var btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu"), cur = document.getElementById("langCur");
 
+  var shown = "en";   // the page arrives in English, so English needs no rewrite on load (saves re-rendering hundreds of blocks on phones)
   function apply(l, save) {
     if (!LANGS.some(function (x) { return x[0] === l; })) l = "en";
     root.lang = l; root.dir = RTL[l] ? "rtl" : "ltr";
-    nodes.forEach(function (el) { el.innerHTML = t(l, el.getAttribute("data-i18n")); });
-    phs.forEach(function (el) { el.setAttribute("placeholder", t(l, el.getAttribute("data-i18n-ph"))); });
+    if (l !== shown) {
+      nodes.forEach(function (el) { el.innerHTML = t(l, el.getAttribute("data-i18n")); });
+      phs.forEach(function (el) { el.setAttribute("placeholder", t(l, el.getAttribute("data-i18n-ph"))); });
+      shown = l;
+    }
     document.title = t(l, "title");
     drawRibbon(l);
     LANGS.forEach(function (x) { if (x[0] === l && cur) cur.textContent = x[2]; });

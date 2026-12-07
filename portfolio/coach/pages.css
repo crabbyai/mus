@@ -1,7 +1,7 @@
 /* Shared styles for the coach's course and forum pages (the home page keeps its own inline copy). */
 @font-face{font-family:"Noto Naskh Arabic";font-weight:400 700;font-display:swap;src:url("../assets/fonts/noto-naskh-arabic-variable.woff2") format("woff2")}
 :root{--ink:#0a0f1e;--ink-2:#0e1528;--ink-3:#141d36;--gold:#c9a45c;--gold-bright:#e8c87e;--cream:#f3eee3;--muted:#8b93a7;--line:rgba(201,164,92,.22);
-  --serif:"Playfair Display",Georgia,serif;--sans:"Manrope",-apple-system,system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--wa:#1fa855}
+  --serif:"Playfair Display",Georgia,serif;--sans:"Manrope",-apple-system,system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--wa:#168044}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
 body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
@@ -59,7 +59,7 @@ h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.3}
 .cta{position:relative;display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;padding:1.05rem 1.3rem;border:0;border-radius:999px;cursor:pointer;margin-top:1.2rem;
   font:600 1.02rem/1.3 var(--sans);color:var(--ink);background:linear-gradient(135deg,var(--gold-bright),var(--gold) 55%,#a88540);box-shadow:0 12px 34px -10px rgba(201,164,92,.75);overflow:hidden;transition:transform .25s var(--ease)}
 .cta::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.4s ease-in-out infinite}
-@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes shine{0%,60%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(475%) skewX(-20deg)}}
 .cta:hover{transform:translateY(-2px)}
 .cta svg{width:20px;height:20px;fill:currentColor}
 .btn2{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1rem;border-radius:999px;border:1px solid var(--gold);color:var(--cream);font:600 .92rem var(--sans);margin-top:.8rem;cursor:pointer;background:transparent}

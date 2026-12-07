@@ -22,7 +22,7 @@
 
   function img(ch) {
     var f = map[ch]; if (!f) return null;
-    var i = document.createElement("img"); i.className = "ae"; i.alt = ch; i.draggable = false; i.decoding = "async"; i.src = base + f + ".png";
+    var i = document.createElement("img"); i.className = "ae"; i.alt = ch; i.draggable = false; i.decoding = "async"; i.loading = "lazy"; i.src = base + f + ".png";
     i.onerror = function () { i.replaceWith(document.createTextNode(ch)); };
     return i;
   }

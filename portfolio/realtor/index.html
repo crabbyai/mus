@@ -195,7 +195,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <link rel="preload" href="assets/fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/manrope-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=75" />
+<link rel="stylesheet" href="css/style.css?v=76" />
 <link rel="stylesheet" href="css/enhance.css" />
 <link rel="stylesheet" href="css/upgrade.css?v=3" />
 <link rel="stylesheet" href="css/urdu.css?v=3" />
@@ -248,7 +248,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 </header>
 
 <!-- ======= MOBILE MENU ======= -->
-<div class="mobile-menu" id="mobileMenu">
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
   <button class="mobile-menu__search" type="button" data-quickjump>⌕ Search the site</button>
   <a href="#marketwatch">Live Listings</a>
   <a href="#about">About</a>
@@ -275,7 +275,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
   <a href="transfer-costs.html">Transfer Costs</a>
   <a href="size.html">How Big Is It, Really?</a>
   <a href="#contact">Work With Me</a>
-</div>
+</nav>
 
 <main id="top">
 
@@ -959,7 +959,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
         </div>
         <div class="likethis__refbody">
           <p class="likethis__refloc" id="ltRefLoc"></p>
-          <h3 class="likethis__reftitle" id="ltRefTitle"></h3>
+          <h3 class="likethis__reftitle" id="ltRefTitle">Reference home</h3>
           <p class="likethis__refdesc" id="ltRefDesc"></p>
           <ul class="likethis__reflist" id="ltRefList"></ul>
         </div>
@@ -1101,7 +1101,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
         <p class="market__note" id="mktNote"></p>
       </div>
 
-      <aside class="market__side">
+      <div class="market__side">
         <div class="market__stat glass" data-reveal>
           <span>Five-year move</span><strong id="mkt5y">—</strong>
         </div>
@@ -1113,7 +1113,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
         </div>
         <div class="market__bands glass" id="mktBands" data-reveal><!-- injected --></div>
         <button class="btn btn--wa market__cta" id="mktCta" type="button" data-magnetic>Send me the brief</button>
-      </aside>
+      </div>
     </div>
 
     <div class="market__compare glass" data-reveal>
@@ -1157,9 +1157,9 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
         <p class="city3d__hint" id="cityHint">Drag to orbit · scroll to zoom · tap any sector</p>
         <div class="city3d__legend" id="cityLegend"><!-- injected --></div>
       </div>
-      <aside class="city-info" id="cityInfo" aria-live="polite">
+      <div class="city-info" id="cityInfo" aria-live="polite">
         <p class="city-info__idle">Tap a sector to see what it costs and what's around it.</p>
-      </aside>
+      </div>
     </div>
 
     <p class="city3d__disc" data-reveal>A stylised model, not a survey — block positions follow the real grid but
@@ -2025,6 +2025,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <!-- anonymous visit stats (same as the coach page) -->
 <script src="coach/config.js?v=10"></script>
 <script src="coach/live.js?v=25" defer></script>
-<script src="coach/extras.js?v=9" defer></script>
+<script src="coach/extras.js?v=10" defer></script>
 </body>
 </html>

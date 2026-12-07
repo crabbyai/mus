@@ -34,7 +34,11 @@
     "@media(max-height:640px){.lko__pad{grid-template-columns:repeat(3,64px);gap:10px 20px}.lko__pad button{width:64px;height:64px;font-size:1.6rem}}" +
     "@media(prefers-reduced-motion:reduce){.lko,.lko__dots.bad,.lko__kb.bad{animation:none}}";
   document.head.appendChild(css);
-  var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Noto+Emoji:wght@500&display=swap&text=%F0%9F%91%81%EF%B8%8F%F0%9F%94%92%F0%9F%94%90%E2%9C%A8%F0%9F%94%93"; document.head.appendChild(fl);
+  // the 👁️ 🔒 🔐 🔓 ✨ glyphs in Noto Emoji (2 KB, self-hosted: no request to Google on every visit)
+  var me = document.currentScript || document.querySelector('script[src*="coach/lock.js"]');
+  var ff = document.createElement("style");
+  ff.textContent = "@font-face{font-family:'Noto Emoji';font-style:normal;font-weight:500;font-display:swap;src:url(" + (me ? me.src.replace(/coach\/lock\.js.*$/, "") : "") + "assets/fonts/noto-emoji-lock.woff2) format('woff2');unicode-range:U+2728,U+FE0F,U+1F441,U+1F510,U+1F512-1F513}";
+  document.head.appendChild(ff);
 
   function open(done, onCancel) {
     if (document.querySelector(".lko")) return;
