@@ -25,6 +25,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Build AI knowledge base
+        # Rebuilds portfolio/data/ai-kb.json (what the "Ask AI" assistant answers from)
+        # from the pages being deployed. If it fails, the committed copy ships instead.
+        run: python3 scripts/build_ai_kb.py || echo "::warning::AI knowledge base not rebuilt; deploying the committed copy"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

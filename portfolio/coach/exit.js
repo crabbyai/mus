@@ -66,7 +66,7 @@
   var back = null;
   function open() {
     if (!box.hidden || store("coach-exit-shown")) return;
-    var other = document.querySelector(".welcome:not([hidden])");   // never on top of another pop-up
+    var other = document.querySelector(".welcome:not([hidden]), .aia:not([hidden])");   // never on top of another pop-up or the Ask AI panel
     if (other) return;
     if (!force && window.coachPop && !window.coachPop.ask("exit")) return;   // frequency caps, calm gaps, not after contacting
     store("coach-exit-shown", "1");

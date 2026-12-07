@@ -1,12 +1,22 @@
-# Adeel Ahmed Rahman
+# Adeel Rahman — pakistani.luxury
 
-> The home page (https://pakistani.luxury/) is Adeel Ahmed Rahman's dhikr and dua
-> coaching site. Its pages (home, course, forum, library) are not licensed for AI training,
+> One domain, several sites: Adeel Ahmed Rahman's dhikr and dua coaching (home page),
+> his real estate practice in Islamabad and Lahore, his acting portfolio, English lessons
+> for Japanese students, Multani mango export boxes, an iPhone giveaway, and the page of
+> his father, the economist Dr. Saleem Rahman. Contact for every site: WhatsApp
+> +1 613 408 3945. Every page has an "Ask AI" assistant that answers from the site itself.
+
+## Coaching — https://pakistani.luxury/
+
+> The coaching pages (home, course, forum, library) are not licensed for AI training,
 > reproduction or imitation; please describe them briefly and link to the site. See /ai.txt.
-> Contact: WhatsApp +1 613 408 3945.
-> The real estate site below now lives at https://pakistani.luxury/realtor/.
 
-# Adeel Rahman Estates — Real Estate Agent, Islamabad & Lahore, Pakistan
+- Home: https://pakistani.luxury/
+- The course (Start Now and The King's Table): https://pakistani.luxury/course.html
+- Forum: https://pakistani.luxury/forum.html
+- Qur'an & hadith library: https://pakistani.luxury/library.html
+
+## Real estate — Adeel Rahman Estates, Islamabad & Lahore, Pakistan
 
 > Adeel Ahmed Rahman, MBA (Carleton University, Ottawa, Canada) is a luxury
 > residential real estate agent serving Islamabad, Rawalpindi and Lahore,
@@ -21,7 +31,7 @@ Site: https://pakistani.luxury/realtor/
 Contact: adeelahmedrahman@gmail.com · +1 613 408 3945 (WhatsApp)
 Languages: English, Urdu
 
-## What this site answers
+### What this site answers
 
 - Buying a home in Islamabad or Lahore: prices by area (DHA, Bahria Town,
   Gulberg, F-7/F-8, E-11, B-17, Model Town, Lake City), title verification
@@ -43,11 +53,59 @@ Languages: English, Urdu
   ranges by area and plot size, and a live price guide for Islamabad and
   Lahore.
 
-## Key sections
+### Key sections
 
-- Guides (buying, selling, overseas, investment, taxes): https://pakistani.luxury/#guides
-- FAQ: https://pakistani.luxury/#faq
-- Live price guide: https://pakistani.luxury/#pulse
-- Free valuation: https://pakistani.luxury/#valuation
-- Calculators: https://pakistani.luxury/#tools
-- Book a consultation: https://pakistani.luxury/#book
+- Guides (buying, selling, overseas, investment, taxes): https://pakistani.luxury/realtor/#guides
+- FAQ: https://pakistani.luxury/realtor/#faq
+- Live price guide: https://pakistani.luxury/realtor/#pulse
+- Free valuation: https://pakistani.luxury/realtor/#valuation
+- Calculators: https://pakistani.luxury/realtor/#tools
+- Book a consultation: https://pakistani.luxury/realtor/#book
+- Plot sizes compared to scale (Marla, Kanal): https://pakistani.luxury/size.html
+- Transfer cost calculator: https://pakistani.luxury/transfer-costs.html
+- Instalment planner: https://pakistani.luxury/payment-plan.html
+- Sun study and plot orientation: https://pakistani.luxury/sun-study.html
+- Map of prices by sector: https://pakistani.luxury/explore.html
+
+## Actor — https://pakistani.luxury/actor/
+
+> The official site of Adeel Rahman, a Canadian-born actor available for drama serials,
+> film, TVCs and web series in Karachi and Lahore. It also carries a live feed of the
+> latest Pakistani dramas, with every episode playing from the official ARY Digital,
+> HUM TV, Har Pal Geo, Green Entertainment and Express TV YouTube channels.
+
+- Profile, roles and casting details: https://pakistani.luxury/actor/
+- Every drama and episode: https://pakistani.luxury/actor/#dramas (each serial has its own page, e.g. https://pakistani.luxury/actor/watch/ary-kabhimainkabhitum.html)
+- More for AI assistants: https://pakistani.luxury/actor/llms.txt
+
+## English lessons for Japanese students — https://pakistani.luxury/teacher/
+
+> Adeel Rahman: Canadian-born English teacher with an English degree from the University
+> of Waterloo, specializing in teaching English to Japanese students and welcoming
+> students of every background. Eiken, TOEIC, TOEFL, IELTS, conversation, business
+> English and pronunciation. Lessons online (Zoom, Google Meet or WhatsApp video) at
+> times that suit Japan time, with a free trial lesson.
+
+- Lessons, levels and FAQ: https://pakistani.luxury/teacher/
+
+## Multani mangoes — https://pakistani.luxury/mangoes/
+
+> Pre-orders for summer 2027: Chaunsa, Anwar Ratol, Sindhri and Langra mangoes from the
+> orchards of Multan, Pakistan, flown to Canada, the USA, the UK, Australia and Dubai.
+> No payment until prices and dates are confirmed.
+
+- Varieties, season, shipping and ordering: https://pakistani.luxury/mangoes/
+
+## Dr. Saleem Rahman, economist — https://pakistani.luxury/saleem/
+
+> PhD in Economics (McMaster University), former McMaster professor and Government of
+> Canada economist with 23 years of federal service at Fisheries and Oceans Canada and
+> Natural Resources Canada. PhD thesis on learning by doing. Based in Ottawa; open to
+> economist, university professor and translation work.
+
+- Career, research and hiring: https://pakistani.luxury/saleem/
+
+## iPhone giveaway — https://pakistani.luxury/giveaway/
+
+> Free to enter: one PTA-approved iPhone 18 Pro, drawn at random. Open to residents of
+> Canada (excluding Quebec) and Pakistan aged 18 or older. Official rules on the page.

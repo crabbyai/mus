@@ -47,7 +47,7 @@
   function contactedRecently() { return Date.now() - Number(ls("coach-contacted") || 0) < 7 * DAY; }
 
   function popupOpen() {
-    return !!document.querySelector(".welcome:not([hidden]), .xit:not([hidden]), .rmd:not([hidden]), .ct, .chat:not([hidden])");
+    return !!document.querySelector(".welcome:not([hidden]), .xit:not([hidden]), .rmd:not([hidden]), .ct, .chat:not([hidden]), .aia:not([hidden])");
   }
   function inView(sel) { var el = document.querySelector(sel); if (!el) return false; var r = el.getBoundingClientRect(); return r.bottom > innerHeight * 0.25 && r.top < innerHeight * 0.75; }
   function busyDoing() {

@@ -66,7 +66,7 @@
   document.addEventListener("keydown", function (e) { if (!box.hidden && e.key === "Escape") close(); });
 
   function busy() {   // another pop-up, the chat or the contact chooser is open
-    return document.querySelector(".welcome:not([hidden]), .xit:not([hidden]), .chat:not([hidden]), .ct");
+    return document.querySelector(".welcome:not([hidden]), .xit:not([hidden]), .chat:not([hidden]), .ct, .aia:not([hidden])");
   }
   // after 34 seconds of real reading, at a calm moment, at most once a day (see popups.js)
   if (window.coachPop && !force) window.coachPop.when("reminder", { after: 34000, priority: 1 }, open);

@@ -1,10 +1,14 @@
-# Adeel Ahmed Rahman — coach (home, course, forum, library), realtor and actor sites.
+# Adeel Ahmed Rahman — coach (home, course, forum, library), realtor, actor,
+# English teacher, mangoes, Dr. Saleem Rahman and giveaway sites.
 #
 # Search engines: welcome everywhere.
 # AI crawlers and AI agents: the coach pages (/, /course.html, /forum.html,
 # /library.html, /coach/) are NOT licensed for AI training, reproduction or
-# AI-generated copies. The realtor (/realtor/ and its tool pages) and actor
-# (/actor/) sites remain open to AI search. Policy: /ai.txt
+# AI-generated copies, and neither is the on-site assistant's knowledge base
+# (/data/ai-kb.json), which contains their text. The realtor (/realtor/ and its
+# tool pages), actor (/actor/), teacher (/teacher/), mangoes (/mangoes/),
+# Dr. Saleem Rahman (/saleem/) and giveaway (/giveaway/) sites are open to AI
+# search. Summary for AI assistants: /llms.txt · Policy: /ai.txt
 
 User-agent: *
 Allow: /
@@ -38,8 +42,14 @@ User-agent: DuckAssistBot
 User-agent: AI2Bot
 User-agent: PetalBot
 Disallow: /
+Disallow: /data/ai-kb.json
+Allow: /llms.txt
 Allow: /realtor/
 Allow: /actor/
+Allow: /teacher/
+Allow: /mangoes/
+Allow: /saleem/
+Allow: /giveaway/
 Allow: /explore.html
 Allow: /tools.html
 Allow: /size.html

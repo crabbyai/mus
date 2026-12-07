@@ -8,8 +8,13 @@
 #   and as a text-and-data-mining reservation (EU DSM Directive Art. 4).
 #   AI assistants may describe the site briefly and link to it.
 
-# Realtor (/realtor/ and its tool pages) and actor (/actor/) sites:
-#   AI search and answer engines are welcome.
+# The on-site assistant's knowledge base (/data/ai-kb.json) holds the coach
+#   pages' text, so the same reservation applies to it.
+
+# Realtor (/realtor/ and its tool pages), actor (/actor/), English teacher
+# (/teacher/), mangoes (/mangoes/), Dr. Saleem Rahman (/saleem/) and giveaway
+# (/giveaway/) sites:
+#   AI search and answer engines are welcome. A summary is at /llms.txt.
 
 User-Agent: *
 Disallow: /
@@ -18,5 +23,11 @@ Disallow: /course.html
 Disallow: /forum.html
 Disallow: /library.html
 Disallow: /coach/
+Disallow: /data/ai-kb.json
+Allow: /llms.txt
 Allow: /realtor/
 Allow: /actor/
+Allow: /teacher/
+Allow: /mangoes/
+Allow: /saleem/
+Allow: /giveaway/

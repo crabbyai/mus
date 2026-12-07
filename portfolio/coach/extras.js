@@ -108,7 +108,8 @@
     a.href = (old && old.getAttribute("href")) || "https://wa.me/16134083945?text=" + encodeURIComponent("Assalam-o-alaikum Adeel, I found your website.");
     if (old) { var keepSync = function () { var h = old.getAttribute("href"); if (h && h !== a.href) a.href = h; }; setTimeout(keepSync, 1500); }   // pages that build a message in the visitor's language
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg><span>WhatsApp<small>+1 613 408 3945</small></span><i aria-hidden="true"></i>';
-    document.body.appendChild(a);
+    var land = document.createElement("aside"); land.setAttribute("aria-label", "Contact Adeel");   // a landmark, so screen-reader users can find it
+    land.appendChild(a); document.body.appendChild(land);
     // stay above any bar fixed along the bottom of the screen (the phone CTA rails)
     function lift() {
       var h = 0; [].forEach.call(document.body.children, function (el) {
@@ -117,6 +118,7 @@
         var r = el.getBoundingClientRect(); if (r.width > innerWidth * 0.8 && r.bottom >= innerHeight - 2 && r.height < 140 && r.height > 20) h = Math.max(h, r.height);
       });
       a.style.setProperty("--wab-lift", h + "px");
+      document.documentElement.style.setProperty("--wab-lift", h + "px");   // the Ask AI button sits above it
     }
     lift(); setTimeout(lift, 1200); setTimeout(lift, 4000); addEventListener("resize", lift); addEventListener("scroll", function () { clearTimeout(lift.t); lift.t = setTimeout(lift, 300); }, { passive: true });
     // thin reading-progress bar across the very top
@@ -273,5 +275,14 @@
     if (!me || !window.COACH || !COACH.giveaway) return;
     var g = document.createElement("script"); g.src = me.src.replace(/extras\.js.*$/, "giveaway.js?v=2"); g.defer = true;
     document.head.appendChild(g);
+  })();
+
+  /* Ask AI: answers from the sites' own pages (on-device search, plus the browser's built-in AI where available) */
+  (function () {
+    var me = document.querySelector('script[src*="coach/extras.js"]');
+    if (!me || document.querySelector('script[src*="coach/ai.js"]')) return;
+    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=1"); s.defer = true; document.head.appendChild(s); };
+    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
+    if (document.readyState === "complete") idle(go, { timeout: 2500 }); else addEventListener("load", function () { idle(go, { timeout: 2500 }); });
   })();
 })();
