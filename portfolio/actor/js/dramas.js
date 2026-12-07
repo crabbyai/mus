@@ -458,6 +458,7 @@
       const next = await res.json();
       if (!next || !Array.isArray(next.dramas)) throw new Error("bad feed");
       feed = next;
+      window.dramaFeed = next; document.dispatchEvent(new CustomEvent("dramas:feed", { detail: next }));   // shared with the favourites strip, so the 150 KB feed downloads once
       if (first) { lastVisit = +read(VISIT_KEY, 0) || 0; write(VISIT_KEY, Date.now()); }
       // Never re-render under someone mid-episode; the page catches up when they close the player.
       if (!player.classList.contains("is-open")) renderAll();

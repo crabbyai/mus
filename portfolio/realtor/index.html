@@ -1962,10 +1962,46 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <script type="importmap">
 { "imports": { "three": "./js/vendor/three.module.min.js" } }
 </script>
-<script type="module" src="js/estate3d.js?v=27"></script>
-<script type="module" src="js/house-builder.js?v=24"></script>
-<script type="module" src="js/like-this.js?v=5"></script>
-<script type="module" src="js/city3d.js?v=35"></script>
+<script>
+/* The 3D showcase, studio and city need three.js (about 650 KB) and sit far down the page.
+   They load once the page has finished and gone quiet, when you scroll near them, or the
+   moment a button asks for them, so the top of the page opens faster on phones. */
+(function () {
+  var MODS = ["js/estate3d.js?v=27", "js/house-builder.js?v=24", "js/like-this.js?v=5", "js/city3d.js?v=35"];
+  var p = null;
+  function load() {
+    if (!p) p = Promise.all(MODS.map(function (m) { return import(new URL(m, document.baseURI).href).catch(function (e) { console.warn("3D failed to load:", m, e); }); }));
+    return p;
+  }
+  window.load3D = load;
+  // stand-ins until the real modules arrive: "Build me one like this" waits for the studio, then opens it
+  // (a short pause after loading lets the 3D scenes finish starting up, which otherwise cancels the scroll)
+  function go() { var s = document.getElementById("likethis"); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); }   // head there straight away
+  function later(f) { load().then(function () { setTimeout(function () { if (window.LikeThis !== lt) f(window.LikeThis); }, 400); }); }
+  var lt = {
+    open: function (i) { go(); later(function (L) { L.open(i); }); },
+    openFromText: function (t, l) { go(); later(function (L) { L.openFromText(t, l); }); },
+    brief: function () { return {}; }
+  };
+  window.LikeThis = lt;
+  // the sold-home viewer shows its illustration until the 3D model is ready (its built-in fallback)
+  var e3 = {};
+  ["openViewer", "openViewerByType", "openViewerForListing", "archetypeForListing"].forEach(function (k) { e3[k] = function () { load(); return false; }; });
+  e3.closeViewer = function () {};
+  window.Estate3D = e3;
+
+  if (/design=/.test(location.hash)) { load(); return; }
+  var ids = ["portfolio", "likethis", "city3d", "showcase3d"];
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: "1500px 0px" });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  addEventListener("load", function () {
+    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 1); };
+    setTimeout(function () { idle(load, { timeout: 4000 }); }, 3500);
+  });
+})();
+</script>
 <script src="js/tools.js?v=5" defer></script>
 <script src="js/enhance.js?v=8" defer></script>
 <script src="js/feed.js?v=12" defer></script>
@@ -1989,6 +2025,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <!-- anonymous visit stats (same as the coach page) -->
 <script src="coach/config.js?v=10"></script>
 <script src="coach/live.js?v=25" defer></script>
-<script src="coach/extras.js?v=8" defer></script>
+<script src="coach/extras.js?v=9" defer></script>
 </body>
 </html>

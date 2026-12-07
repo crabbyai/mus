@@ -1010,7 +1010,7 @@
 <script src="js/vendor/qrcode.js"></script>
 <script src="js/site.js?v=12"></script>
 <script src="../shared/inbox.js?v=2" defer></script>
-<script src="js/dramas.js?v=5" defer></script>
+<script src="js/dramas.js?v=6" defer></script>
 <script>
 /* Celebrity crush photos: each card slowly cycles through its photos; tap to skip ahead */
 (function () {
@@ -1026,7 +1026,7 @@
 <script>
 /* Favourite dramas: real thumbnails from the feed, and play in the site's own player once a drama is in the feed */
 (function () {
-  fetch("data/dramas.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
+  function use(data) {
     var list = (data && data.dramas) || [];
     [].forEach.call(document.querySelectorAll("[data-adeelfav]"), function (a) {
       var d = list.filter(function (x) { return x.title.toLowerCase() === a.getAttribute("data-adeelfav").toLowerCase(); })[0];
@@ -1038,7 +1038,10 @@
     });
     var mz = list.filter(function (x) { return /meri zindagi hai tu/i.test(x.title); })[0];
     var hl = document.querySelector('.crush__d a[href="#favourites"]'); if (mz && hl) hl.href = "#watch/" + mz.id + "/1";
-  }).catch(function () {});
+  }
+  // the drama feed script (js/dramas.js) downloads the feed once and shares it here
+  if (window.dramaFeed) use(window.dramaFeed);
+  else document.addEventListener("dramas:feed", function once(e) { document.removeEventListener("dramas:feed", once); use(e.detail); });
 })();
 </script>
 
@@ -1052,6 +1055,6 @@
 <!-- anonymous visit stats (same as the coach page) -->
 <script src="../coach/config.js?v=10"></script>
 <script src="../coach/live.js?v=25" defer></script>
-<script src="../coach/extras.js?v=8" defer></script>
+<script src="../coach/extras.js?v=9" defer></script>
 </body>
 </html>

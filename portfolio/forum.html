@@ -154,7 +154,7 @@
 
   var cur = "all", qBox = document.getElementById("q"), list = document.getElementById("threads"), cats = document.getElementById("cats");
   var catName = {}; CATS.forEach(function (c) { catName[c[0]] = c[1]; });
-  var me = '<img src="coach/assets/lobby-3.jpg" alt="">';
+  var me = '<img src="assets/thumbs/lobby-3.jpg" alt="" width="30" height="30" loading="lazy" decoding="async">';
   cats.innerHTML = CATS.map(function (c) { return '<button type="button" class="cat" data-c="' + c[0] + '" aria-pressed="' + (c[0] === "all") + '"><b>' + esc(c[1]) + "</b><small>" + esc(c[2]) + "</small></button>"; }).join("");
   document.getElementById("askCat").innerHTML = CATS.slice(1).map(function (c) { return '<option value="' + c[0] + '">' + esc(c[1]) + "</option>"; }).join("");
 
@@ -212,6 +212,6 @@
 <script src="coach/protect.js?v=2"></script>
 <!-- anonymous visit stats (same as the coach page) -->
 <script src="coach/live.js?v=25" defer></script>
-<script src="coach/extras.js?v=8" defer></script>
+<script src="coach/extras.js?v=9" defer></script>
 </body>
 </html>

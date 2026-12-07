@@ -49,11 +49,11 @@ def dub(e):
     out = os.path.join(OUT, vid + ".mp4")
     if has_video:
         ff("-i", src, "-i", f"{d}/mix.wav", "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out)
-        ff("-ss", "1", "-i", src, "-frames:v", "1", "-q:v", "5", os.path.join(OUT, vid + ".jpg"))
+        ff("-ss", "1", "-i", src, "-frames:v", "1", "-vf", "scale='min(540,iw)':-2", "-q:v", "6", os.path.join(OUT, vid + ".jpg"))   # small poster: the grid shows it ~200px wide
     else:   # photo/slideshow post: show its cover picture under the new voice
         if not os.path.exists(thumb): ff("-f", "lavfi", "-i", "color=c=0x14081f:s=720x1280", "-frames:v", "1", thumb)
         ff("-loop", "1", "-i", thumb, "-i", f"{d}/mix.wav", "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2:color=0x14081f,format=yuv420p", "-c:v", "libx264", "-tune", "stillimage", "-preset", "veryfast", "-r", "24", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out)
-        shutil.copy(thumb, os.path.join(OUT, vid + ".jpg"))
+        ff("-i", thumb, "-frames:v", "1", "-vf", "scale='min(540,iw)':-2", "-q:v", "6", os.path.join(OUT, vid + ".jpg"))
     title = (e.get("title") or e.get("description") or "").strip().split("\n")[0][:90]
     man["videos"] = [v for v in man["videos"] if v.get("id") != vid] + [{"id": vid, "file": vid + ".mp4", "poster": vid + ".jpg", "title": title, "added": datetime.datetime.utcfromtimestamp(e.get("timestamp") or 0).isoformat() if e.get("timestamp") else datetime.datetime.utcnow().isoformat()}]
     return True

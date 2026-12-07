@@ -245,7 +245,7 @@
   (function () {
     var me = document.currentScript || document.querySelector('script[src*="coach/extras.js"]');
     if (!me || !window.COACH || !COACH.giveaway) return;
-    var g = document.createElement("script"); g.src = me.src.replace(/extras\.js.*$/, "giveaway.js?v=1"); g.defer = true;
+    var g = document.createElement("script"); g.src = me.src.replace(/extras\.js.*$/, "giveaway.js?v=2"); g.defer = true;
     document.head.appendChild(g);
   })();
 })();
