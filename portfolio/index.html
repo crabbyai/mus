@@ -2013,7 +2013,7 @@ html{scroll-padding-top:70px}
 <script>
 (function () {
   var box = document.getElementById("g3"); if (!box) return;
-  var go = function () { import("./coach/game3d.js?v=47").then(function (m) { box.classList.add("ready"); m.start(box); }).catch(function () { box.classList.add("g3--nogl"); }); };
+  var go = function () { import("./coach/game3d.js?v=48").then(function (m) { box.classList.add("ready"); m.start(box); }).catch(function () { box.classList.add("g3--nogl"); }); };
   if (!("IntersectionObserver" in window)) { go(); return; }
   var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "300px" });
   io.observe(box);
@@ -2076,7 +2076,7 @@ html{scroll-padding-top:70px}
         <b class="jg__t">🦂 You are the scorpion · 🃏 He is the jester</b>
         <p>The jester rules this court. <b>Sting</b> him, catch his <b>💎 diamonds</b>, dodge his <b>🃏 cards</b>, and beware the <b>🎭 masks</b>: false weaknesses that flip your controls.</p>
         <p class="jg__ur" lang="ur" dir="rtl">تم بچھو ہو، وہ مسخرہ ہے۔ کیا تم اسے ہرا سکتے ہو؟</p>
-        <p>Watch his wrists: a silver watch with a <b>black dial</b> and <b>13</b> inked on his arm and palm, another with a <b>blue dial</b> and <b>15</b>. He goes <b>🤪 manic</b> when he attacks, and every so often the fool's suit slips to reveal the <b>👑 armoured King</b> on his black horse, with his four queens. Then he lassoes you.</p>
+        <p>He goes <b>🤪 manic</b> when he attacks, and every so often the fool's suit slips to reveal the <b>👑 armoured King</b> on his black horse, with his four queens. Then he lassoes you.</p>
         <p>Chain catches for 🔥 combos (up to ×5). Grab power-ups: 🧲 magnet, 🛡️ shield, ⏳ slow motion.</p>
         <p class="jg__keys">🖱️ Computer: move the mouse, click or Space to sting, P to pause, M for sound · 📱 Phone: joystick to move (push it up to sting), or hold the 🦂 Sting button</p>
         <button type="button" class="jg__go">▶ Enter the court</button>
@@ -2125,7 +2125,7 @@ html{scroll-padding-top:70px}
     </blockquote>
   </section>
 </div>
-<script src="coach/jestergame.js?v=15" defer></script>
+<script src="coach/jestergame.js?v=16" defer></script>
 <footer>
   <p style="margin-bottom:.3rem"><svg class="ico" style="width:42px;height:42px" aria-hidden="true"><use href="#crescent"/></svg></p>
   <div data-eye="mini" style="margin:.4rem auto"></div>
@@ -2162,7 +2162,7 @@ html{scroll-padding-top:70px}
 <script src="coach/eye.js?v=1"></script>
 <script src="coach/court.js?v=17" defer></script>
 <script src="coach/home.js?v=30"></script>
-<script src="coach/street-player.js?v=3" defer></script>
+<script src="coach/street-player.js?v=4" defer></script>
 <script src="coach/extras.js?v=11" defer></script>
 <script>
 /* sparkles around each angel number */

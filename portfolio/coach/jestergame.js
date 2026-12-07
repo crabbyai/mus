@@ -331,25 +331,167 @@
     }); ctx.globalAlpha = 1;
     ctx.restore();
   }
-  // his arms: right wrist a silver watch with a black dial, "13" inked on the arm and palm; left wrist silver with a blue dial, "15"
+  // his arms: a steel Rolex Submariner (black dial, black ceramic bezel, Oyster bracelet) with "13" inked
+  // on the arm and palm; a Rolex Datejust (blue sunburst dial, fluted bezel, Jubilee bracelet) with "15"
   function drawArms(js, t, manic) {
-    [[-1, "#111318", "13", "#7b3fb8"], [1, "#1d4fd6", "15", "#e8892a"]].forEach(function (A) {
+    [[-1, "sub", "13", "#7b3fb8"], [1, "dj", "15", "#e8892a"]].forEach(function (A) {
       var sd = A[0], sw = manic ? Math.sin(t * 25 + sd) * 0.9 : Math.sin(t * 2.4 + sd) * 0.25;
       ctx.save(); ctx.translate(sd * js * 0.36, js * 0.08); ctx.rotate(-sd * (0.75 + sw));
-      var L = js * 0.5, wdt = Math.max(11, js * 0.13);
+      var L = js * 0.5, wdt = Math.max(13, js * 0.16), fw = wdt * 0.9;
       ctx.fillStyle = A[3]; roundRect(-wdt / 2, 0, wdt, L * 0.45, wdt / 2); ctx.fill();   // sleeve
-      ctx.fillStyle = "#e9c6a0"; roundRect(-wdt * 0.42, L * 0.4, wdt * 0.84, L * 0.48, wdt * 0.4); ctx.fill();   // forearm
-      ctx.save(); ctx.translate(0, L * 0.6); ctx.rotate(sd * (0.75 + sw)); ctx.fillStyle = "#1a1a2a"; ctx.font = "800 " + Math.max(7, Math.round(js * 0.075)) + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(A[2], 0, 0); ctx.restore();   // arm tattoo
-      var wy = L * 0.82, band = ctx.createLinearGradient(-wdt, 0, wdt, 0); band.addColorStop(0, "#8d939c"); band.addColorStop(0.5, "#ffffff"); band.addColorStop(1, "#9aa1aa");
-      ctx.fillStyle = band; ctx.fillRect(-wdt * 0.6, wy - wdt * 0.25, wdt * 1.2, wdt * 0.5);   // silver bracelet
-      ctx.beginPath(); ctx.arc(0, wy, wdt * 0.62, 0, Math.PI * 2); ctx.fill();   // silver case
-      ctx.fillStyle = A[1]; ctx.beginPath(); ctx.arc(0, wy, wdt * 0.45, 0, Math.PI * 2); ctx.fill();   // dial
-      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, wy); ctx.lineTo(Math.cos(t) * wdt * 0.35, wy + Math.sin(t) * wdt * 0.35); ctx.stroke();
-      ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.beginPath(); ctx.arc(-wdt * 0.2, wy - wdt * 0.2, 1.2, 0, Math.PI * 2); ctx.fill();   // glint
-      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, L + wdt * 0.2, wdt * 0.62, 0, Math.PI * 2); ctx.fill();   // open palm
+      ctx.fillStyle = "#e9c6a0"; roundRect(-fw / 2, L * 0.4, fw, L * 0.5, fw * 0.45); ctx.fill();   // forearm
+      ctx.save(); ctx.translate(0, L * 0.58); ctx.rotate(sd * (0.75 + sw)); ctx.fillStyle = "#1a1a2a"; ctx.font = "800 " + Math.max(7, Math.round(js * 0.075)) + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(A[2], 0, 0); ctx.restore();   // arm tattoo
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, L + wdt * 0.2, wdt * 0.55, 0, Math.PI * 2); ctx.fill();   // open palm
       ctx.fillStyle = "#1a1a2a"; ctx.font = "800 " + Math.max(6, Math.round(js * 0.06)) + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(A[2], 0, L + wdt * 0.2);   // palm tattoo
+      // the watch: worn on top of the wrist, 12 o'clock across the arm
+      var R = wdt * 0.52, wy = L * 0.8;
+      ctx.save(); ctx.translate(0, wy); ctx.rotate(sd * Math.PI / 2);   // the bracelet fades where it wraps round the wrist
+      ctx.drawImage(rolex(A[1]), -R * 1.28, -R * 1.28, R * 2.56, R * 2.56);
+      ctx.restore();
+      ctx.save(); ctx.translate(0, wy); ctx.rotate(sd * Math.PI / 2); ctx.scale(R / 100, R / 100);
+      rolexHands(A[1]);
+      ctx.drawImage(rolexGlass(), -128, -128, 256, 256);
+      ctx.restore();
       ctx.restore();
     });
+  }
+  /* Rolex artwork, drawn once at high resolution (case radius 100 in a 256px square, 12 o'clock up) */
+  var RX = {};
+  function rolex(kind) {
+    if (RX[kind]) return RX[kind];
+    var c = document.createElement("canvas"); c.width = c.height = 256; var g = c.getContext("2d"), P = Math.PI;
+    g.translate(128, 128);
+    function steel(x0, y0, x1, y1, a, b) { var gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, a || "#8f959d"); gr.addColorStop(0.45, b || "#f4f6f9"); gr.addColorStop(0.55, b || "#ffffff"); gr.addColorStop(1, a || "#7d838c"); return gr; }
+    function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+    // bracelet, running from 12 and from 6 out to the edges of the wrist
+    var bw = 92;
+    [-1, 1].forEach(function (dir) {
+      for (var y = 96; y < 132; y += 13) {
+        var yy = dir < 0 ? -y - 12 : y, shade = 1 - (y - 96) / 70;
+        g.globalAlpha = 0.55 + 0.45 * shade;
+        if (kind === "sub") {   // Oyster: brushed outer links, polished centre link
+          g.fillStyle = steel(-bw / 2, 0, bw / 2, 0, "#8a9099", "#c9ced5"); rr(-bw / 2, yy, bw * 0.33, 12, 3); g.fill(); rr(bw / 2 - bw * 0.33, yy, bw * 0.33, 12, 3); g.fill();
+          g.fillStyle = steel(-bw * 0.17, 0, bw * 0.17, 0, "#b9bec6", "#ffffff"); rr(-bw * 0.17 + 1, yy, bw * 0.34 - 2, 12, 3); g.fill();
+        } else {                // Jubilee: brushed outer links, three small polished links
+          g.fillStyle = steel(-bw / 2, 0, bw / 2, 0, "#8a9099", "#c9ced5"); rr(-bw / 2, yy, bw * 0.3, 12, 3); g.fill(); rr(bw / 2 - bw * 0.3, yy, bw * 0.3, 12, 3); g.fill();
+          g.fillStyle = "#f3f5f8"; for (var k = 0; k < 3; k++) { rr(-bw * 0.2 + k * bw * 0.135 + 1, yy + (k % 2 ? 6 : 0), bw * 0.12, 6.5, 3); g.fill(); rr(-bw * 0.2 + k * bw * 0.135 + 1, yy + (k % 2 ? 0 : 6), bw * 0.12, 6, 3); g.fill(); }
+        }
+      }
+    });
+    g.globalAlpha = 1;
+    // lugs and the end links
+    g.fillStyle = steel(-60, -60, 60, 60, "#7d838c", "#ffffff");
+    g.beginPath(); g.moveTo(-54, -70); g.lineTo(-48, -112); g.lineTo(48, -112); g.lineTo(54, -70); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-54, 70); g.lineTo(-48, 112); g.lineTo(48, 112); g.lineTo(54, 70); g.closePath(); g.fill();
+    g.strokeStyle = "rgba(60,64,72,.55)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-46, -100); g.lineTo(46, -100); g.moveTo(-46, 100); g.lineTo(46, 100); g.stroke();
+    // winding crown at 3, with crown guards on the Submariner
+    if (kind === "sub") { g.fillStyle = steel(0, -30, 0, 30); g.beginPath(); g.moveTo(92, -30); g.quadraticCurveTo(112, -22, 110, 0); g.quadraticCurveTo(112, 22, 92, 30); g.closePath(); g.fill(); }
+    g.fillStyle = steel(0, -14, 0, 14, "#8a9099", "#ffffff"); rr(100, -13, 20, 26, 4); g.fill();
+    g.strokeStyle = "rgba(70,74,82,.7)"; g.lineWidth = 1; for (var cy = -10; cy <= 10; cy += 4) { g.beginPath(); g.moveTo(108, cy); g.lineTo(120, cy); g.stroke(); }
+    // middle case
+    g.fillStyle = steel(-100, -100, 100, 100, "#7d838c", "#ffffff"); g.beginPath(); g.arc(0, 0, 100, 0, P * 2); g.fill();
+    var dialR;
+    if (kind === "sub") {
+      // black ceramic Cerachrom bezel with platinum-filled minute scale
+      var bz = g.createRadialGradient(-20, -30, 10, 0, 0, 100); bz.addColorStop(0, "#3a3d44"); bz.addColorStop(1, "#050506");
+      g.fillStyle = bz; g.beginPath(); g.arc(0, 0, 96, 0, P * 2); g.arc(0, 0, 72, 0, P * 2, true); g.fill();
+      g.strokeStyle = "#d9dde3"; g.fillStyle = "#d9dde3";
+      for (var m = 1; m < 60; m++) {
+        var a = m / 60 * P * 2 - P / 2, co = Math.cos(a), si = Math.sin(a);
+        if (m % 10 === 0) { g.save(); g.rotate(a + P / 2); g.font = "700 15px Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(m), 0, -84); g.restore(); }
+        else if (m % 5 === 0) { g.lineWidth = 5; g.beginPath(); g.moveTo(co * 78, si * 78); g.lineTo(co * 91, si * 91); g.stroke(); }
+        else if (m < 15) { g.lineWidth = 1.6; g.beginPath(); g.moveTo(co * 86, si * 86); g.lineTo(co * 92, si * 92); g.stroke(); }
+      }
+      g.fillStyle = "#e9edf2"; g.beginPath(); g.moveTo(-9, -92); g.lineTo(9, -92); g.lineTo(0, -76); g.closePath(); g.fill();   // the triangle at 12
+      g.fillStyle = "#cfe9c8"; g.beginPath(); g.arc(0, -86, 3, 0, P * 2); g.fill();   // its lume pip
+      dialR = 72;
+    } else {
+      // white-gold fluted bezel
+      for (var f = 0; f < 48; f++) {
+        var a0 = f / 48 * P * 2, a1 = (f + 1) / 48 * P * 2, mid = (a0 + a1) / 2;
+        var lg = g.createLinearGradient(Math.cos(a0) * 90, Math.sin(a0) * 90, Math.cos(a1) * 90, Math.sin(a1) * 90);
+        var lit = 0.5 + 0.5 * Math.cos(mid - P * 1.25);
+        lg.addColorStop(0, "rgb(" + Math.round(120 + 80 * lit) + "," + Math.round(125 + 80 * lit) + "," + Math.round(132 + 80 * lit) + ")"); lg.addColorStop(0.5, "#ffffff"); lg.addColorStop(1, "#6f757e");
+        g.fillStyle = lg; g.beginPath(); g.arc(0, 0, 97, a0, a1); g.arc(0, 0, 76, a1, a0, true); g.closePath(); g.fill();
+      }
+      dialR = 76;
+    }
+    // dial
+    if (kind === "sub") {
+      var dg = g.createRadialGradient(-20, -25, 5, 0, 0, dialR); dg.addColorStop(0, "#26282d"); dg.addColorStop(1, "#060607"); g.fillStyle = dg;
+    } else {
+      var dg2 = g.createRadialGradient(0, 0, 4, 0, 0, dialR); dg2.addColorStop(0, "#3e7df0"); dg2.addColorStop(0.6, "#1b4fc4"); dg2.addColorStop(1, "#0b2a78"); g.fillStyle = dg2;
+    }
+    g.beginPath(); g.arc(0, 0, dialR, 0, P * 2); g.fill();
+    if (kind === "dj") {   // sunburst
+      for (var r = 0; r < 60; r++) { var ra = r / 60 * P * 2; g.strokeStyle = "rgba(255,255,255," + (0.05 + 0.07 * Math.max(0, Math.cos(ra * 2 + 0.6))) + ")"; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(ra) * dialR, Math.sin(ra) * dialR); g.stroke(); }
+    }
+    g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 1;
+    for (var mm = 0; mm < 60; mm++) { var ma = mm / 60 * P * 2; g.beginPath(); g.moveTo(Math.cos(ma) * (dialR - 2), Math.sin(ma) * (dialR - 2)); g.lineTo(Math.cos(ma) * (dialR - 6), Math.sin(ma) * (dialR - 6)); g.stroke(); }   // minute track
+    // hour markers (3 o'clock is the date window)
+    for (var h = 0; h < 12; h++) {
+      if (h === 3) continue;
+      var ha = h / 12 * P * 2 - P / 2, hc = Math.cos(ha), hs = Math.sin(ha), rad = dialR - 17;
+      g.save(); g.translate(hc * rad, hs * rad); g.rotate(ha + P / 2);
+      if (kind === "sub") {
+        g.fillStyle = "#c9ced6"; g.strokeStyle = "#f2f4f7";
+        if (h === 0) { g.beginPath(); g.moveTo(-10, -9); g.lineTo(10, -9); g.lineTo(0, 9); g.closePath(); g.fillStyle = "#f4f7ef"; g.fill(); g.lineWidth = 2; g.stroke(); }
+        else if (h === 6 || h === 9) { rr(-4.5, -11, 9, 22, 2); g.fillStyle = "#f4f7ef"; g.fill(); g.lineWidth = 2; g.stroke(); }
+        else { g.beginPath(); g.arc(0, 0, 6.5, 0, P * 2); g.fillStyle = "#f4f7ef"; g.fill(); g.lineWidth = 2; g.stroke(); }
+      } else {
+        var wB = h === 0 ? 5 : 4.5;
+        g.fillStyle = "#f1f3f6"; if (h === 0) { rr(-7.5, -10, wB, 20, 1.5); g.fill(); rr(2.5, -10, wB, 20, 1.5); g.fill(); } else { rr(-wB / 2, -10, wB, 20, 1.5); g.fill(); }
+        g.fillStyle = "rgba(120,130,150,.7)"; g.fillRect(-0.6, -9, 1.2, 18);
+      }
+      g.restore();
+    }
+    // the coronet and the name under 12
+    g.fillStyle = kind === "sub" ? "#e7cf8a" : "#f1f3f6";
+    g.save(); g.translate(0, -38); g.scale(0.9, 0.9);
+    g.beginPath(); g.moveTo(-10, 4); g.lineTo(10, 4); g.lineTo(11, -2); g.lineTo(6, 1); g.lineTo(5, -7); g.lineTo(2.5, 0); g.lineTo(0, -9); g.lineTo(-2.5, 0); g.lineTo(-5, -7); g.lineTo(-6, 1); g.lineTo(-11, -2); g.closePath(); g.fill();
+    [-11, -5, 0, 5, 11].forEach(function (px, i) { g.beginPath(); g.arc(px, [-3, -8.5, -10.5, -8.5, -3][i], 1.6, 0, P * 2); g.fill(); });
+    g.fillRect(-9, 5.5, 18, 2.5);
+    g.restore();
+    g.fillStyle = "#f1f3f6"; g.font = "700 9px Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("ROLEX", 0, -24); g.font = "600 5px Arial, sans-serif"; g.fillText(kind === "sub" ? "OYSTER PERPETUAL DATE" : "OYSTER PERPETUAL DATEJUST", 0, -17);
+    if (kind === "sub") { g.fillText("SUBMARINER", 0, 24); g.font = "500 4.5px Arial, sans-serif"; g.fillText("1000ft = 300m", 0, 30); }
+    else { g.font = "500 5px Arial, sans-serif"; g.fillText("SUPERLATIVE CHRONOMETER", 0, 26); }
+    // date window at 3, under the Cyclops lens
+    g.fillStyle = "#fbfbf8"; rr(dialR - 30, -8, 17, 16, 2); g.fill();
+    g.fillStyle = "#111"; g.font = "700 12px Arial, sans-serif"; g.fillText(String(new Date().getDate()), dialR - 21.5, 0.5);
+    var cyc = g.createLinearGradient(0, -12, 0, 12); cyc.addColorStop(0, "rgba(235,245,255,.55)"); cyc.addColorStop(0.5, "rgba(255,255,255,.08)"); cyc.addColorStop(1, "rgba(200,220,255,.35)");
+    g.fillStyle = cyc; rr(dialR - 34, -12, 25, 24, 7); g.fill(); g.strokeStyle = "rgba(255,255,255,.6)"; g.lineWidth = 1; g.stroke();
+    // the dial edge's rehaut shadow
+    g.strokeStyle = "rgba(0,0,0,.45)"; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, dialR, 0, P * 2); g.stroke();
+    RX[kind] = c; return c;
+  }
+  function rolexGlass() {   // the sapphire crystal's reflection, drawn over the hands
+    if (RX.glass) return RX.glass;
+    var c = document.createElement("canvas"); c.width = c.height = 256; var g = c.getContext("2d"); g.translate(128, 128);
+    var gl = g.createLinearGradient(-70, -70, 30, 30); gl.addColorStop(0, "rgba(255,255,255,.38)"); gl.addColorStop(0.5, "rgba(255,255,255,.06)"); gl.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gl; g.beginPath(); g.arc(0, 0, 74, Math.PI * 0.95, Math.PI * 1.75); g.quadraticCurveTo(0, -20, -70, 20); g.closePath(); g.fill();
+    RX.glass = c; return c;
+  }
+  function rolexHands(kind) {   // the real time, with Rolex's sweeping seconds hand
+    var d = new Date(), sec = d.getSeconds() + d.getMilliseconds() / 1000, min = d.getMinutes() + sec / 60, hr = (d.getHours() % 12) + min / 60, P = Math.PI;
+    function hand(angle, draw) { ctx.save(); ctx.rotate(angle); draw(); ctx.restore(); }
+    var lume = kind === "sub" ? "#f4f7ef" : "#e9eef5", rim = "#dfe3e8";
+    ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
+    hand(hr / 12 * P * 2, function () {   // hour: the Mercedes hand on the Submariner, a baton on the Datejust
+      ctx.fillStyle = rim; ctx.fillRect(-2.5, -26, 5, 30);
+      if (kind === "sub") { ctx.beginPath(); ctx.arc(0, -32, 8, 0, P * 2); ctx.fill(); ctx.fillStyle = lume; ctx.beginPath(); ctx.arc(0, -32, 5.5, 0, P * 2); ctx.fill(); ctx.strokeStyle = rim; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, -32); ctx.lineTo(0, -37.5); ctx.moveTo(0, -32); ctx.lineTo(-4.8, -29.2); ctx.moveTo(0, -32); ctx.lineTo(4.8, -29.2); ctx.stroke(); ctx.fillStyle = rim; ctx.beginPath(); ctx.moveTo(-3, -39); ctx.lineTo(3, -39); ctx.lineTo(0, -46); ctx.closePath(); ctx.fill(); }
+      else { ctx.beginPath(); ctx.moveTo(-3.5, -12); ctx.lineTo(3.5, -12); ctx.lineTo(2.5, -42); ctx.lineTo(0, -46); ctx.lineTo(-2.5, -42); ctx.closePath(); ctx.fill(); ctx.fillStyle = lume; ctx.fillRect(-1.2, -40, 2.4, 24); }
+    });
+    hand(min / 60 * P * 2, function () {   // minute: a sword hand
+      ctx.fillStyle = rim; ctx.beginPath(); ctx.moveTo(-3.5, 4); ctx.lineTo(3.5, 4); ctx.lineTo(3, -54); ctx.lineTo(0, -62); ctx.lineTo(-3, -54); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = lume; ctx.beginPath(); ctx.moveTo(-1.6, -12); ctx.lineTo(1.6, -12); ctx.lineTo(1.3, -54); ctx.lineTo(0, -58); ctx.lineTo(-1.3, -54); ctx.closePath(); ctx.fill();
+    });
+    hand(sec / 60 * P * 2, function () {   // seconds, with its lume dot
+      ctx.strokeStyle = rim; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, 14); ctx.lineTo(0, -64); ctx.stroke();
+      if (kind === "sub") { ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(0, -46, 4.5, 0, P * 2); ctx.fill(); ctx.fillStyle = lume; ctx.beginPath(); ctx.arc(0, -46, 3, 0, P * 2); ctx.fill(); }
+    });
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.shadowColor = "transparent";
+    ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(0, 0, 4, 0, P * 2); ctx.fill();
   }
   var horse = null;
   function blackHorse() {

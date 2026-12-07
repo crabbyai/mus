@@ -25,6 +25,7 @@ const TX = {
 };
 
 const PACE = 1.8;   // game events happen this much less often (1 = original speed)
+const SLOW = 0.75;  // the whole game runs at 75% speed, so every move and event is easier to follow
 export function start(root) {
   const tx = () => TX[(document.documentElement.lang || "en").slice(0, 2)] || TX.en;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,13 +37,17 @@ export function start(root) {
 
   /* ---------- renderer ---------- */
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); }
+  // no canvas MSAA: the effect passes render off-screen, so it was wasted work
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" }); }
   catch (e) { root.classList.add("g3--nogl"); return; }
   const small = innerWidth < 700;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 2));
+  // Lighter rendering: a lower pixel-ratio cap (it drops further on its own if frames run slow, see the loop)
+  const prMax = Math.min(devicePixelRatio || 1, small ? 1.25 : 1.5); let pr = prMax;
+  renderer.setPixelRatio(pr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;   // tone mapping happens in the final pass
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;   // shadows redraw every other frame (see the loop)
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x060914, 0.0065);
@@ -141,7 +146,7 @@ export function start(root) {
   const moonLight = new THREE.DirectionalLight(0xbfd2ff, 1.25); moonLight.position.copy(moonPos); scene.add(moonLight);
   scene.add(new THREE.HemisphereLight(0x5a6aa8, 0x1a120a, 0.8));
   const key = new THREE.DirectionalLight(0xffdcb0, 1.6); key.position.set(14, 20, 30); scene.add(key);
-  key.castShadow = true; key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03;
+  key.castShadow = true; key.shadow.mapSize.set(small ? 768 : 1024, small ? 768 : 1024); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03;
   Object.assign(key.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120 }); key.target.position.set(0, 0, -8); scene.add(key.target);
   const shadowy = o => o.traverse(m => { if (m.isMesh && !m.material.transparent) { m.castShadow = true; m.receiveShadow = true; } });
   const rim = new THREE.DirectionalLight(0x9fb8ff, 0.6); rim.position.set(-20, 10, -10); scene.add(rim);
@@ -1578,11 +1583,21 @@ export function start(root) {
 
   /* ---------- loop ---------- */
   const camPos = new THREE.Vector3(0, 5.6, 17), look = new THREE.Vector3();
-  let time = 0;
+  let time = 0, frameN = 0;
+  const perf = { t: 0, n: 0, good: 0, warm: 1.5 };
   function loop(now) {
     raf = 0;
     if (!inView || document.hidden) return;
-    const dt = Math.min(0.1, (now - last) / 1000); last = now; time += dt;
+    const raw = Math.min(0.1, (now - last) / 1000); last = now;
+    const dt = raw * SLOW; time += dt;
+    if (!(frameN++ & 1)) renderer.shadowMap.needsUpdate = true;
+    // adaptive quality: if frames run slow for a couple of seconds, render fewer pixels
+    if (perf.warm > 0) perf.warm -= raw; else { perf.t += raw; perf.n++; }   // skip the first 1.5 s (shader compiles)
+    if (perf.t > 2) { const avg = perf.t / perf.n, was = pr; perf.t = perf.n = 0;
+      if (avg > 0.03) { perf.good = 0; pr = Math.max(0.75, pr - 0.25); }
+      else if (avg < 0.018) { if (++perf.good > 2) { perf.good = 0; pr = Math.min(prMax, pr + 0.25); } }
+      else perf.good = 0;
+      if (pr !== was) { renderer.setPixelRatio(pr); composer.setPixelRatio(pr); size(); } }
     starU.t.value = time;
 
     // player movement
@@ -2175,5 +2190,5 @@ export function start(root) {
   // Re-label the HUD if the visitor switches language
   new MutationObserver(setHud).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   // test hook
-  window.__g3 = { st, pos, keys, niceTry, doSting, rain, blood: () => { bloodT = 0; }, inView: () => inView, weapon: k => { weap.next = 0; st.playing = true; }, knives: () => { dual.next = 0; st.playing = true; }, magic: () => { magic.next = 0; st.playing = true; }, qiyamah: () => { qiy.next = 0; }, manual: () => { man.next = 0; st.playing = true; }, drink: () => { drink.next = 0; st.playing = true; }, arm: () => { armed.next = 0; st.playing = true; }, gals: n => addGals(n), eagle: () => { eg.next = 0; }, flip: () => { flip.next = 0; st.playing = true; }, buraq: () => { flight.next = 0; }, split: () => { split.next = 0; }, pray: () => { pray.next = 0; st.playing = true; }, shop: () => { shop.t = 0; st.playing = true; }, crossfire: () => { st.playing = true; if (!fire.done) crossfire(); }, ring: () => { st.playing = true; seq.cool = 0; act.v = 99; }, omen: () => omen, hammer: () => { ham.next = 0; st.playing = true; } };
+  window.__g3 = { pr: () => pr, st, pos, keys, niceTry, doSting, rain, blood: () => { bloodT = 0; }, inView: () => inView, weapon: k => { weap.next = 0; st.playing = true; }, knives: () => { dual.next = 0; st.playing = true; }, magic: () => { magic.next = 0; st.playing = true; }, qiyamah: () => { qiy.next = 0; }, manual: () => { man.next = 0; st.playing = true; }, drink: () => { drink.next = 0; st.playing = true; }, arm: () => { armed.next = 0; st.playing = true; }, gals: n => addGals(n), eagle: () => { eg.next = 0; }, flip: () => { flip.next = 0; st.playing = true; }, buraq: () => { flight.next = 0; }, split: () => { split.next = 0; }, pray: () => { pray.next = 0; st.playing = true; }, shop: () => { shop.t = 0; st.playing = true; }, crossfire: () => { st.playing = true; if (!fire.done) crossfire(); }, ring: () => { st.playing = true; seq.cool = 0; act.v = 99; }, omen: () => omen, hammer: () => { ham.next = 0; st.playing = true; } };
 }
