@@ -274,7 +274,7 @@ footer a{color:#e8dfd2;text-decoration:none}
       <form id="studf" data-inbox="gsd:gsd-stud-offer">
         <div class="fields">
           <div class="f"><label for="s-name">Your name <span class="req">*</span></label><input id="s-name" name="name" type="text" autocomplete="name" required maxlength="80" /></div>
-          <div class="f"><label for="s-wa">WhatsApp number <span class="req">*</span></label><input id="s-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="22" placeholder="+1 613 555 0123" pattern="[+0-9 ()-]{8,22}" /></div>
+          <div class="f"><label for="s-wa">WhatsApp number <span class="req">*</span></label><input id="s-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="22" placeholder="+1 613 555 0123" pattern="[\d\s+\(\)\-]{8,22}" /></div>
           <div class="f"><label for="s-loc">City and country <span class="req">*</span></label><input id="s-loc" name="location" type="text" autocomplete="address-level2" required maxlength="80" /></div>
           <div class="f"><label for="s-dog">Your dog's name</label><input id="s-dog" name="dog_name" type="text" maxlength="60" /></div>
           <div class="f"><label for="s-reg">Registered with</label>
@@ -338,7 +338,7 @@ footer a{color:#e8dfd2;text-decoration:none}
       <form id="wlf" data-inbox="gsd:gsd-puppy-waitlist">
         <div class="fields">
           <div class="f"><label for="w-name">Your name <span class="req">*</span></label><input id="w-name" name="name" type="text" autocomplete="name" required maxlength="80" /></div>
-          <div class="f"><label for="w-wa">WhatsApp number <span class="req">*</span></label><input id="w-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="22" placeholder="+1 613 555 0123" pattern="[+0-9 ()-]{8,22}" /></div>
+          <div class="f"><label for="w-wa">WhatsApp number <span class="req">*</span></label><input id="w-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="22" placeholder="+1 613 555 0123" pattern="[\d\s+\(\)\-]{8,22}" /></div>
           <div class="f"><label for="w-loc">City and country <span class="req">*</span></label><input id="w-loc" name="location" type="text" autocomplete="address-level2" required maxlength="80" /></div>
           <div class="f"><label for="w-when">When do you want a puppy?</label>
             <select id="w-when" name="timeline"><option>As soon as possible</option><option>Within 6 months</option><option>Within a year</option><option>Just interested for now</option></select></div>
@@ -396,7 +396,7 @@ footer a{color:#e8dfd2;text-decoration:none}
       <form id="ptf" data-inbox="gsd:gsd-partner">
         <div class="fields">
           <div class="f"><label for="p-name">Your name <span class="req">*</span></label><input id="p-name" name="name" type="text" autocomplete="name" required maxlength="80" /></div>
-          <div class="f"><label for="p-wa">WhatsApp number <span class="req">*</span></label><input id="p-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="22" placeholder="+92 300 1234567" pattern="[+0-9 ()-]{8,22}" /></div>
+          <div class="f"><label for="p-wa">WhatsApp number <span class="req">*</span></label><input id="p-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="22" placeholder="+92 300 1234567" pattern="[\d\s+\(\)\-]{8,22}" /></div>
           <div class="f"><label for="p-loc">City and country <span class="req">*</span></label><input id="p-loc" name="location" type="text" autocomplete="address-level2" required maxlength="80" /></div>
           <div class="f"><label for="p-type">How would you like to help? <span class="req">*</span></label>
             <select id="p-type" name="partner_type" required><option value="">Choose…</option><option>Vet or clinic</option><option>Trainer</option><option>Kennel builder or land</option><option>Dog food and supplies</option><option>Investor</option><option>Work with the dogs (handler, caretaker)</option><option>Other</option></select></div>
@@ -498,8 +498,8 @@ footer a{color:#e8dfd2;text-decoration:none}
 
 <script src="../coach/config.js?v=10"></script>
 <script src="gsd.js?v=2" defer></script>
-<script src="../shared/inbox.js?v=2" defer></script>
-<script src="../coach/live.js?v=25" defer></script>
-<script src="../coach/extras.js?v=13" defer></script>
+<script src="../shared/inbox.js?v=3" defer></script>
+<script src="../coach/live.js?v=26" defer></script>
+<script src="../coach/extras.js?v=14" defer></script>
 </body>
 </html>

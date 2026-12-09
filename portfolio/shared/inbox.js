@@ -32,12 +32,23 @@
     form.appendChild(hp);
   }
 
+  // Who referred this visitor (set by coach/extras.js from ?ref=), for 90 days, never the sharer themself.
+  function refCode() {
+    try {
+      var o = JSON.parse(localStorage.getItem("ar_ref") || "null"), m = JSON.parse(localStorage.getItem("share_me") || "null");
+      if (o && o.c && Date.now() - o.t < 90 * 864e5 && !(m && m.code === o.c)) return String(o.c).slice(0, 24);
+    } catch (e) { /* storage blocked */ }
+    return "";
+  }
+
   function capture(form) {
     var tag = (form.getAttribute("data-inbox") || "other:enquiry").split(":");
     var fd = new FormData(form);
     fd.set("_site", tag[0] || "other");
     fd.set("_kind", tag[1] || "enquiry");
     fd.set("page", location.pathname);
+    var ref = refCode();
+    if (ref && !fd.get("ref_code")) fd.set("ref_code", ref);   // the sharer whose link brought this visitor
     var file = fd.get("file");
     var hasFile = file && typeof file === "object" && file.size > 0;
     if (!hasFile) fd.delete("file");

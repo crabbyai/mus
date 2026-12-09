@@ -25,7 +25,7 @@
   var SITE = /^\/realtor\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs)\.html/.test(PATH) ? "realtor"
     : /^\/actor\//.test(PATH) ? "actor" : /^\/teacher\//.test(PATH) ? "teacher" : /^\/mangoes\//.test(PATH) ? "mangoes"
     : /^\/saleem\//.test(PATH) ? "saleem" : /^\/giveaway\//.test(PATH) ? "giveaway"
-    : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : /^\/cv\//.test(PATH) ? "cv" : "coach";
+    : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : /^\/(cv|share)\//.test(PATH) ? "cv" : "coach";
   var WA = (window.COACH && COACH.whatsapp) || "16134083945";
   var SITE_NAMES = { coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", cv: "CV", "*": "Contact" };
 
