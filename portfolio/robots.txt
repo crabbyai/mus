@@ -53,6 +53,7 @@ Allow: /giveaway/
 Allow: /jobs/
 Allow: /german-shepherd/
 Allow: /cv/
+Allow: /share/
 Allow: /explore.html
 Allow: /tools.html
 Allow: /size.html

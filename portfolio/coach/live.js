@@ -87,6 +87,9 @@ function place(v) { var ci = v.ci || ""; return ci ? ci + (v.rg && v.rg !== ci ?
   var fs = ls("coach-fs") || String(Date.now()); ls("coach-fs", fs);                               // first seen on this device
   var qs = location.search, src = (qs.match(/[?&]utm_source=([^&]+)/) || [])[1] || (/[?&]fbclid=/.test(qs) ? "facebook ad/link" : /[?&]gclid=/.test(qs) ? "google ads" : /[?&]ttclid=/.test(qs) ? "tiktok ad" : "");
   try { src = decodeURIComponent(src).slice(0, 30); } catch (e) {}
+  var rf = ((qs.match(/[?&]ref=([a-zA-Z0-9-]{2,24})/) || [])[1] || "").toLowerCase();   // sharer code from /share/ links
+  if (!rf) try { var rfo = JSON.parse(localStorage.getItem("ar_ref") || "null"); if (rfo && rfo.c && Date.now() - rfo.t < 90 * 864e5) rf = String(rfo.c).slice(0, 24); } catch (e) {}
+  try { var mme = JSON.parse(localStorage.getItem("share_me") || "null"); if (mme && mme.code === rf) rf = ""; } catch (e) {}
   var md = (ua.match(/Android [\d.]+; ([^;)]+?)(?: Build|\))/) || [])[1] || (/iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Macintosh/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows PC" : "");
   var net = (navigator.connection && navigator.connection.effectiveType) || "";
   var sd = 0, sec = [], clicks = {};
@@ -107,7 +110,7 @@ function place(v) { var ci = v.ci || ""; return ci ? ci + (v.rg && v.rg !== ci ?
     var a2 = activity(); if (a2 === "game") seen.g = 1; if (a2 === "angel") seen.an = 1; if (a2 === "contact") seen.ct = 1;
     onScroll();
     var body = { c: cc, z: zone, ci: geo.ci || "", rg: geo.rg || "", isp: geo.isp || "", o: owner ? 1 : 0, d: dev, a: app, os: osName, br: brName, r: refHost.slice(0, 40), lg: (navigator.language || "").slice(0, 8), sw: screen.width || 0, rt: returning ? 1 : 0, p: pid,
-      pg: pg, en: entry, sp: sp, vc: vc, fs: Number(fs), src: src, md: md.slice(0, 30), net: net, tz: tz.slice(0, 40), lh: new Date().getHours(), wd: new Date().getDay(),
+      pg: pg, en: entry, sp: sp, vc: vc, fs: Number(fs), src: src, rf: rf, md: md.slice(0, 30), net: net, tz: tz.slice(0, 40), lh: new Date().getHours(), wd: new Date().getDay(),
       vw: innerWidth + "x" + innerHeight, sh: screen.height || 0, dk: window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? 1 : 0,
       sd: sd, sc: sec.join(",").slice(0, 400), ck: clicks, jg: Number(ls("jg-best2") || 0), du: Math.round((Date.now() - started) / 1000), g: seen.g, an: seen.an, ct: seen.ct, t: { ".sv": "timestamp" } };
     if (visitSent) delete body.t;

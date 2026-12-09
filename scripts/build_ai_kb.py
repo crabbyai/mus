@@ -46,6 +46,7 @@ PAGES = [
     ("gsd", "german-shepherd/index.html", "/german-shepherd/"),
     ("gsd", "german-shepherd/calculator/index.html", "/german-shepherd/calculator/"),
     ("cv", "cv/index.html", "/cv/"),
+    ("cv", "share/index.html", "/share/"),
 ]
 
 SITES = {

@@ -61,7 +61,7 @@
     var owner = false; try { owner = localStorage.getItem("coach-owner") === "1"; } catch (e) {}
     function load(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
     if (hasGTM) {   // Google Tag Manager: tags (Google Analytics etc.) are set up at tagmanager.google.com
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js", traffic_type: owner ? "internal" : "visitor", page_section: (location.pathname.match(/\/(actor|realtor|mangoes|saleem|stats|teacher|jobs|german-shepherd|cv)\//) || [0, "coach"])[1] });
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js", traffic_type: owner ? "internal" : "visitor", page_section: (location.pathname.match(/\/(actor|realtor|mangoes|saleem|stats|teacher|jobs|german-shepherd|cv|share)\//) || [0, "coach"])[1] });
       load("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM));
     }
     if (hasGA) { load("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA)); gtag("js", new Date()); gtag("config", GA, { anonymize_ip: true, traffic_type: owner ? "internal" : undefined }); }
@@ -77,6 +77,77 @@
       else if (a.matches(".jg__go,.playcta__btn,.g3__go")) ev("game_start", { game: a.matches(".jg__go") ? "jester" : "scorpion_street" });
     }, true);
     document.addEventListener("submit", function (e) { var f = e.target; if (f && f.id) ev(f.id === "orderForm" ? "mango_order_submit" : f.id === "joinForm" ? "mango_list_join" : "form_submit", { form_id: f.id }); }, true);
+  })();
+
+  /* ---------- Word of mouth: remember who referred this visitor, credit them in WhatsApp messages
+     to Adeel, and offer "share this page / refer Adeel" at the foot of every page ---------- */
+  (function () {
+    var KEY = "ar_ref", KEEP = 90 * 864e5;
+    function mine() { try { var m = JSON.parse(store("share_me") || "null"); return (m && m.code) || ""; } catch (e) { return ""; } }
+    var got = ((location.search.match(/[?&]ref=([^&#]+)/) || [])[1] || "").toLowerCase();
+    try { got = decodeURIComponent(got); } catch (e) { got = ""; }
+    if (/^[a-z0-9][a-z0-9-]{1,23}$/.test(got) && got !== mine()) {
+      store(KEY, JSON.stringify({ c: got, p: location.pathname, t: Date.now() }));
+      try { if (window.gtag) gtag("event", "ref_visit", { ref: got }); } catch (e) {}
+    }
+    function ref() {
+      try { var o = JSON.parse(store(KEY) || "null"); if (o && o.c && Date.now() - o.t < KEEP && o.c !== mine()) return o.c; } catch (e) {}
+      return "";
+    }
+    window.AR_REF = ref;
+    function tag(u) {
+      var c = ref();
+      if (!c || typeof u !== "string" || !/(wa\.me\/|phone=)16134083945/.test(u) || /Ref(%3A|:)/i.test(u)) return u;
+      var note = "\n\n(Ref: " + c + ")";
+      if (/[?&]text=/.test(u)) return u.replace(/([?&]text=)([^&#]*)/, function (m, a, b) {
+        var t; try { t = decodeURIComponent(b.replace(/\+/g, " ")); } catch (e) { t = b; }
+        return a + encodeURIComponent(t + note);
+      });
+      return u + (u.indexOf("?") > -1 ? "&" : "?") + "text=" + encodeURIComponent("Hi Adeel!" + note);
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="16134083945"]'); if (!a) return;
+      var h = a.getAttribute("href"), t = tag(h); if (t !== h) a.setAttribute("href", t);
+    }, true);
+    var wo = window.open;
+    if (wo) window.open = function (u) { var a = [].slice.call(arguments); a[0] = tag(u); return wo.apply(window, a); };
+
+    var path = location.pathname.replace(/index\.html$/, "");
+    if (/^\/(admin|stats|mystery|share|coach)\/|^\/jobs\/kit\/|ping\.html$|^\/404|offline\.html$/.test(path)) return;
+    var me = document.querySelector('script[src*="coach/extras.js"]');
+    var ROOT = me ? me.src.replace(/coach\/extras\.js.*$/, "") : "/";
+    var key = path.replace(/^\//, "") + ((location.search.match(/[?&](for=[a-z]+)/) || [])[1] ? "?" + location.search.match(/[?&](for=[a-z]+)/)[1] : "");
+    var st = document.createElement("style");
+    st.textContent =
+      ".rfb{max-width:1120px;margin:30px auto;padding:0 16px;position:relative;z-index:2;font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left}" +
+      ".rfb__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#171c3a,#0c1022);border:1px solid rgba(232,200,126,.38);box-shadow:0 18px 40px -24px rgba(0,0,0,.75);color:#f4efe4}" +
+      ".rfb__t{margin:0!important;flex:1 1 280px;font-size:.96rem!important;line-height:1.5!important;color:#bdb7cc!important}" +
+      ".rfb__t b{color:#fff!important;font-weight:800}" +
+      ".rfb__b{display:flex;flex-wrap:wrap;gap:8px}" +
+      ".rfb__b a,.rfb__b button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin:0;padding:.6rem 1.05rem;border-radius:999px;font:800 .9rem/1 Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none!important;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f4efe4!important;box-shadow:none;text-transform:none;letter-spacing:0}" +
+      ".rfb__b .rfb__s{background:linear-gradient(135deg,#f6dfa4,#e8c87e 55%,#c9a45c);border-color:transparent;color:#1a1206!important}" +
+      ".rfb__b a:hover,.rfb__b button:hover{transform:translateY(-1px)}" +
+      "@media(max-width:600px){.rfb__b{width:100%}.rfb__b a,.rfb__b button{flex:1 1 auto;justify-content:center}}" +
+      "@media print{.rfb{display:none!important}}";
+    document.head.appendChild(st);
+    function build() {
+      if (document.querySelector(".rfb")) return;
+      var box = document.createElement("aside"); box.className = "rfb"; box.setAttribute("aria-label", "Share or refer");
+      box.innerHTML = '<div class="rfb__in"><p class="rfb__t"><b>Know someone who\'d want this?</b> Share this page, or refer Adeel to them. He\'ll know it came from you.</p>' +
+        '<div class="rfb__b"><button type="button" class="rfb__s">↗ Share this page</button><a href="' + ROOT + "share/?p=" + encodeURIComponent(key) + '#refer">🙋 Refer Adeel</a><a href="' + ROOT + "share/?p=" + encodeURIComponent(key) + '">🔗 More ways</a></div></div>';
+      var foots = [].filter.call(document.querySelectorAll("footer"), function (f) { return f.parentElement === document.body || (f.parentElement && f.parentElement.tagName === "MAIN"); });
+      var foot = foots[foots.length - 1];
+      if (foot) foot.parentNode.insertBefore(box, foot); else (document.querySelector("main") || document.body).appendChild(box);
+      box.querySelector(".rfb__s").addEventListener("click", function () {
+        var code = mine(), u = location.origin + path + (key.indexOf("?") > -1 ? key.slice(key.indexOf("?")) : "");
+        u += (u.indexOf("?") > -1 ? "&" : "?") + (code ? "ref=" + code + "&" : "") + "utm_source=share-button";
+        var d = document.querySelector('meta[name="description"]');
+        try { if (window.gtag) gtag("event", "share", { method: "page-button", content_type: "page", item_id: path }); } catch (e) {}
+        if (navigator.share) navigator.share({ title: document.title, text: d ? d.content.slice(0, 160) : "", url: u }).catch(function () {});
+        else location.href = ROOT + "share/?p=" + encodeURIComponent(key);
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
   })();
 
   (function () {   // Apple-style emojis on every device
@@ -151,7 +222,7 @@
 
   /* ---------- 2. Tasbih ---------- */
   (function () {
-    if (/\/(jobs|german-shepherd|cv)\//.test(location.pathname)) return;   // not on the hiring or dog pages
+    if (/\/(jobs|german-shepherd|cv|share)\//.test(location.pathname)) return;   // not on the hiring, dog or share pages
     var STEPS = [
       { ar: "سُبْحَانَ ٱللَّٰهِ", tr: "SubhanAllah", mn: "Glory be to Allah", n: 33 },
       { ar: "ٱلْحَمْدُ لِلَّٰهِ", tr: "Alhamdulillah", mn: "All praise is for Allah", n: 33 },
@@ -282,7 +353,7 @@
   (function () {
     var me = document.querySelector('script[src*="coach/extras.js"]');
     if (!me || document.querySelector('script[src*="coach/ai.js"]')) return;
-    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=3"); s.defer = true; document.head.appendChild(s); };
+    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=4"); s.defer = true; document.head.appendChild(s); };
     var idle = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
     if (document.readyState === "complete") idle(go, { timeout: 2500 }); else addEventListener("load", function () { idle(go, { timeout: 2500 }); });
   })();

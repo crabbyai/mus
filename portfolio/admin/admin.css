@@ -94,3 +94,9 @@ input:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px;
   .tfilters { grid-template-columns: 1fr 1fr; } .tfilters input { grid-column: 1 / -1; }
   .lbt thead { display: none; } .lbt tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 0.6rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); } .lbt td { border: 0; padding: 0.1rem 0; } .lbt td:first-child { grid-column: 1 / -1; }
 }
+
+/* share & referrals */
+.invbox{display:block;width:100%;min-height:150px;margin-top:.6rem;padding:.8rem 1rem;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(5,7,16,.55);color:#f4efe4;font:500 .93rem/1.65 "Manrope",system-ui,sans-serif;resize:vertical}
+.invbox[dir="rtl"]{font-size:1rem;line-height:2}
+.tfilters input[type="tel"]{max-width:220px}
+blockquote.sample{padding:.7rem 1rem;border-left:3px solid #e8c87e;border-radius:10px;background:rgba(255,255,255,.04);color:#e9e4f0}
