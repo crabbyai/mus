@@ -1,5 +1,5 @@
 # Adeel Ahmed Rahman — coach (home, course, forum, library), realtor, actor,
-# English teacher, mangoes, Dr. Saleem Rahman and giveaway sites.
+# English teacher, mangoes, Dr. Saleem Rahman, giveaway, jobs and German Shepherd sites.
 #
 # Search engines: welcome everywhere.
 # AI crawlers and AI agents: the coach pages (/, /course.html, /forum.html,
@@ -7,8 +7,8 @@
 # AI-generated copies, and neither is the on-site assistant's knowledge base
 # (/data/ai-kb.json), which contains their text. The realtor (/realtor/ and its
 # tool pages), actor (/actor/), teacher (/teacher/), mangoes (/mangoes/),
-# Dr. Saleem Rahman (/saleem/) and giveaway (/giveaway/) sites are open to AI
-# search. Summary for AI assistants: /llms.txt · Policy: /ai.txt
+# Dr. Saleem Rahman (/saleem/), giveaway (/giveaway/), jobs (/jobs/) and German
+# Shepherd (/german-shepherd/) sites are open to AI search. Summary for AI assistants: /llms.txt · Policy: /ai.txt
 
 User-agent: *
 Allow: /
@@ -50,6 +50,8 @@ Allow: /teacher/
 Allow: /mangoes/
 Allow: /saleem/
 Allow: /giveaway/
+Allow: /jobs/
+Allow: /german-shepherd/
 Allow: /explore.html
 Allow: /tools.html
 Allow: /size.html

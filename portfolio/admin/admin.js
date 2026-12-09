@@ -11,7 +11,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var TOKEN_KEY = "ar-admin-token";
-  var SITE_NAMES = { actor: "Actor", coach: "Coach", realtor: "Realtor", mangoes: "Mangoes", other: "Other" };
+  var SITE_NAMES = { actor: "Actor", coach: "Coach", realtor: "Realtor", mangoes: "Mangoes", hiring: "Job sign-ups", gsd: "German Shepherds", other: "Other" };
   var state = { site: "", status: "new", days: 7, items: [] };
 
   function token() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
@@ -232,6 +232,8 @@
     if (/^\/mus\/actor/.test(path)) return "Actor";
     if (/^\/mus\/realtor/.test(path)) return "Realtor";
     if (/^\/mus\/mangoes/.test(path)) return "Mangoes";
+    if (/^\/(mus\/)?jobs/.test(path)) return "Jobs";
+    if (/^\/(mus\/)?german-shepherd/.test(path)) return "German Shepherds";
     if (/^\/mus\/admin/.test(path)) return null;
     return "Coach & home";
   }

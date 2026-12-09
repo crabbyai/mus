@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" role="img" aria-labelledby="gsdT">
+  <title id="gsdT">Black German Shepherd in profile against a golden moon</title>
+  <defs>
+    <radialGradient id="moon" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#ffe7b3"/><stop offset=".7" stop-color="#d9a35c"/><stop offset="1" stop-color="#8a5a2b"/></radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1a1f"/><stop offset="1" stop-color="#050506"/></linearGradient>
+  </defs>
+    <circle cx="205" cy="200" r="168" fill="url(#moon)"/>
+  <!-- back ear -->
+  <path d="M104 196 L116 56 Q121 46 128 55 L176 154 Z" fill="#0b0b0d" stroke="#e8c48a" stroke-width="2" stroke-linejoin="round"/>
+  <!-- head and neck -->
+  <path fill="url(#fur)" stroke="#f3d29b" stroke-width="2.5" stroke-linejoin="round"
+    d="M66 420 C70 350 78 290 98 240 C108 214 118 196 128 182
+       L148 46 Q155 33 164 44 L222 150
+       C228 152 240 158 250 170
+       C270 182 300 196 334 205
+       C350 209 362 214 368 222 C373 229 371 238 364 243
+       C356 248 344 250 330 251
+       C318 258 304 264 290 266
+       C276 272 262 276 248 280
+       C238 296 232 318 230 340 C228 370 232 398 238 420 Z"/>
+  <!-- inner ear -->
+  <path d="M157 66 L204 148 L170 162 Z" fill="#2a2420" opacity=".9"/>
+  <path d="M252 214 Q262 236 282 250" fill="none" stroke="#2c2722" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M150 300 Q160 270 150 240 M178 330 Q190 300 182 268" fill="none" stroke="#24201c" stroke-width="2" stroke-linecap="round"/>
+  <!-- eye -->
+  <path d="M232 186 Q242 179 252 187 Q242 192 232 186 Z" fill="#c9893f"/>
+  <circle cx="243" cy="186" r="2.4" fill="#0a0a0a"/>
+  <!-- nose and mouth -->
+  <path d="M352 214 Q368 214 370 226 Q368 236 356 236 Q346 232 346 224 Q346 216 352 214 Z" fill="#000"/>
+  <path d="M330 251 Q310 254 292 250" fill="none" stroke="#3a332d" stroke-width="2" stroke-linecap="round"/>
+</svg>

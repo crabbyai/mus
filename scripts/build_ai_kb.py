@@ -42,6 +42,8 @@ PAGES = [
     ("mangoes", "mangoes/index.html", "/mangoes/"),
     ("saleem", "saleem/index.html", "/saleem/"),
     ("giveaway", "giveaway/index.html", "/giveaway/"),
+    ("jobs", "jobs/index.html", "/jobs/"),
+    ("gsd", "german-shepherd/index.html", "/german-shepherd/"),
 ]
 
 SITES = {
@@ -52,6 +54,8 @@ SITES = {
     "mangoes": {"name": "Multani mangoes, export boxes", "u": "/mangoes/"},
     "saleem": {"name": "Dr. Saleem Rahman, economist", "u": "/saleem/"},
     "giveaway": {"name": "iPhone giveaway", "u": "/giveaway/"},
+    "jobs": {"name": "Remote job: job application & marketing assistant", "u": "/jobs/"},
+    "gsd": {"name": "German Shepherd stud wanted & puppy waitlist", "u": "/german-shepherd/"},
 }
 
 SKIP_TAGS = {"script", "style", "svg", "noscript", "template", "nav", "button", "select",
