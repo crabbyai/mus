@@ -52,6 +52,7 @@ Allow: /saleem/
 Allow: /giveaway/
 Allow: /jobs/
 Allow: /german-shepherd/
+Allow: /cv/
 Allow: /explore.html
 Allow: /tools.html
 Allow: /size.html

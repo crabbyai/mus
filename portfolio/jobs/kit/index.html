@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Team Kit: CV, Cover Letters, Job Boards, Daily Report &amp; Recruiting | Adeel Rahman</title>
+<meta name="description" content="Everything my remote assistants need: my CV and PDFs, ready-to-send cover letters and messages, where to apply, an application tracker, the daily report and recruiting links." />
+<meta name="theme-color" content="#0a0d1a" />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://pakistani.luxury/jobs/kit/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Adeel Ahmed Rahman" />
+<meta property="og:title" content="Team Kit: everything you need to work with me" />
+<meta property="og:description" content="CV, cover letters, job boards, tracker, daily report and recruiting links." />
+<meta property="og:url" content="https://pakistani.luxury/jobs/kit/" />
+<meta property="og:image" content="https://pakistani.luxury/assets/share/jobs.jpg" />
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="../../css/fonts.css" />
+<link rel="stylesheet" href="../../shared/pro.css?v=1" />
+<style>
+@font-face{font-family:"Noto Nastaliq Urdu";font-weight:400 700;font-display:swap;src:url("../../assets/fonts/noto-nastaliq-urdu-arabic-variable.woff2") format("woff2")}
+.khero{padding:40px 0 20px}
+.khero h1 em{font-style:italic;color:var(--gold2)}
+.jump{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+.jump a{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-radius:999px;background:var(--card);border:1px solid var(--line2);color:#e6e1ee;text-decoration:none;font-weight:700;font-size:.88rem}
+.jump a:hover{border-color:var(--gold)}
+.me{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-top:1.6rem;padding:18px 20px;border-radius:20px;background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.32)}
+.me .ico{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.4)}
+.me__f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.me__f input{min-height:44px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1206;font:900 .95rem "Manrope",sans-serif;margin-right:.5rem;vertical-align:middle}
+.h2row{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.cvcards{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.cvcards .card p{font-size:.9rem}
+.cvcards .row .btn{padding-left:.8rem;padding-right:.8rem}
+.tpl pre{max-height:470px}
+.tpl pre.subj{padding-bottom:0}
+.vars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:1.2rem 0 .4rem}
+.vars input{min-height:44px}
+.vars label{font-size:.8rem;font-weight:700;color:var(--muted);display:grid;gap:.3rem}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:1.6rem}
+.boards ul{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.45rem}
+.boards li a{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.6rem .8rem;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem}
+.boards li a:hover{border-color:var(--gold)}
+.boards li small{color:var(--muted);font-weight:600;font-size:.78rem;text-align:right}
+.tip{margin-top:.9rem;font-size:.86rem;color:var(--muted)}
+/* tracker */
+.log{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.9rem}
+.log th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.5rem .6rem;border-bottom:1px solid var(--line2)}
+.log td{padding:.55rem .6rem;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+.log td a{color:var(--gold2);word-break:break-all}
+.log select{min-height:36px;padding:.3rem 2rem .3rem .6rem;font-size:.85rem;border-radius:10px}
+.log .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem;min-width:36px;min-height:36px}
+.addrow{display:grid;grid-template-columns:1.2fr 1.2fr 1.4fr auto;gap:10px;margin-top:1rem}
+.addrow input{min-height:44px}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.stats span{padding:.4rem .8rem;border-radius:999px;background:var(--card);border:1px solid var(--line2);font-size:.85rem;font-weight:700}
+.stats b{color:var(--gold2)}
+.hist{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem}
+.hist li{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.7rem .9rem;border-radius:14px;background:var(--card);border:1px solid var(--line2);font-size:.9rem}
+.lb{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.lb .fields{grid-template-columns:1fr 1fr 1fr}
+.find{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.find a{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-radius:999px;background:rgba(10,102,194,.16);border:1px solid rgba(10,102,194,.5);color:#d6e8ff;text-decoration:none;font-weight:700;font-size:.86rem}
+.find a.fv{background:rgba(29,191,115,.14);border-color:rgba(29,191,115,.5);color:#cdf5e2}
+.find a.uw{background:rgba(20,168,0,.12);border-color:rgba(20,168,0,.45);color:#d4f7cc}
+.find a.fb{background:rgba(24,119,242,.14);border-color:rgba(24,119,242,.5);color:#dce9ff}
+.find a.gg{background:rgba(255,255,255,.06);border-color:var(--line2);color:#eee}
+@media (max-width:900px){ .vars{grid-template-columns:1fr 1fr} .lb{grid-template-columns:1fr} }
+@media (max-width:700px){
+  .me{grid-template-columns:1fr} .me .ico{display:none} .me__f{grid-template-columns:1fr}
+  .vars,.lb .fields{grid-template-columns:1fr}
+  .addrow{grid-template-columns:1fr}
+  .log thead{display:none} .log tr{display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.08)} .log td{border:0;padding:.1rem 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="top__home" href="../">← The job</a>
+    <span class="top__sp"></span>
+    <nav aria-label="Hiring pages"><a href="../../cv/">CV</a><a href="../">Work with me</a><a href="./" aria-current="page">Team kit</a></nav>
+    <a class="btn btn--wa" href="https://wa.me/16134083945?text=Hi%20Adeel%2C%20I%27m%20on%20the%20team%20kit%20page." target="_blank" rel="noopener" aria-label="WhatsApp Adeel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp Adeel</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="khero" aria-labelledby="h1">
+  <div class="wrap">
+    <span class="kick">Team kit · for my assistants</span>
+    <h1 id="h1">Everything you need to <em>get me hired</em></h1>
+    <p class="lead">My CV, ready-to-send messages, where to apply, a tracker for your applications, the daily report and links to grow the team. Everything you type stays saved on your phone.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#cv">📄 CV</a><a href="#msgs">✉️ Messages</a><a href="#where">🧭 Where to apply</a><a href="#track">📋 Tracker</a><a href="#lead">🤝 Leads</a><a href="#report">✅ Daily report</a><a href="#recruit">📣 Recruit</a>
+    </nav>
+    <div class="me" id="me">
+      <span class="ico" aria-hidden="true">👤</span>
+      <div>
+        <b id="meHi">Your details</b>
+        <p class="note" style="margin:.2rem 0 .7rem">These fill in your messages and reports automatically.</p>
+        <div class="me__f">
+          <input id="meName" type="text" placeholder="Your name" aria-label="Your name" maxlength="80" autocomplete="name" />
+          <input id="meId" type="text" placeholder="Applicant ID, e.g. AR-7KQ2MD" aria-label="Your applicant ID" maxlength="20" dir="ltr" />
+        </div>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="../#apply" id="meApply">Not signed up? Apply →</a>
+    </div>
+  </div>
+</section>
+
+<section id="cv" aria-labelledby="cv-h">
+  <div class="wrap">
+    <h2 id="cv-h" class="h2row"><span class="num">1</span>My CV</h2>
+    <p class="lead">Always use the version that fits the job. Attach the PDF, or paste the link.</p>
+    <div class="grid cvcards">
+      <div class="card card--gold"><span class="ico">🇯🇵</span><h3>English Teacher</h3><p>Schools, eikaiwa, ALT companies and universities in Japan.</p>
+        <div class="row"><a class="btn btn--gold btn--sm" href="../../cv/adeel-ahmed-rahman-cv-english-teacher.pdf" download>⬇ PDF</a><a class="btn btn--ghost btn--sm" href="../../cv/?for=teacher" target="_blank" rel="noopener">Open</a><button type="button" class="btn btn--ghost btn--sm" data-copy="https://pakistani.luxury/cv/?for=teacher">🔗 Copy link</button></div></div>
+      <div class="card"><span class="ico">🎬</span><h3>Actor</h3><p>Directors, producers and casting teams in Karachi and Lahore.</p>
+        <div class="row"><a class="btn btn--gold btn--sm" href="../../cv/adeel-ahmed-rahman-cv-actor.pdf" download>⬇ PDF</a><a class="btn btn--ghost btn--sm" href="../../cv/?for=actor" target="_blank" rel="noopener">Open</a><button type="button" class="btn btn--ghost btn--sm" data-copy="https://pakistani.luxury/cv/?for=actor">🔗 Copy link</button></div></div>
+      <div class="card"><span class="ico">🥭</span><h3>Business &amp; Partners</h3><p>Multani mango farmers, orchards and business partners.</p>
+        <div class="row"><a class="btn btn--gold btn--sm" href="../../cv/adeel-ahmed-rahman-cv-business.pdf" download>⬇ PDF</a><a class="btn btn--ghost btn--sm" href="../../cv/?for=business" target="_blank" rel="noopener">Open</a><button type="button" class="btn btn--ghost btn--sm" data-copy="https://pakistani.luxury/cv/?for=business">🔗 Copy link</button></div></div>
+      <div class="card"><span class="ico">📄</span><h3>Full CV</h3><p>When you're not sure, or for general applications.</p>
+        <div class="row"><a class="btn btn--gold btn--sm" href="../../cv/adeel-ahmed-rahman-cv.pdf" download>⬇ PDF</a><a class="btn btn--ghost btn--sm" href="../../cv/" target="_blank" rel="noopener">Open</a><button type="button" class="btn btn--ghost btn--sm" data-copy="https://pakistani.luxury/cv/">🔗 Copy link</button></div></div>
+    </div>
+    <p class="tip">📌 Key facts: Canadian-born native English speaker · BA English, University of Waterloo · MBA, Carleton University · English &amp; Urdu · WhatsApp +1 613 408 3945 · adeelahmedrahman@gmail.com. Never add anything that isn't true.</p>
+  </div>
+</section>
+
+<section id="msgs" aria-labelledby="m-h">
+  <div class="wrap">
+    <h2 id="m-h" class="h2row"><span class="num">2</span>Messages &amp; cover letters</h2>
+    <p class="lead">Fill in the boxes once and every message updates. Then copy it, or open it straight in WhatsApp or email.</p>
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="Mission" id="mtabs">
+        <button type="button" role="tab" data-m="japan" aria-selected="true">🇯🇵 Japan teaching</button>
+        <button type="button" role="tab" data-m="film" aria-selected="false">🎬 Karachi directors</button>
+        <button type="button" role="tab" data-m="mango" aria-selected="false">🥭 Mango farmers</button>
+        <button type="button" role="tab" data-m="mind" aria-selected="false">🧿 Manifestation</button>
+        <button type="button" role="tab" data-m="mkt" aria-selected="false">📣 Marketing</button>
+        <button type="button" role="tab" data-m="gsd" aria-selected="false">🐕 GSD stud</button>
+      </div>
+      <div class="vars">
+        <label>School / company / person<input id="v-company" type="text" placeholder="e.g. Sakura English School" maxlength="80" /></label>
+        <label>Job title<input id="v-role" type="text" placeholder="e.g. English Teacher (ALT)" maxlength="80" /></label>
+        <label>Contact's name<input id="v-contact" type="text" placeholder="e.g. Ms. Tanaka" maxlength="60" /></label>
+        <label>Job link (optional)<input id="v-link" type="url" placeholder="https://" maxlength="300" dir="ltr" /></label>
+      </div>
+      <div id="tpls" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="where" aria-labelledby="w-h">
+  <div class="wrap">
+    <h2 id="w-h" class="h2row"><span class="num">3</span>Where to apply &amp; who to contact</h2>
+    <p class="lead">Start here every day. Log each application in the tracker below.</p>
+    <div class="boards">
+      <div class="card card--gold"><span class="ico">🇯🇵</span><h3>English teaching in Japan</h3>
+        <ul>
+          <li><a href="https://jobs.gaijinpot.com/" target="_blank" rel="noopener">GaijinPot Jobs <small>biggest board</small></a></li>
+          <li><a href="https://www.ohayosensei.com/" target="_blank" rel="noopener">Ohayo Sensei <small>teaching jobs list</small></a></li>
+          <li><a href="https://jobsinjapan.com/" target="_blank" rel="noopener">Jobs in Japan <small>teaching &amp; more</small></a></li>
+          <li><a href="https://www.eslcafe.com/jobs/international" target="_blank" rel="noopener">Dave's ESL Cafe <small>international board</small></a></li>
+          <li><a href="https://jetprogramme.org/en/" target="_blank" rel="noopener">JET Programme <small>check yearly dates</small></a></li>
+          <li><a href="https://jrecin.jst.go.jp/" target="_blank" rel="noopener">JREC-IN Portal <small>university jobs</small></a></li>
+          <li><a href="https://jp.indeed.com/q-english-teacher-jobs.html" target="_blank" rel="noopener">Indeed Japan <small>search "English teacher"</small></a></li>
+          <li><a href="https://www.linkedin.com/jobs/search/?keywords=English%20teacher&amp;location=Japan" target="_blank" rel="noopener">LinkedIn Jobs <small>English teacher · Japan</small></a></li>
+        </ul>
+        <p class="tip">Use the English Teacher CV. Read each ad and apply only where he fits (native speaker, degree, visa sponsorship).</p></div>
+      <div class="card"><span class="ico">🎬</span><h3>Directors &amp; casting in Karachi</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/search/results/people/?keywords=casting%20director%20karachi" target="_blank" rel="noopener">LinkedIn <small>casting directors · Karachi</small></a></li>
+          <li><a href="https://www.linkedin.com/search/results/people/?keywords=drama%20director%20karachi" target="_blank" rel="noopener">LinkedIn <small>drama &amp; film directors</small></a></li>
+          <li><a href="https://www.instagram.com/explore/tags/castingcallkarachi/" target="_blank" rel="noopener">Instagram <small>#castingcallkarachi</small></a></li>
+          <li><a href="https://www.facebook.com/search/groups/?q=casting%20call%20karachi" target="_blank" rel="noopener">Facebook groups <small>casting call Karachi</small></a></li>
+          <li><a href="https://www.google.com/search?q=production+house+Karachi+drama" target="_blank" rel="noopener">Google <small>production houses</small></a></li>
+        </ul>
+        <p class="tip">Use the Actor CV and the actor page: pakistani.luxury/actor/</p></div>
+      <div class="card"><span class="ico">🥭</span><h3>Multani mango farmers</h3>
+        <ul>
+          <li><a href="https://www.google.com/maps/search/mango+farm+Multan" target="_blank" rel="noopener">Google Maps <small>mango farms · Multan</small></a></li>
+          <li><a href="https://www.google.com/maps/search/mango+orchard+Shujabad" target="_blank" rel="noopener">Google Maps <small>orchards · Shujabad</small></a></li>
+          <li><a href="https://www.facebook.com/search/groups/?q=mango%20farmers%20multan" target="_blank" rel="noopener">Facebook groups <small>mango farmers</small></a></li>
+          <li><a href="https://www.linkedin.com/search/results/people/?keywords=mango%20exporter%20multan" target="_blank" rel="noopener">LinkedIn <small>mango growers &amp; exporters</small></a></li>
+        </ul>
+        <p class="tip">Message in Urdu or Saraiki where you can. Use the Business CV.</p></div>
+      <div class="card"><span class="ico">🧿</span><h3>Manifestation &amp; third eye</h3>
+        <ul>
+          <li><a href="https://www.facebook.com/search/groups/?q=manifestation" target="_blank" rel="noopener">Facebook groups <small>manifestation</small></a></li>
+          <li><a href="https://www.instagram.com/explore/tags/manifestation/" target="_blank" rel="noopener">Instagram <small>#manifestation</small></a></li>
+          <li><a href="https://www.tiktok.com/tag/synchronicity" target="_blank" rel="noopener">TikTok <small>#synchronicity</small></a></li>
+          <li><a href="https://pakistani.luxury/" target="_blank" rel="noopener">Adeel's coach page <small>send people here</small></a></li>
+        </ul>
+        <p class="tip">Be kind and helpful first. Share the page only where the group allows it. Never spam.</p></div>
+      <div class="card"><span class="ico">🐕</span><h3>German Shepherd stud</h3>
+        <ul>
+          <li><a href="https://www.facebook.com/search/groups/?q=german%20shepherd%20pakistan" target="_blank" rel="noopener">Facebook groups <small>GSD owners</small></a></li>
+          <li><a href="https://www.google.com/maps/search/german+shepherd+kennel" target="_blank" rel="noopener">Google Maps <small>GSD kennels</small></a></li>
+          <li><a href="https://pakistani.luxury/german-shepherd/" target="_blank" rel="noopener">Stud page <small>send owners here</small></a></li>
+        </ul>
+        <p class="tip">Ask for papers, hip/elbow results and photos. Owners can send them on the stud page.</p></div>
+      <div class="card"><span class="ico">📣</span><h3>Pages to market</h3>
+        <ul>
+          <li><a href="https://pakistani.luxury/teacher/" target="_blank" rel="noopener">English teacher <small>/teacher/</small></a></li>
+          <li><a href="https://pakistani.luxury/actor/" target="_blank" rel="noopener">Actor <small>/actor/</small></a></li>
+          <li><a href="https://pakistani.luxury/mangoes/" target="_blank" rel="noopener">Multani Mangoes <small>/mangoes/</small></a></li>
+          <li><a href="https://pakistani.luxury/realtor/" target="_blank" rel="noopener">Realtor <small>/realtor/</small></a></li>
+          <li><a href="https://pakistani.luxury/" target="_blank" rel="noopener">Coach <small>home page</small></a></li>
+          <li><a href="https://pakistani.luxury/german-shepherd/" target="_blank" rel="noopener">German Shepherds <small>/german-shepherd/</small></a></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="track" aria-labelledby="t-h">
+  <div class="wrap">
+    <h2 id="t-h" class="h2row"><span class="num">4</span>Application tracker</h2>
+    <p class="lead">Log every application here. Today's entries go into your daily report with one tap.</p>
+    <div class="panel">
+      <form class="addrow" id="addrow" autocomplete="off">
+        <input id="r-co" type="text" placeholder="Company / school / person" aria-label="Company, school or person" required maxlength="80" />
+        <input id="r-role" type="text" placeholder="Job or mission" aria-label="Job or mission" maxlength="80" />
+        <input id="r-link" type="text" inputmode="url" placeholder="Link (optional)" aria-label="Link" maxlength="300" dir="ltr" />
+        <button type="submit" class="btn btn--gold btn--sm">+ Add</button>
+      </form>
+      <div class="stats" id="lstats"></div>
+      <div style="overflow-x:auto"><table class="log" id="log"><thead><tr><th>Date</th><th>Company</th><th>Job</th><th>Status</th><th><span class="sr">Remove</span></th></tr></thead><tbody></tbody></table></div>
+      <p class="note" id="lempty">Nothing logged yet. Add your first application above.</p>
+      <div class="row" style="margin-top:1rem"><button type="button" class="btn btn--ghost btn--sm" id="lcsv">⬇ Download as spreadsheet (CSV)</button><button type="button" class="btn btn--ghost btn--sm" id="lclear">Clear all</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="lead" aria-labelledby="ld-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="panel">
+      <h3 id="ld-h" style="font-size:1.5rem">🤝 Send Adeel a lead</h3>
+      <p class="note" style="margin:.4rem 0 1.2rem">Found a mango farmer, a director, a school contact, a stud owner or someone who wants coaching? Send their details here. They go straight to Adeel's private inbox.</p>
+      <form id="lf" data-inbox="hiring:lead">
+        <div class="fields">
+          <div class="f"><label for="ld-type">Lead type <span class="req">*</span></label><select id="ld-type" name="lead_type" required><option value="">Choose…</option><option>Mango farmer / orchard</option><option>Director / producer / casting</option><option>School / employer in Japan</option><option>Manifestation / coaching client</option><option>German Shepherd stud owner</option><option>Puppy buyer</option><option>Other</option></select></div>
+          <div class="f"><label for="ld-name">Their name <span class="req">*</span></label><input id="ld-name" name="name" type="text" required maxlength="80" /></div>
+          <div class="f"><label for="ld-phone">Their WhatsApp or phone</label><input id="ld-phone" name="phone" type="tel" maxlength="22" dir="ltr" placeholder="+92 …" /></div>
+          <div class="f"><label for="ld-where">Location</label><input id="ld-where" name="lead_location" type="text" maxlength="80" placeholder="e.g. Shujabad, Multan" /></div>
+          <div class="f f--full"><label for="ld-link">Link (profile, page or post)</label><input id="ld-link" name="lead_link" type="url" maxlength="300" dir="ltr" placeholder="https://" /></div>
+          <div class="f f--full"><label for="ld-notes">Details</label><textarea id="ld-notes" name="lead_details" rows="3" maxlength="1200" placeholder="Orchard size and varieties, the project they're casting, what they need…"></textarea></div>
+          <input type="hidden" name="found_by" id="ld-me" /><input type="hidden" name="found_by_id" id="ld-meid" />
+        </div>
+        <div class="row" style="margin-top:1.1rem"><button type="submit" class="btn btn--gold">Send lead to Adeel</button></div>
+      </form>
+      <div class="okbox" id="lok" hidden><b>✅ Lead sent.</b> Thank you! Add it to your daily report too.</div>
+    </div>
+  </div>
+</section>
+
+<section id="report" aria-labelledby="r-h">
+  <div class="wrap">
+    <h2 id="r-h" class="h2row"><span class="num">5</span>Daily report</h2>
+    <p class="lead">Send it every working day, with real numbers only. It's saved for Adeel, and WhatsApp opens with it ready to send.</p>
+    <div class="panel">
+      <form id="rf" data-inbox="hiring:daily-report">
+        <div class="fields">
+          <div class="f"><label for="d-name">Your name <span class="req">*</span></label><input id="d-name" name="name" type="text" required maxlength="80" autocomplete="name" /></div>
+          <div class="f"><label for="d-id">Applicant ID</label><input id="d-id" name="applicant_id" type="text" maxlength="20" dir="ltr" placeholder="AR-XXXXXX" /></div>
+          <div class="f"><label for="d-wa">Your WhatsApp <span class="req">*</span></label><input id="d-wa" name="whatsapp" type="tel" required maxlength="22" pattern="[+0-9 ()\-]{10,22}" placeholder="+92 300 1234567" dir="ltr" autocomplete="tel" /></div>
+          <div class="f"><label for="d-date">Date <span class="req">*</span></label><input id="d-date" name="date" type="date" required /></div>
+          <div class="f"><label for="d-hours">Hours worked</label><select id="d-hours" name="hours"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9+</option></select></div>
+          <div class="f"><label for="d-count">Applications sent <span class="req">*</span></label><input id="d-count" name="applications_count" type="number" min="0" max="500" required inputmode="numeric" /></div>
+          <div class="f f--full"><label for="d-apps">Applications (one per line)</label><textarea id="d-apps" name="applications" rows="5" maxlength="1800" placeholder="Company · Job · Link"></textarea><div class="row"><button type="button" class="btn btn--ghost btn--sm" id="fromlog">↓ Add today's from the tracker</button></div></div>
+          <div class="f f--full"><label for="d-replies">Replies, interviews or leads</label><textarea id="d-replies" name="replies" rows="3" maxlength="1000" placeholder="Who replied, and what they said"></textarea></div>
+          <div class="f f--full"><label for="d-mkt">Marketing done (links to your posts)</label><textarea id="d-mkt" name="marketing" rows="3" maxlength="1000"></textarea></div>
+          <div class="f"><label for="d-rec">People you invited to join</label><input id="d-rec" name="recruits" type="number" min="0" max="500" inputmode="numeric" value="0" /></div>
+          <div class="f"><label for="d-mood">How did today go?</label><select id="d-mood" name="day"><option>Great</option><option selected>Good</option><option>Slow</option><option>Had problems</option></select></div>
+          <div class="f f--full"><label for="d-notes">Problems or questions for Adeel</label><textarea id="d-notes" name="notes" rows="2" maxlength="800"></textarea></div>
+        </div>
+        <div class="row" style="margin-top:1.2rem"><button type="submit" class="btn btn--wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Send report &amp; open WhatsApp</button></div>
+      </form>
+      <div class="okbox" id="rok" hidden><b>✅ Report sent.</b> If WhatsApp didn't open, <a id="rwa" href="#" target="_blank" rel="noopener">tap here to send it</a>.</div>
+      <h3 style="margin-top:1.8rem">Your past reports</h3>
+      <ul class="hist" id="hist"><li class="note">No reports yet.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="recruit" aria-labelledby="rc-h">
+  <div class="wrap">
+    <h2 id="rc-h" class="h2row"><span class="num">6</span>Recruit more people</h2>
+    <p class="lead">Find good people, send them a tracked link, and Adeel sees which site each sign-up came from. Your name goes in the link, so you get credit for everyone who joins through it.</p>
+    <div class="panel lb">
+      <div>
+        <div class="fields">
+          <div class="f"><label for="l-src">Where you'll post it</label><select id="l-src"><option value="linkedin">LinkedIn</option><option value="fiverr">Fiverr</option><option value="upwork">Upwork</option><option value="whatsapp">WhatsApp</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="telegram">Telegram</option><option value="rozee">Rozee.pk</option><option value="indeed">Indeed</option><option value="other">Other</option></select></div>
+          <div class="f"><label for="l-lang">Page language</label><select id="l-lang"><option value="">Auto</option><option value="en">English</option><option value="ur">اردو Urdu</option><option value="hi">हिंदी Hindi</option></select></div>
+          <div class="f"><label for="l-ref">Credit to (name or ID)</label><input id="l-ref" type="text" maxlength="40" placeholder="Your name" /></div>
+        </div>
+        <div class="linkrow"><input id="l-url" type="text" readonly aria-label="Your tracked link" /><button type="button" class="btn btn--gold btn--sm" id="l-copy">Copy</button></div>
+        <div class="row"><a class="btn btn--wa btn--sm" id="l-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Share on WhatsApp</a><a class="btn btn--li btn--sm" id="l-li" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-li"/></svg>Post on LinkedIn</a><a class="btn btn--fb btn--sm" id="l-fb" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+      <div class="qr"><div class="qr__img" id="l-qr"></div><button type="button" class="btn btn--ghost btn--sm" id="l-qrdl">⬇ Download QR</button></div>
+    </div>
+
+    <h3 style="margin-top:2.4rem">Find people in one tap</h3>
+    <p class="note">These open ready-made searches. Look for people with good English, real reviews and a clear profile.</p>
+    <div class="find">
+      <a href="https://www.linkedin.com/search/results/people/?keywords=virtual%20assistant%20pakistan" target="_blank" rel="noopener">LinkedIn · virtual assistant Pakistan</a>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=virtual%20assistant%20india" target="_blank" rel="noopener">LinkedIn · virtual assistant India</a>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=lead%20generation%20lahore" target="_blank" rel="noopener">LinkedIn · lead generation Lahore</a>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=recruiter%20karachi" target="_blank" rel="noopener">LinkedIn · recruiters Karachi</a>
+      <a class="fv" href="https://www.fiverr.com/search/gigs?query=job%20application%20assistant" target="_blank" rel="noopener">Fiverr · job application assistant</a>
+      <a class="fv" href="https://www.fiverr.com/search/gigs?query=apply%20jobs%20for%20you" target="_blank" rel="noopener">Fiverr · apply to jobs for you</a>
+      <a class="uw" href="https://www.upwork.com/nx/search/talent/?q=job%20application%20assistant" target="_blank" rel="noopener">Upwork · job application assistant</a>
+      <a class="uw" href="https://www.upwork.com/nx/search/talent/?q=virtual%20assistant%20pakistan" target="_blank" rel="noopener">Upwork · virtual assistant Pakistan</a>
+      <a class="fb" href="https://www.facebook.com/search/groups/?q=online%20jobs%20pakistan" target="_blank" rel="noopener">Facebook · online jobs Pakistan</a>
+      <a class="fb" href="https://www.facebook.com/search/groups/?q=work%20from%20home%20india" target="_blank" rel="noopener">Facebook · work from home India</a>
+      <a class="gg" href="https://www.rozee.pk/" target="_blank" rel="noopener">Rozee.pk</a>
+      <a class="gg" href="https://employers.indeed.com/" target="_blank" rel="noopener">Indeed for employers</a>
+      <a class="gg" href="https://internshala.com/" target="_blank" rel="noopener">Internshala (India)</a>
+    </div>
+
+    <h3 style="margin-top:2.4rem">Ready-to-post job ads</h3>
+    <p class="note">Each ad already includes the tracked link for that site.</p>
+    <div id="ads"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Pages"><a href="../">The job</a><a href="../../cv/">CV</a><a href="../../teacher/">Teacher</a><a href="../../actor/">Actor</a><a href="../../mangoes/">Mangoes</a><a href="../../german-shepherd/">German Shepherds</a><a href="../../">Coach</a></nav>
+    <p>Adeel only ever contacts you from WhatsApp +1 613 408 3945 or LinkedIn. Nobody should ever ask you for money.</p>
+    <p>© 2026 Adeel Ahmed Rahman</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></symbol>
+</svg>
+
+<script src="../../coach/config.js?v=10"></script>
+<script src="../../shared/pro.js?v=1"></script>
+<script src="kit.js?v=1" defer></script>
+<script src="../../shared/inbox.js?v=2" defer></script>
+<script src="../../coach/extras.js?v=13" defer></script>
+</body>
+</html>

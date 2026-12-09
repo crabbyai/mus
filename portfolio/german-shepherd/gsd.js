@@ -29,12 +29,14 @@
     u.addEventListener("blur", function () { var v = u.value.trim(); if (v && !/^https?:\/\//i.test(v) && /\./.test(v)) u.value = "https://" + v; });
   });
 
-  function wire(formSel, okSel, waSel, title, fields, event) {
+  function wire(formSel, okSel, waSel, title, fields, event, extra) {
     var form = $(formSel), ok = $(okSel), wa = $(waSel);
     if (!form) return;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var text = lines(form, title, fields), link = waLink(text);
+      var text = lines(form, title, fields), more = extra ? extra(form) : "";
+      if (more) text += "\n" + more;
+      var link = waLink(text);
       wa.href = link;
       form.hidden = true; ok.hidden = false;
       try { ok.focus({ preventScroll: true }); } catch (er) {}
@@ -47,11 +49,23 @@
     ["Owner", "name"], ["WhatsApp", "whatsapp"], ["Location", "location"], ["Dog's name", "dog_name"], ["Registered with", "registry"],
     ["Registration no.", "reg_number"], ["Age", "age"], ["Colour", "colour"], ["Health tests", "health"], ["Sired a litter", "proven"],
     ["Titles", "titles"], ["Terms", "terms"], ["Photos / pedigree", "link"], ["Note", "message"]
-  ], "gsd_stud_submit");
+  ], "gsd_stud_submit", function (form) { var f = form.querySelector("#s-file"); return f && f.files && f.files[0] ? "File: " + f.files[0].name + " (sent on the website)" : ""; });
   wire("#wlf", "#wlok", "#wlwa", "Hi Adeel! Please add me to your German Shepherd puppy waitlist.", [
     ["Name", "name"], ["WhatsApp", "whatsapp"], ["Location", "location"], ["When", "timeline"], ["Male or female", "sex"],
-    ["For", "purpose"], ["Note", "message"]
+    ["For", "purpose"], ["Home", "home"], ["Experience", "experience"], ["Note", "message"]
   ], "gsd_waitlist_submit");
+  wire("#ptf", "#ptok", "#ptwa", "Hi Adeel! I'd like to partner with your German Shepherd farm.", [
+    ["Name", "name"], ["WhatsApp", "whatsapp"], ["Location", "location"], ["I can help as", "partner_type"], ["About me", "message"]
+  ], "gsd_partner_submit");
+
+  // Photo / pedigree upload: stop files the inbox would refuse (too big or wrong type) before they're sent.
+  var sf = $("#s-file"), sfm = $("#s-filemsg");
+  if (sf) sf.addEventListener("change", function () {
+    var f = sf.files && sf.files[0];
+    if (f && (f.size > 15 * 1024 * 1024 || !/\.(pdf|jpe?g|png|webp)$/i.test(f.name))) {
+      sf.value = ""; sfm.textContent = "That file is too big or not a photo/PDF. Please pick one under 15 MB, or send it on WhatsApp."; sfm.style.color = "#ffb4a8";
+    } else { sfm.textContent = f ? "✓ " + f.name + " will be sent with your details." : "One photo or PDF, up to 15 MB. You can send more on WhatsApp."; sfm.style.color = ""; }
+  });
 
   // share
   var text = "German Shepherd stud wanted for a black, purebred female with papers. Know a registered, health-tested male? ";

@@ -33,3 +33,4 @@ Allow: /saleem/
 Allow: /giveaway/
 Allow: /jobs/
 Allow: /german-shepherd/
+Allow: /cv/

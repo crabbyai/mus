@@ -13,6 +13,7 @@
   var TOKEN_KEY = "ar-admin-token";
   var SITE_NAMES = { actor: "Actor", coach: "Coach", realtor: "Realtor", mangoes: "Mangoes", hiring: "Job sign-ups", gsd: "German Shepherds", other: "Other" };
   var state = { site: "", status: "new", days: 7, items: [] };
+  var KINDS = { "job-signup": "💼 Job sign-up", "daily-report": "✅ Daily report", "lead": "🤝 Lead from the team", "gsd-stud-offer": "🐕 Stud offer", "gsd-puppy-waitlist": "🐶 Puppy waitlist", "gsd-partner": "🤝 Farm partner" };
 
   function token() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
   function setToken(t) { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch (e) { /* private mode */ } }
@@ -44,10 +45,10 @@
   }
 
   /* ---------- screens ---------- */
-  var SCREENS = ["unconfigured", "setupForm", "loginForm", "inbox", "files", "stats", "settings"];
+  var SCREENS = ["unconfigured", "setupForm", "loginForm", "inbox", "team", "files", "stats", "settings"];
   function show(name) {
     SCREENS.forEach(function (s) { $(s).hidden = true; });
-    var signedIn = ["inbox", "files", "stats", "settings"].indexOf(name) >= 0;
+    var signedIn = ["inbox", "team", "files", "stats", "settings"].indexOf(name) >= 0;
     $("tabs").hidden = !signedIn;
     if (name === "login") name = "loginForm";
     if (name === "setup") name = "setupForm";
@@ -58,6 +59,7 @@
     if (name === "inbox") loadInbox();
     if (name === "files") loadFiles();
     if (name === "stats") loadStats();
+    if (name === "team" && window.ADMIN && window.ADMIN.loadTeam) window.ADMIN.loadTeam();
   }
   $("tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); });
 
@@ -120,7 +122,7 @@
       return '<article class="item' + (it.status === "new" ? " is-new" : "") + '">' +
         '<div class="item__top">' + (it.status === "new" ? '<span class="dot-new" title="New"></span>' : "") +
         '<span class="badge badge--' + esc(it.site) + '">' + esc(SITE_NAMES[it.site] || it.site) + "</span>" +
-        "<span>" + esc(it.kind) + "</span><span>· " + ago(it.created) + "</span>" +
+        "<span>" + esc(KINDS[it.kind] || it.kind) + "</span><span>· " + ago(it.created) + "</span>" +
         (it.city || it.country ? "<span>· " + esc([it.city, it.country].filter(Boolean).join(", ")) + "</span>" : "") + "</div>" +
         '<p class="item__name">' + esc(it.name || "No name given") + "</p>" +
         (it.contact ? '<p class="item__contact">' + esc(it.contact) + "</p>" : "") +
@@ -234,6 +236,7 @@
     if (/^\/mus\/mangoes/.test(path)) return "Mangoes";
     if (/^\/(mus\/)?jobs/.test(path)) return "Jobs";
     if (/^\/(mus\/)?german-shepherd/.test(path)) return "German Shepherds";
+    if (/^\/(mus\/)?cv/.test(path)) return "CV";
     if (/^\/mus\/admin/.test(path)) return null;
     return "Coach & home";
   }
@@ -278,6 +281,11 @@
       .then(function () { e.target.reset(); notice("Stats connected"); loadStats(); })
       .catch(function (err) { notice(err.message, true); });
   });
+
+  /* ---------- shared with team.js ---------- */
+  window.ADMIN = window.ADMIN || {};
+  window.ADMIN.api = api; window.ADMIN.esc = esc; window.ADMIN.ago = ago; window.ADMIN.size = size; window.ADMIN.notice = notice;
+  window.ADMIN.refreshInbox = function () { if (!$("inbox").hidden) loadInbox(); };
 
   /* ---------- start ---------- */
   if (!API) { show("unconfigured"); return; }
