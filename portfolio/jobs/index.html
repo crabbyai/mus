@@ -235,6 +235,12 @@ input::placeholder,textarea::placeholder{color:#7d7891}
 .pick input:checked+span::before{content:"✓";font-weight:900;color:var(--gold2)}
 .pick input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:2px}
 .count{align-self:flex-end;font-size:.78rem;color:var(--muted)}
+.hint{font-size:.8rem;color:var(--muted)}
+.opt{font-weight:600;color:var(--muted)}
+input[type=file]{width:100%;padding:.7rem;border-radius:14px;border:1px dashed var(--line);background:rgba(5,7,16,.4);color:var(--muted);font:600 .9rem "Manrope",sans-serif}
+input[type=file]::file-selector-button{margin-inline-end:.8rem;border:0;border-radius:999px;padding:.5rem .9rem;background:var(--gold);color:#1a1206;font:800 .85rem "Manrope",sans-serif;cursor:pointer}
+.f.bad input[type=file]{border-color:var(--err)}
+.kitlink{margin-top:1.2rem;padding:14px 16px;border-radius:16px;background:rgba(232,200,126,.08);border:1px solid var(--line);font-size:.92rem;color:#e6e1ee}
 .agree{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:#e6e1ee;cursor:pointer}
 .agree input{width:22px;height:22px;margin-top:2px;accent-color:var(--gold);flex:none}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
@@ -516,6 +522,7 @@ html[lang="hi"] .kick,html[lang="hi"] .day b{letter-spacing:0}
     <h2 id="a-h" data-t="form.h">Sign up for the job</h2>
     <p class="lead" data-t="form.p">Your details come straight to me. When you submit, WhatsApp opens with your application ready to send.</p>
     <div id="prev" class="prev" hidden></div>
+    <p class="hint" style="margin:.6rem 0 0" data-t="form.team">Already on my team? <a href="kit/">Open the Team kit →</a></p>
     <div class="formcard">
       <form id="jf" data-inbox="hiring:job-signup" novalidate>
         <div class="prog"><div class="prog__bar" aria-hidden="true"><i id="pbar"></i></div><span class="prog__t" id="ptxt" aria-live="polite">Step 1 of 3</span></div>
@@ -571,7 +578,7 @@ html[lang="hi"] .kick,html[lang="hi"] .day b{letter-spacing:0}
             <div class="f"><label for="f-source" data-t="f.source">Where did you find this job?</label>
               <select id="f-source" name="source">
                 <option value="" data-t="f.choose">Choose…</option>
-                <option>LinkedIn</option><option>Fiverr</option><option>Upwork</option><option>WhatsApp</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>Google search</option><option>A friend</option><option>Other</option>
+                <option>LinkedIn</option><option>Fiverr</option><option>Upwork</option><option>WhatsApp</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>Google search</option><option>Rozee.pk</option><option>Indeed</option><option>Telegram</option><option>A friend</option><option>Other</option>
               </select></div>
             <div class="f"><label for="f-ref" data-t="f.ref">Referred by (optional)</label><input id="f-ref" name="ref" type="text" maxlength="60" /></div>
           </div>
@@ -587,6 +594,8 @@ html[lang="hi"] .kick,html[lang="hi"] .day b{letter-spacing:0}
             <div class="f f--full"><label for="f-pay" data-t="f.pay">Expected monthly salary (optional)</label>
               <div class="pay"><input id="f-pay" name="pay" type="number" inputmode="numeric" min="0" step="1" dir="ltr" /><select name="currency" aria-label="Currency"><option>PKR</option><option>INR</option><option>USD</option><option>BDT</option><option>LKR</option><option>NPR</option><option>PHP</option><option>NGN</option><option>AED</option><option>GBP</option><option>CAD</option><option>EUR</option></select></div></div>
             <div class="f f--full"><label for="f-why" data-t="f.why">Why should I hire you?</label><textarea id="f-why" name="message" maxlength="600" rows="4"></textarea><span class="count" id="whyc" aria-live="polite">0 / 600</span></div>
+            <div class="f f--full"><label for="f-test"><span data-t="f.test">Quick writing test: in 3–5 lines, introduce me to a school in Japan</span> <span class="opt" data-t="f.rec">(recommended)</span></label><textarea id="f-test" name="writing_sample" maxlength="800" rows="4" data-tp="f.testph" placeholder="Dear Hiring Manager, I'd like to introduce Adeel Rahman…"></textarea><small class="hint" data-t="f.testh">It shows your written English. It doesn't need to be perfect.</small></div>
+            <div class="f f--full"><label for="f-file" data-t="f.cv">Your CV (optional)</label><input id="f-file" name="file" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/webp" /><small class="hint" data-t="f.cvh">PDF, Word or a photo, up to 15 MB.</small><span class="msg" aria-live="polite"></span></div>
             <div class="f f--full"><label class="agree"><input type="checkbox" id="f-agree" name="agree" value="yes" /><span data-t="f.agree">I agree to the honesty rules and to be contacted on WhatsApp.</span></label><span class="msg" aria-live="polite"></span></div>
           </div>
         </fieldset>
@@ -610,6 +619,7 @@ html[lang="hi"] .kick,html[lang="hi"] .day b{letter-spacing:0}
           <a class="btn btn--li" href="https://www.linkedin.com/in/adeelahmedrahman" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-li"/></svg><span data-t="ok.li">Message on LinkedIn</span></a>
           <button type="button" class="btn btn--ghost" id="okcopy" data-t="ok.copy">Copy my application</button>
         </div>
+        <div class="kitlink"><span data-t="ok.kit">Next: open your Team kit. It has my CV, ready-made messages, a tracker and the daily report.</span><div class="okbtns" style="margin-top:.7rem"><a class="btn btn--gold btn--sm" href="kit/" data-t="ok.kitb">Open the Team kit →</a><a class="btn btn--ghost btn--sm" href="../cv/" data-t="ok.cvb">See my CV</a></div></div>
         <p><button type="button" class="btn btn--ghost btn--sm" id="oknew" data-t="ok.new" style="margin-top:.8rem">Start a new application</button></p>
       </div>
     </div>
@@ -686,6 +696,7 @@ html[lang="hi"] .kick,html[lang="hi"] .day b{letter-spacing:0}
   <div class="wrap">
     <p><b style="color:var(--cream)">Adeel Ahmed Rahman</b> · <span data-t="foot.p">hiring remote assistants in Pakistan, India and worldwide</span></p>
     <nav aria-label="My pages"><a href="../">Coaching</a><a href="../actor/">Actor</a><a href="../teacher/">English teacher</a><a href="../mangoes/">Multani mangoes</a><a href="../realtor/">Real estate</a><a href="../german-shepherd/">German Shepherds</a><a href="../mystery/">Mystery</a></nav>
+    <nav aria-label="Hiring"><a href="../cv/">📄 My CV</a><a href="kit/">🧰 Team kit (for my assistants)</a></nav>
     <p>WhatsApp <a class="js-wa" href="https://wa.me/16134083945" target="_blank" rel="noopener" dir="ltr">+1 613 408 3945</a> · <a href="https://www.linkedin.com/in/adeelahmedrahman" target="_blank" rel="noopener">LinkedIn</a></p>
     <p>© <span id="yr">2026</span> Adeel Ahmed Rahman</p>
   </div>
@@ -711,9 +722,9 @@ html[lang="hi"] .kick,html[lang="hi"] .day b{letter-spacing:0}
 </svg>
 
 <script src="../coach/config.js?v=10"></script>
-<script src="jobs.js?v=1" defer></script>
+<script src="jobs.js?v=2" defer></script>
 <script src="../shared/inbox.js?v=2" defer></script>
 <script src="../coach/live.js?v=25" defer></script>
-<script src="../coach/extras.js?v=12" defer></script>
+<script src="../coach/extras.js?v=13" defer></script>
 </body>
 </html>

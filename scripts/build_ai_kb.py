@@ -44,6 +44,8 @@ PAGES = [
     ("giveaway", "giveaway/index.html", "/giveaway/"),
     ("jobs", "jobs/index.html", "/jobs/"),
     ("gsd", "german-shepherd/index.html", "/german-shepherd/"),
+    ("gsd", "german-shepherd/calculator/index.html", "/german-shepherd/calculator/"),
+    ("cv", "cv/index.html", "/cv/"),
 ]
 
 SITES = {
@@ -56,6 +58,7 @@ SITES = {
     "giveaway": {"name": "iPhone giveaway", "u": "/giveaway/"},
     "jobs": {"name": "Remote job: job application & marketing assistant", "u": "/jobs/"},
     "gsd": {"name": "German Shepherd stud wanted & puppy waitlist", "u": "/german-shepherd/"},
+    "cv": {"name": "Adeel Ahmed Rahman, CV", "u": "/cv/"},
 }
 
 SKIP_TAGS = {"script", "style", "svg", "noscript", "template", "nav", "button", "select",

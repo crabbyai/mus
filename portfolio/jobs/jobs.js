@@ -23,7 +23,7 @@
     en: {
       "step": "Step {n} of 3", "err.req": "Please fill this in.", "err.wa": "Enter a WhatsApp number with country code, e.g. +92 300 1234567",
       "err.email": "That email doesn't look right.", "err.url": "Paste the full link to your profile.", "err.mission": "Pick at least one mission.",
-      "err.agree": "Please agree to the rules to continue.", "ok.h": "Application received, {name}!", "ok.copied": "Copied!",
+      "err.agree": "Please agree to the rules to continue.", "err.file": "Please choose a PDF, Word file or photo under 15 MB.", "f.testph": "Dear Hiring Manager, I'd like to introduce Adeel Rahman…", "ok.h": "Application received, {name}!", "ok.copied": "Copied!",
       "prev": "You already applied: <b>{id}</b>.", "prev.wa": "Send it on WhatsApp again", "m5.a": "Visit my main site →",
       "k.work": "The work", "k.day": "A day", "k.pay": "Pay", "k.who": "You", "k.join": "Join", "k.apply": "Apply", "k.share": "Share",
       "f.choose": "Choose…", "f.ref": "Referred by (optional)", "mc.all": "All of them", "share.name": "Your name (optional)",
@@ -72,7 +72,7 @@
       "o.today": "آج", "o.week": "اسی ہفتے", "o.next": "اگلے ہفتے", "o.month": "اگلے مہینے", "f.pay": "متوقع ماہانہ تنخواہ (اختیاری)", "f.why": "میں آپ کو کیوں رکھوں؟",
       "f.agree": "میں ایمانداری کے اصولوں اور واٹس ایپ پر رابطے سے متفق ہوں۔", "f.saved": "لکھتے ہوئے اسی ڈیوائس پر محفوظ ہو رہا ہے۔",
       "btn.next": "اگلا", "btn.back": "واپس", "btn.submit": "جمع کریں اور واٹس ایپ کھولیں",
-      "err.req": "براہ کرم یہ پُر کریں۔", "err.wa": "کنٹری کوڈ کے ساتھ واٹس ایپ نمبر لکھیں، جیسے <bdi dir=\"ltr\">+92 300 1234567</bdi>", "err.email": "یہ ای میل درست نہیں لگتی۔", "err.url": "اپنی پروفائل کا پورا لنک لکھیں۔", "err.mission": "کم از کم ایک مشن چنیں۔", "err.agree": "آگے بڑھنے کے لیے اصولوں سے اتفاق کریں۔",
+      "err.req": "براہ کرم یہ پُر کریں۔", "err.wa": "کنٹری کوڈ کے ساتھ واٹس ایپ نمبر لکھیں، جیسے <bdi dir=\"ltr\">+92 300 1234567</bdi>", "err.email": "یہ ای میل درست نہیں لگتی۔", "err.url": "اپنی پروفائل کا پورا لنک لکھیں۔", "err.mission": "کم از کم ایک مشن چنیں۔", "err.agree": "آگے بڑھنے کے لیے اصولوں سے اتفاق کریں۔", "err.file": "براہ کرم 15 MB سے چھوٹی PDF، ورڈ فائل یا تصویر چنیں۔", "f.test": "مختصر تحریری ٹیسٹ: 3 سے 5 لائنوں میں جاپان کے کسی اسکول کو میرا تعارف لکھیں (انگریزی میں)", "f.rec": "(تجویز کردہ)", "f.testh": "اس سے آپ کی تحریری انگریزی کا اندازہ ہوتا ہے۔ بالکل درست ہونا ضروری نہیں۔", "f.cv": "آپ کی سی وی (اختیاری)", "f.cvh": "PDF، ورڈ یا تصویر، 15 MB تک۔", "ok.kit": "اگلا قدم: اپنی ٹیم کٹ کھولیں۔ اس میں میری سی وی، تیار پیغامات، ٹریکر اور روزانہ رپورٹ ہے۔", "ok.kitb": "ٹیم کٹ کھولیں ←", "ok.cvb": "میری سی وی دیکھیں", "form.team": "پہلے سے میری ٹیم میں ہیں؟ <a href=\"kit/\">ٹیم کٹ کھولیں ←</a>",
       "ok.h": "{name}، آپ کی درخواست موصول ہو گئی!", "ok.id": "آپ کی درخواست آئی ڈی", "ok.p": "آخری قدم: اسے واٹس ایپ پر مجھے بھیجیں تاکہ میں آپ کو ہدایات بھیج سکوں۔",
       "ok.wa": "واٹس ایپ پر بھیجیں", "ok.li": "لنکڈاِن پر میسج", "ok.copy": "درخواست کاپی کریں", "ok.copied": "کاپی ہو گیا!", "ok.new": "نئی درخواست",
       "prev": "آپ پہلے ہی اپلائی کر چکے ہیں: <b>{id}</b>۔", "prev.wa": "دوبارہ واٹس ایپ پر بھیجیں",
@@ -134,7 +134,7 @@
       "o.today": "आज", "o.week": "इसी हफ़्ते", "o.next": "अगले हफ़्ते", "o.month": "अगले महीने", "f.pay": "अपेक्षित मासिक सैलरी (वैकल्पिक)", "f.why": "मैं आपको क्यों रखूँ?",
       "f.agree": "मैं ईमानदारी के नियमों और WhatsApp पर संपर्क से सहमत हूँ।", "f.saved": "लिखते समय इसी डिवाइस पर सेव हो रहा है।",
       "btn.next": "आगे →", "btn.back": "← पीछे", "btn.submit": "सबमिट करें और WhatsApp खोलें",
-      "err.req": "कृपया इसे भरें।", "err.wa": "कंट्री कोड के साथ WhatsApp नंबर लिखें, जैसे +91 98765 43210", "err.email": "यह ईमेल सही नहीं लगता।", "err.url": "अपनी प्रोफ़ाइल का पूरा लिंक लिखें।", "err.mission": "कम से कम एक मिशन चुनें।", "err.agree": "आगे बढ़ने के लिए नियमों से सहमति दें।",
+      "err.req": "कृपया इसे भरें।", "err.wa": "कंट्री कोड के साथ WhatsApp नंबर लिखें, जैसे +91 98765 43210", "err.email": "यह ईमेल सही नहीं लगता।", "err.url": "अपनी प्रोफ़ाइल का पूरा लिंक लिखें।", "err.mission": "कम से कम एक मिशन चुनें।", "err.agree": "आगे बढ़ने के लिए नियमों से सहमति दें।", "err.file": "कृपया 15 MB से छोटी PDF, Word फ़ाइल या फ़ोटो चुनें।", "f.test": "छोटा लेखन टेस्ट: 3 से 5 लाइनों में जापान के किसी स्कूल को मेरा परिचय लिखें (अंग्रेज़ी में)", "f.rec": "(सुझाया गया)", "f.testh": "इससे आपकी लिखित अंग्रेज़ी का पता चलता है। बिल्कुल सही होना ज़रूरी नहीं।", "f.cv": "आपका CV (वैकल्पिक)", "f.cvh": "PDF, Word या फ़ोटो, 15 MB तक।", "ok.kit": "अगला कदम: अपनी टीम किट खोलें। इसमें मेरा CV, तैयार मैसेज, ट्रैकर और रोज़ की रिपोर्ट है।", "ok.kitb": "टीम किट खोलें →", "ok.cvb": "मेरा CV देखें", "form.team": "पहले से मेरी टीम में हैं? <a href=\"kit/\">टीम किट खोलें →</a>",
       "ok.h": "{name}, आपका आवेदन मिल गया!", "ok.id": "आपकी आवेदन आईडी", "ok.p": "आख़िरी क़दम: इसे WhatsApp पर मुझे भेजें ताकि मैं आपको निर्देश भेज सकूँ।",
       "ok.wa": "WhatsApp पर भेजें", "ok.li": "LinkedIn पर मैसेज", "ok.copy": "आवेदन कॉपी करें", "ok.copied": "कॉपी हो गया!", "ok.new": "नया आवेदन",
       "prev": "आप पहले ही अप्लाई कर चुके हैं: <b>{id}</b>।", "prev.wa": "दोबारा WhatsApp पर भेजें",
@@ -191,7 +191,7 @@
   function guessSource() {
     var s = (qs.get("src") || qs.get("utm_source") || "").toLowerCase(), r = (document.referrer || "").toLowerCase();
     var map = [["linkedin", "LinkedIn"], ["lnkd", "LinkedIn"], ["fiverr", "Fiverr"], ["upwork", "Upwork"], ["whatsapp", "WhatsApp"], ["wa.me", "WhatsApp"],
-      ["facebook", "Facebook"], ["fb.", "Facebook"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["google", "Google search"]];
+      ["facebook", "Facebook"], ["fb.", "Facebook"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["google", "Google search"], ["rozee", "Rozee.pk"], ["indeed", "Indeed"], ["telegram", "Telegram"], ["t.me", "Telegram"]];
     for (var i = 0; i < map.length; i++) if (s.indexOf(map[i][0]) >= 0 || r.indexOf(map[i][0]) >= 0) return map[i][1];
     return ref ? "A friend" : "";
   }
@@ -238,6 +238,7 @@
       if (el.name === "whatsapp" && v && (digits(v).length < 10 || digits(v).length > 15)) return fail(el, "err.wa");
       if (el.type === "email" && v && !el.checkValidity()) return fail(el, "err.email");
       if (el.type === "url" && v && !/^https?:\/\/\S+\.\S+/.test(v)) return fail(el, "err.url");
+      if (el.type === "file" && el.files && el.files[0] && (el.files[0].size > 15 * 1024 * 1024 || !/\.(pdf|docx?|jpe?g|png|webp)$/i.test(el.files[0].name))) return fail(el, "err.file");
       good(el);
     });
     if (n === 2) {
@@ -271,7 +272,7 @@
   function count() { whyc.textContent = why.value.length + " / 600"; }
 
   /* drafts: kept on this device only */
-  var SKIP = { applicant_id: 1, lang: 1, website: 1 };
+  var SKIP = { applicant_id: 1, lang: 1, website: 1, file: 1 };
   function saveDraft() {
     var o = {};
     $$("input,select,textarea", form).forEach(function (el) {
@@ -318,6 +319,8 @@
     if (val("source")) L.push("Found the job on: " + val("source"));
     if (val("ref")) L.push("Referred by: " + val("ref"));
     if (val("message")) L.push("", "Why hire me: " + val("message"));
+    if (val("writing_sample")) L.push("", "Writing test: " + val("writing_sample"));
+    var cvf = $("#f-file"); if (cvf && cvf.files && cvf.files[0]) L.push("", "CV: uploaded on the website (" + cvf.files[0].name + ")");
     return L.join("\n");
   }
   var lastText = "";

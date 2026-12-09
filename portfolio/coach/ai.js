@@ -25,9 +25,9 @@
   var SITE = /^\/realtor\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs)\.html/.test(PATH) ? "realtor"
     : /^\/actor\//.test(PATH) ? "actor" : /^\/teacher\//.test(PATH) ? "teacher" : /^\/mangoes\//.test(PATH) ? "mangoes"
     : /^\/saleem\//.test(PATH) ? "saleem" : /^\/giveaway\//.test(PATH) ? "giveaway"
-    : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : "coach";
+    : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : /^\/cv\//.test(PATH) ? "cv" : "coach";
   var WA = (window.COACH && COACH.whatsapp) || "16134083945";
-  var SITE_NAMES = { coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", "*": "Contact" };
+  var SITE_NAMES = { coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", cv: "CV", "*": "Contact" };
 
   var T = {
     coach: { hi: "Assalamu alaikum! Ask me anything about Adeel's coaching, the course, dua and dhikr, or the Qur'an & hadith library.",
@@ -55,8 +55,11 @@
       q: ["Is this a real paid job?", "How much does it pay?", "Can I work part-time?", "Do I have to pay anything?", "How do I apply?"],
       wa: "Hi Adeel, I have a question about the remote assistant job: " },
     gsd: { hi: "Ask about the German Shepherd stud search, your female's details, or the puppy waitlist.",
-      q: ["What kind of stud are you looking for?", "Tell me about your female", "What terms do you offer?", "How do I join the puppy waitlist?"],
-      wa: "Hi Adeel, I have a question about your German Shepherd: " }
+      q: ["What kind of stud are you looking for?", "Tell me about your female", "What terms do you offer?", "How do I join the puppy waitlist?", "How long is a German Shepherd pregnant?"],
+      wa: "Hi Adeel, I have a question about your German Shepherd: " },
+    cv: { hi: "Ask about Adeel's background: his degrees, teaching, acting and business work, languages and how to reach him.",
+      q: ["What did Adeel study?", "Does Adeel teach English to Japanese learners?", "What languages does he speak?", "How do I contact Adeel?"],
+      wa: "Hi Adeel, I saw your CV on your website: " }
   }[SITE];
 
   function ga(name, p) { try { if (window.gtag) gtag("event", name, p || {}); } catch (e) {} }

@@ -41,6 +41,9 @@
       { "@type": "Question", "name": "Tell me about your female.", "acceptedAnswer": { "@type": "Answer", "text": "She is a solid black, purebred German Shepherd, 8 years old, registered with papers. Photos, pedigree and papers are shared on WhatsApp." } },
       { "@type": "Question", "name": "Isn't 8 years old for a litter?", "acceptedAnswer": { "@type": "Answer", "text": "She is on the older side, so she will only be bred after a full vet check gives the all-clear. Her wellbeing comes before any litter." } },
       { "@type": "Question", "name": "What terms do you offer the stud owner?", "acceptedAnswer": { "@type": "Answer", "text": "We are open to a stud fee or pick of the litter, agreed in writing before mating." } },
+      { "@type": "Question", "name": "What does the stud owner get?", "acceptedAnswer": { "@type": "Answer", "text": "The agreed stud fee or pick of the litter, credit as sire on the litter's papers, photos and updates of every puppy, and a signed agreement before mating." } },
+      { "@type": "Question", "name": "How long is a German Shepherd pregnant?", "acceptedAnswer": { "@type": "Answer", "text": "About 63 days (9 weeks) from ovulation, usually 58 to 68 days after mating. The free breeding planner at pakistani.luxury/german-shepherd/calculator/ works out the dates." } },
+      { "@type": "Question", "name": "Can I partner with the German Shepherd farm?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vets, trainers, kennel builders, suppliers, investors and people who would like to work with the dogs can use the partner form on the page." } },
       { "@type": "Question", "name": "How do I join the German Shepherd puppy waitlist?", "acceptedAnswer": { "@type": "Answer", "text": "Fill in the waitlist form on this page. It is free, there is no deposit, and you will hear first when a litter is planned." } }
     ] }
   ]
@@ -95,6 +98,22 @@ dl.spec dd{margin:0;font-weight:700}
 .ticks li{display:flex;gap:.65rem;align-items:flex-start;color:#e8dfd2}
 .ticks li::before{content:"✓";flex:none;color:var(--ok);font-weight:900}
 .ticks--plus li::before{content:"+";color:var(--tan)}
+.gets{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.gets li{padding:.45rem .85rem;border-radius:999px;background:rgba(217,163,92,.1);border:1px solid var(--line);font-size:.88rem;font-weight:700;color:#f3e6d3}
+.planner{display:flex;align-items:center;gap:16px;margin-top:18px;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,rgba(217,163,92,.16),rgba(255,255,255,.03));border:1px solid var(--line);color:var(--cream);text-decoration:none;transition:transform .15s,border-color .2s}
+.planner:hover{transform:translateY(-2px);border-color:var(--tan)}
+.planner .pi{font-size:2rem;line-height:1}
+.planner b{display:block;color:#fff;font-size:1.08rem}
+.planner small{display:block;color:var(--muted);font-size:.92rem}
+.planner .go{margin-left:auto;font-weight:800;color:var(--tan2);white-space:nowrap}
+.farm--4{grid-template-columns:repeat(4,1fr)!important}
+.farm--3{grid-template-columns:repeat(3,1fr)!important}
+.price{margin-top:18px}
+.price .note{margin-top:.8rem}
+input[type=file]{width:100%;padding:.7rem;border-radius:14px;border:1px dashed var(--line);background:rgba(0,0,0,.3);color:var(--muted);font:600 .9rem "Manrope",sans-serif}
+input[type=file]::file-selector-button{margin-right:.8rem;border:0;border-radius:999px;padding:.5rem .9rem;background:var(--tan);color:#1c1208;font:800 .85rem "Manrope",sans-serif;cursor:pointer}
+@media (max-width:900px){.farm--4,.farm--3{grid-template-columns:1fr 1fr!important}}
+@media (max-width:600px){.farm--4,.farm--3{grid-template-columns:1fr!important}.planner{flex-wrap:wrap}.planner .go{margin-left:0}}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:2rem 0 0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line2)}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tan);color:#1c1208;font-weight:900;margin-bottom:.7rem}
@@ -241,6 +260,7 @@ footer a{color:#e8dfd2;text-decoration:none}
       <li><b>Timed mating</b><span>Progesterone testing to pick the right days.</span></li>
     </ol>
     <div class="care" role="note"><i aria-hidden="true">💚</i><div><b>Her health comes first</b><p>At 8 she's on the older side for a litter, so she will only be bred if a vet gives a full all-clear. No litter is worth risking her.</p></div></div>
+    <a class="planner" href="calculator/"><span class="pi" aria-hidden="true">🗓️</span><span><b>Free breeding planner</b><small>German Shepherd heat, pregnancy and due-date calculator, plus a puppy care schedule you can add to your calendar.</small></span><span class="go">Open →</span></a>
   </div>
 </section>
 
@@ -249,6 +269,7 @@ footer a{color:#e8dfd2;text-decoration:none}
     <span class="kick">03 · Stud owners</span>
     <h2 id="stud-h">Offer your German Shepherd as a stud</h2>
     <p class="lead">Your details come straight to me, then WhatsApp opens with everything filled in so you can send photos and papers.</p>
+    <ul class="gets" aria-label="What stud owners get"><li>💰 Stud fee or pick of the litter</li><li>📜 Credit as sire on the papers</li><li>📸 Photos and updates of every puppy</li><li>✍️ A signed agreement before mating</li></ul>
     <div class="formcard">
       <form id="studf" data-inbox="gsd:gsd-stud-offer">
         <div class="fields">
@@ -278,6 +299,7 @@ footer a{color:#e8dfd2;text-decoration:none}
           <div class="f"><label for="s-terms">Your terms</label>
             <select id="s-terms" name="terms"><option>Open to discuss</option><option>Stud fee</option><option>Pick of the litter</option></select></div>
           <div class="f f--full"><label for="s-link">Link to photos or pedigree (optional)</label><input id="s-link" name="link" type="url" inputmode="url" maxlength="200" placeholder="https://" /></div>
+          <div class="f f--full"><label for="s-file">Photo or pedigree file (optional)</label><input id="s-file" name="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf,.jpg,.jpeg,.png,.webp" /><span class="small" id="s-filemsg">One photo or PDF, up to 15 MB. You can send more on WhatsApp.</span></div>
           <div class="f f--full"><label for="s-msg">Anything else?</label><textarea id="s-msg" name="message" maxlength="600" rows="3"></textarea></div>
         </div>
         <div class="formnav"><span class="small">You can send photos and papers on WhatsApp next.</span><button type="submit" class="btn btn--tan"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Send & open WhatsApp</button></div>
@@ -333,6 +355,18 @@ footer a{color:#e8dfd2;text-decoration:none}
               <label><input type="checkbox" name="purpose" value="Working or sport" /><span>Working &amp; sport</span></label>
               <label><input type="checkbox" name="purpose" value="Show" /><span>Show</span></label>
             </div></div>
+          <div class="f f--full" role="radiogroup" aria-labelledby="w-hl"><span class="lab" id="w-hl">Your home</span>
+            <div class="pick">
+              <label><input type="radio" name="home" value="House with a yard" /><span>House with a yard</span></label>
+              <label><input type="radio" name="home" value="Apartment" /><span>Apartment</span></label>
+              <label><input type="radio" name="home" value="Farm or land" /><span>Farm or land</span></label>
+            </div></div>
+          <div class="f f--full" role="radiogroup" aria-labelledby="w-el"><span class="lab" id="w-el">Experience with dogs</span>
+            <div class="pick">
+              <label><input type="radio" name="experience" value="First dog" /><span>First dog</span></label>
+              <label><input type="radio" name="experience" value="Had dogs before" /><span>Had dogs before</span></label>
+              <label><input type="radio" name="experience" value="Had German Shepherds" /><span>Had German Shepherds</span></label>
+            </div></div>
           <div class="f f--full"><label for="w-msg">Anything else? (your home, experience with dogs)</label><textarea id="w-msg" name="message" maxlength="600" rows="3"></textarea></div>
         </div>
         <div class="formnav"><span class="small">Joining is free. No deposit is taken.</span><button type="submit" class="btn btn--tan"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Join & open WhatsApp</button></div>
@@ -347,9 +381,69 @@ footer a{color:#e8dfd2;text-decoration:none}
   </div>
 </section>
 
+<section id="partners" aria-labelledby="pt-h">
+  <div class="wrap">
+    <span class="kick">06 · Partners</span>
+    <h2 id="pt-h">Partner with the farm</h2>
+    <p class="lead">Building a healthy breeding farm takes a team. If you're a vet, trainer, kennel builder, supplier or investor, or you'd like to work with the dogs, tell me how you'd like to help.</p>
+    <div class="farm farm--4">
+      <div><i aria-hidden="true">🩺</i><b>Vets &amp; clinics</b><span>Health checks, progesterone tests, whelping support and puppy vaccines.</span></div>
+      <div><i aria-hidden="true">🎓</i><b>Trainers</b><span>Puppy socialisation, obedience and working-dog training.</span></div>
+      <div><i aria-hidden="true">🏗️</i><b>Kennels &amp; land</b><span>Clean, safe kennels and space for the dogs to run.</span></div>
+      <div><i aria-hidden="true">🤝</i><b>Suppliers &amp; investors</b><span>Food, supplies, and people who want to grow the farm with me.</span></div>
+    </div>
+    <div class="formcard">
+      <form id="ptf" data-inbox="gsd:gsd-partner">
+        <div class="fields">
+          <div class="f"><label for="p-name">Your name <span class="req">*</span></label><input id="p-name" name="name" type="text" autocomplete="name" required maxlength="80" /></div>
+          <div class="f"><label for="p-wa">WhatsApp number <span class="req">*</span></label><input id="p-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="22" placeholder="+92 300 1234567" pattern="[+0-9 ()-]{8,22}" /></div>
+          <div class="f"><label for="p-loc">City and country <span class="req">*</span></label><input id="p-loc" name="location" type="text" autocomplete="address-level2" required maxlength="80" /></div>
+          <div class="f"><label for="p-type">How would you like to help? <span class="req">*</span></label>
+            <select id="p-type" name="partner_type" required><option value="">Choose…</option><option>Vet or clinic</option><option>Trainer</option><option>Kennel builder or land</option><option>Dog food and supplies</option><option>Investor</option><option>Work with the dogs (handler, caretaker)</option><option>Other</option></select></div>
+          <div class="f f--full"><label for="p-msg">Tell me about you</label><textarea id="p-msg" name="message" maxlength="600" rows="3" placeholder="Your experience, what you offer, and your website or page if you have one"></textarea></div>
+        </div>
+        <div class="formnav"><span class="small">Goes straight to me, then WhatsApp opens.</span><button type="submit" class="btn btn--tan"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Send &amp; open WhatsApp</button></div>
+      </form>
+      <div class="thanks" id="ptok" hidden tabindex="-1">
+        <div class="big" aria-hidden="true">🤝</div>
+        <h3>Thank you! I'll be in touch.</h3>
+        <p>Send it on WhatsApp too, so we can talk.</p>
+        <div class="ctas"><a class="btn btn--wa" id="ptwa" href="https://wa.me/16134083945" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide" aria-labelledby="gd-h">
+  <div class="wrap">
+    <span class="kick">07 · Puppy guide</span>
+    <h2 id="gd-h">Getting ready for a German Shepherd puppy</h2>
+    <p class="lead">Six things to sort out before your puppy comes home.</p>
+    <div class="farm farm--3">
+      <div><i aria-hidden="true">🏠</i><b>Puppy-proof your home</b><span>A crate, baby gates and chew toys. Hide wires, shoes and anything small enough to swallow.</span></div>
+      <div><i aria-hidden="true">🍖</i><b>Keep the same food</b><span>Start on the food the breeder used, then switch slowly over a week to a large-breed puppy food.</span></div>
+      <div><i aria-hidden="true">🩺</i><b>Vet in the first week</b><span>A health check, the next vaccines, deworming and a microchip where available.</span></div>
+      <div><i aria-hidden="true">🧠</i><b>Socialise gently</b><span>New people, sounds, car rides and calm, vaccinated dogs, a little every day, before 16 weeks.</span></div>
+      <div><i aria-hidden="true">🎓</i><b>Train little and often</b><span>Name, sit, come, crate and toilet training in five-minute sessions, always with rewards.</span></div>
+      <div><i aria-hidden="true">🦴</i><b>Protect growing joints</b><span>No long runs or stair drills while they grow, and keep them lean. Hips and elbows will thank you.</span></div>
+    </div>
+    <div class="card price">
+      <h3>What decides a puppy's price?</h3>
+      <ul class="ticks">
+        <li>Bloodline and registration papers</li>
+        <li>The parents' health tests (hips, elbows, DM)</li>
+        <li>Vet checks, first vaccines and deworming done by the breeder</li>
+        <li>Early socialisation and training</li>
+        <li>Coat, colour and demand where you live</li>
+      </ul>
+      <p class="note">A cheap puppy with no papers or health tests often costs far more later in vet bills. Ask every breeder for proof.</p>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="sh-h">
   <div class="wrap">
-    <span class="kick">06 · Share</span>
+    <span class="kick">08 · Share</span>
     <h2 id="sh-h">Know a German Shepherd breeder?</h2>
     <p class="lead">Share this page in your German Shepherd groups. One message could find her the perfect match.</p>
     <div class="share">
@@ -365,7 +459,7 @@ footer a{color:#e8dfd2;text-decoration:none}
 
 <section aria-labelledby="faq-h">
   <div class="wrap">
-    <span class="kick">07 · FAQ</span>
+    <span class="kick">09 · FAQ</span>
     <h2 id="faq-h">Questions</h2>
     <div class="faq">
       <details><summary>What kind of stud are you looking for?</summary><p>A purebred German Shepherd male with registration papers, hip and elbow results, a DM DNA result and a recent brucellosis test, with a stable, confident temperament. Proven sires are preferred.</p></details>
@@ -373,6 +467,9 @@ footer a{color:#e8dfd2;text-decoration:none}
       <details><summary>Isn't 8 old for a litter?</summary><p>She's on the older side, so she will only be bred after a full vet check gives the all-clear. Her wellbeing comes before any litter.</p></details>
       <details><summary>What terms do you offer?</summary><p>We're open to a stud fee or pick of the litter, agreed in writing before mating.</p></details>
       <details><summary>Will the puppies have papers?</summary><p>We'll register the litter wherever her registry allows it.</p></details>
+      <details><summary>What does the stud owner get?</summary><p>Your agreed stud fee or pick of the litter, credit as sire on the litter's papers, photos and updates of every puppy, and a signed agreement before mating.</p></details>
+      <details><summary>How long is a German Shepherd pregnant?</summary><p>About 63 days (9 weeks) from ovulation, usually 58 to 68 days after mating. Our free <a href="calculator/">breeding planner</a> works out the dates for you.</p></details>
+      <details><summary>Can I partner with the farm?</summary><p>Yes. Vets, trainers, kennel builders, suppliers, investors and people who'd like to work with the dogs can use the partner form above.</p></details>
       <details><summary>How do I join the puppy waitlist?</summary><p>Fill in the waitlist form above. It's free, there's no deposit, and you'll hear first when a litter is planned.</p></details>
     </div>
   </div>
@@ -389,6 +486,7 @@ footer a{color:#e8dfd2;text-decoration:none}
   <div class="wrap">
     <p><b style="color:var(--cream)">Adeel Ahmed Rahman</b> · German Shepherds</p>
     <nav aria-label="My pages"><a href="../">Coaching</a><a href="../jobs/">Jobs</a><a href="../actor/">Actor</a><a href="../teacher/">English teacher</a><a href="../mangoes/">Multani mangoes</a><a href="../realtor/">Real estate</a></nav>
+    <nav aria-label="German Shepherds"><a href="calculator/">🗓️ Breeding planner</a><a href="#partners">🤝 Partner with the farm</a><a href="#guide">🐶 Puppy guide</a></nav>
     <p>WhatsApp <a class="js-wa" href="https://wa.me/16134083945" target="_blank" rel="noopener" dir="ltr">+1 613 408 3945</a> · <a href="https://www.linkedin.com/in/adeelahmedrahman" target="_blank" rel="noopener">LinkedIn</a></p>
     <p>© <span id="yr">2026</span> Adeel Ahmed Rahman</p>
   </div>
@@ -399,9 +497,9 @@ footer a{color:#e8dfd2;text-decoration:none}
 </svg>
 
 <script src="../coach/config.js?v=10"></script>
-<script src="gsd.js?v=1" defer></script>
+<script src="gsd.js?v=2" defer></script>
 <script src="../shared/inbox.js?v=2" defer></script>
 <script src="../coach/live.js?v=25" defer></script>
-<script src="../coach/extras.js?v=12" defer></script>
+<script src="../coach/extras.js?v=13" defer></script>
 </body>
 </html>
