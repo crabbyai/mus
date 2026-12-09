@@ -24,9 +24,10 @@
 
   var SITE = /^\/realtor\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs)\.html/.test(PATH) ? "realtor"
     : /^\/actor\//.test(PATH) ? "actor" : /^\/teacher\//.test(PATH) ? "teacher" : /^\/mangoes\//.test(PATH) ? "mangoes"
-    : /^\/saleem\//.test(PATH) ? "saleem" : /^\/giveaway\//.test(PATH) ? "giveaway" : "coach";
+    : /^\/saleem\//.test(PATH) ? "saleem" : /^\/giveaway\//.test(PATH) ? "giveaway"
+    : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : "coach";
   var WA = (window.COACH && COACH.whatsapp) || "16134083945";
-  var SITE_NAMES = { coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", "*": "Contact" };
+  var SITE_NAMES = { coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", "*": "Contact" };
 
   var T = {
     coach: { hi: "Assalamu alaikum! Ask me anything about Adeel's coaching, the course, dua and dhikr, or the Qur'an & hadith library.",
@@ -49,7 +50,13 @@
       wa: "Hello Dr. Rahman, I have a question from your website: " },
     giveaway: { hi: "Ask about the iPhone giveaway: who can enter, how it works and when the draw is.",
       q: ["Who can enter the giveaway?", "When is the draw?", "Is it free to enter?"],
-      wa: "Hi Adeel, I have a question about the giveaway: " }
+      wa: "Hi Adeel, I have a question about the giveaway: " },
+    jobs: { hi: "Ask about the remote assistant job: pay, hours, the missions and how to sign up. اردو / हिंदी بھی",
+      q: ["Is this a real paid job?", "How much does it pay?", "Can I work part-time?", "Do I have to pay anything?", "How do I apply?"],
+      wa: "Hi Adeel, I have a question about the remote assistant job: " },
+    gsd: { hi: "Ask about the German Shepherd stud search, your female's details, or the puppy waitlist.",
+      q: ["What kind of stud are you looking for?", "Tell me about your female", "What terms do you offer?", "How do I join the puppy waitlist?"],
+      wa: "Hi Adeel, I have a question about your German Shepherd: " }
   }[SITE];
 
   function ga(name, p) { try { if (window.gtag) gtag("event", name, p || {}); } catch (e) {} }

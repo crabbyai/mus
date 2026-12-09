@@ -18,7 +18,7 @@
    a PBKDF2 hash; sessions are signed, expiring tokens.
    ============================================================ */
 
-const SITES = ["actor", "coach", "realtor", "mangoes", "other"];
+const SITES = ["actor", "coach", "realtor", "mangoes", "hiring", "gsd", "other"];
 const MAX_FILE = 15 * 1024 * 1024;
 const FILE_TYPES = /^(application\/pdf|application\/msword|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document|text\/plain|image\/(jpeg|png|webp))$/;
 const MAX_FIELDS_BYTES = 8 * 1024;

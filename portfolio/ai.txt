@@ -12,8 +12,8 @@
 #   pages' text, so the same reservation applies to it.
 
 # Realtor (/realtor/ and its tool pages), actor (/actor/), English teacher
-# (/teacher/), mangoes (/mangoes/), Dr. Saleem Rahman (/saleem/) and giveaway
-# (/giveaway/) sites:
+# (/teacher/), mangoes (/mangoes/), Dr. Saleem Rahman (/saleem/), giveaway
+# (/giveaway/), jobs (/jobs/) and German Shepherd (/german-shepherd/) sites:
 #   AI search and answer engines are welcome. A summary is at /llms.txt.
 
 User-Agent: *
@@ -31,3 +31,5 @@ Allow: /teacher/
 Allow: /mangoes/
 Allow: /saleem/
 Allow: /giveaway/
+Allow: /jobs/
+Allow: /german-shepherd/

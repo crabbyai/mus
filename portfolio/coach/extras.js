@@ -61,7 +61,7 @@
     var owner = false; try { owner = localStorage.getItem("coach-owner") === "1"; } catch (e) {}
     function load(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
     if (hasGTM) {   // Google Tag Manager: tags (Google Analytics etc.) are set up at tagmanager.google.com
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js", traffic_type: owner ? "internal" : "visitor", page_section: (location.pathname.match(/\/(actor|realtor|mangoes|saleem|stats)\//) || [0, "coach"])[1] });
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js", traffic_type: owner ? "internal" : "visitor", page_section: (location.pathname.match(/\/(actor|realtor|mangoes|saleem|stats|teacher|jobs|german-shepherd)\//) || [0, "coach"])[1] });
       load("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM));
     }
     if (hasGA) { load("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA)); gtag("js", new Date()); gtag("config", GA, { anonymize_ip: true, traffic_type: owner ? "internal" : undefined }); }
@@ -151,6 +151,7 @@
 
   /* ---------- 2. Tasbih ---------- */
   (function () {
+    if (/\/(jobs|german-shepherd)\//.test(location.pathname)) return;   // not on the hiring or dog pages
     var STEPS = [
       { ar: "سُبْحَانَ ٱللَّٰهِ", tr: "SubhanAllah", mn: "Glory be to Allah", n: 33 },
       { ar: "ٱلْحَمْدُ لِلَّٰهِ", tr: "Alhamdulillah", mn: "All praise is for Allah", n: 33 },
@@ -281,7 +282,7 @@
   (function () {
     var me = document.querySelector('script[src*="coach/extras.js"]');
     if (!me || document.querySelector('script[src*="coach/ai.js"]')) return;
-    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=1"); s.defer = true; document.head.appendChild(s); };
+    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=2"); s.defer = true; document.head.appendChild(s); };
     var idle = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
     if (document.readyState === "complete") idle(go, { timeout: 2500 }); else addEventListener("load", function () { idle(go, { timeout: 2500 }); });
   })();
