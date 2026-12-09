@@ -1,0 +1,45 @@
+name: Download Mystery videos (original sound)
+
+# Downloads @revivalofwisdom3's TikToks with their own sound and hosts them on the site
+# (portfolio/mystery/videos/). Nothing is streamed from TikTok and no voice is changed.
+# Runs every day for new videos, whenever this file or the script changes, or by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      max: { description: "How many new videos", default: "6" }
+  schedule:
+    - cron: "17 9 * * *"
+  push:
+    branches: [claude/portfolio-website-setup-rpyerk]
+    paths: [".github/workflows/mystery-videos.yml", "scripts/mystery_fetch.py"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: { group: mystery-videos, cancel-in-progress: false }
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/portfolio-website-setup-rpyerk }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q "yt-dlp[default,curl-cffi]"
+      - name: Download videos
+        run: python scripts/mystery_fetch.py --max "${{ inputs.max || '6' }}"
+      - name: Publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A portfolio/mystery
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: Mystery videos downloaded (original sound)"
+          for i in 1 2 3; do git pull --rebase -q origin claude/portfolio-website-setup-rpyerk && git push && break; sleep 5; done
+          gh workflow run pages.yml --ref claude/portfolio-website-setup-rpyerk || true

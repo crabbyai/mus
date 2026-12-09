@@ -398,7 +398,7 @@
 </main>
 
 <footer class="foot">
-  <p class="mys"><a href="../mystery/">🔮 Mystery</a></p>
+  <p class="mys"><a href="../mystery/" aria-label="Mystery (passcode)">🔮 Mystery <span class="mys__ic" aria-hidden="true">🔒</span></a></p>
   <div class="mlock-wrap"><button type="button" class="mlock" aria-label="Open the private mango list (passcode)"><span class="mlock__ic">🥭🔒</span></button></div>
   <p><strong>Multani Mangoes</strong> by Adeel Rahman · Multan, Pakistan → Canada · USA · UK · Australia · UAE</p>
   <p><a href="https://wa.me/16134083945" target="_blank" rel="noopener">WhatsApp +1 613 408 3945</a> · <a href="mailto:adeelahmedrahman@gmail.com">adeelahmedrahman@gmail.com</a></p>
@@ -448,8 +448,20 @@
 </script>
 <script src="../coach/lock.js?v=10"></script>
 <script>
-/* 🥭🔒 opens the private mango list after the passcode (same keypad as the coach page) */
+/* 🥭🔒 opens the private mango list and 🔮 opens Mystery, both after the passcode (same keypad as the coach page) */
 (function () {
+  [].forEach.call(document.querySelectorAll(".mys a"), function (a) {
+    var ic = a.querySelector(".mys__ic");
+    a.addEventListener("click", function (e) {
+      if (!window.coachLock || !window.coachLock.open) return;   // the Mystery page asks for the passcode itself
+      e.preventDefault(); if (ic) ic.textContent = "✨🔒";
+      window.coachLock.open(function () {
+        if (ic) ic.textContent = "🔓";
+        try { sessionStorage.setItem("mystery-ok", String(Date.now())); } catch (x) {}
+        setTimeout(function () { location.href = a.href; }, 400);
+      }, function () { if (ic) ic.textContent = "🔒"; });
+    });
+  });
   function go() { try { sessionStorage.setItem("ping-ok", String(Date.now())); } catch (e) {} location.href = "ping.html"; }
   [].forEach.call(document.querySelectorAll(".mlock"), function (b) {
     b.addEventListener("mouseenter", function () { b.firstChild.textContent = "🥭🔐"; });

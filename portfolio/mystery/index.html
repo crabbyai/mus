@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex" />
+<meta name="robots" content="noindex,nofollow" />
 <title>Mystery · Adeel Rahman</title>
-<meta name="description" content="Wisdom videos by @revivalofwisdom3, voiced by Adeel Rahman (used with permission)." />
+<meta name="description" content="Private page." />
 <meta name="theme-color" content="#07060c" />
 <link rel="stylesheet" href="../css/fonts.css" />
 <style>
@@ -18,53 +18,76 @@ h1{font:500 clamp(2.4rem,7vw,4rem) "Playfair Display",Georgia,serif;margin:.2rem
 .sub{color:var(--muted);max-width:620px;margin:0 auto}
 .credit{display:inline-flex;flex-wrap:wrap;gap:.4rem .8rem;justify-content:center;margin-top:1rem;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:.85rem}
 .credit a{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:1.6rem}
-.v{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:9/16;box-shadow:0 20px 50px -25px rgba(0,0,0,.9)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:1.6rem}
+.v{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.03);box-shadow:0 20px 50px -25px rgba(0,0,0,.9);display:flex;flex-direction:column}
+.v__media{position:relative;aspect-ratio:9/16;background:#000}
 .v video{width:100%;height:100%;object-fit:cover;display:block}
 .v .tag{position:absolute;left:10px;top:10px;padding:.2rem .6rem;border-radius:999px;background:rgba(0,0,0,.6);font:700 .7rem system-ui,sans-serif;color:var(--gold);pointer-events:none}
-.v .t{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .7rem;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.85rem;pointer-events:none}
+.v figcaption{padding:.7rem .8rem .8rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.v .t{font-size:.85rem;line-height:1.45;overflow-wrap:anywhere}
+.v .row{display:flex;align-items:center;gap:.5rem;margin-top:auto}
+.dl{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .9rem;border-radius:999px;background:linear-gradient(180deg,#f3d991,#c99a45);color:#1c1206;text-decoration:none;font:800 .82rem system-ui,sans-serif}
+.dl:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.v .mb{font-size:.75rem;color:var(--muted)}
 .empty{margin:2rem auto;max-width:640px;text-align:center;padding:1.4rem;border-radius:20px;border:1px dashed var(--line);color:var(--muted)}
-.embed{margin:2.4rem auto 0;max-width:620px;text-align:center}
-.embed h2{font:500 1.6rem "Playfair Display",Georgia,serif;margin:0 0 .3rem}
-.embed .box{border-radius:20px;overflow:hidden;background:#fff;min-height:200px}
 .foot{margin-top:2.4rem;text-align:center;font-size:.8rem;color:var(--muted)}
 .back{position:fixed;left:16px;top:16px;z-index:5;padding:.5rem .9rem;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:700;font-size:.85rem}
+.gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;padding:24px 16px}
+.gate button{border:1px solid rgba(196,139,255,.6);background:rgba(120,60,200,.18);color:#e6c8ff;border-radius:999px;padding:.7rem 1.4rem;font:800 1rem system-ui,sans-serif;cursor:pointer;box-shadow:0 0 16px rgba(170,90,255,.35)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <a class="back" href="../mangoes/">← Mangoes</a>
-<main class="wrap">
+<div class="gate" id="gate">
+  <span class="q" aria-hidden="true">🔮</span>
+  <p class="sub">This page is private.</p>
+  <button type="button" id="unlock">🔒 Enter passcode</button>
+</div>
+<main class="wrap" id="app" hidden>
   <div class="top">
     <span class="q" aria-hidden="true">🔮</span>
     <h1>Mystery</h1>
-    <p class="sub">Wisdom from @revivalofwisdom3, voiced by Adeel Rahman. The newest videos appear here first.</p>
-    <p class="credit"><span>🎬 Original videos: <a href="https://www.tiktok.com/@revivalofwisdom3" target="_blank" rel="noopener">@revivalofwisdom3</a>, used with permission</span><span>🎙️ Voice: Adeel Rahman (AI voice)</span></p>
+    <p class="sub">Wisdom from @revivalofwisdom3, with the original voice and sound. Every video is saved on this site, so you can watch it here or download it. The newest come first.</p>
+    <p class="credit"><span>🎬 Videos: <a href="https://www.tiktok.com/@revivalofwisdom3" target="_blank" rel="noopener">@revivalofwisdom3</a>, used with permission</span><span id="count"></span></p>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>🔮 The first voiced videos are on their way. Meanwhile, watch the originals below.</p>
-  <div class="embed">
-    <h2>The originals on TikTok</h2>
-    <p class="sub" style="margin-bottom:.8rem">Straight from <a style="color:var(--gold)" href="https://www.tiktok.com/@revivalofwisdom3" target="_blank" rel="noopener">@revivalofwisdom3</a>, updated automatically.</p>
-    <div class="box"><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@revivalofwisdom3" data-unique-id="revivalofwisdom3" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@revivalofwisdom3">@revivalofwisdom3</a></section></blockquote></div>
-  </div>
-  <p class="foot">Videos © @revivalofwisdom3, shared with permission. The voice in the voiced versions is an AI recreation of Adeel Rahman's voice.</p>
+  <p class="empty" id="empty" hidden>🔮 The videos are being downloaded to the site. Check back soon.</p>
+  <p class="foot">Videos © @revivalofwisdom3, shared with permission.</p>
 </main>
+<script src="../coach/lock.js?v=10"></script>
 <script>
 (function () {
-  var grid = document.getElementById("grid");
-  fetch("manifest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) {
-    var vids = (m && m.videos) || [];
-    if (!vids.length) { document.getElementById("empty").hidden = false; return; }
-    grid.innerHTML = vids.map(function (v, i) {
-      var t = String(v.title || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
-      return '<div class="v"><video src="dubbed/' + encodeURIComponent(v.file) + '" poster="dubbed/' + encodeURIComponent(v.poster || "") + '" controls playsinline preload="none"></video>' + (i === 0 ? '<span class="tag">🆕 Latest</span>' : '<span class="tag">🎙️ Adeel\'s voice</span>') + (t ? '<span class="t">' + t + "</span>" : "") + "</div>";
-    }).join("");
-    // only one video plays at a time
-    grid.addEventListener("play", function (e) { [].forEach.call(grid.querySelectorAll("video"), function (x) { if (x !== e.target) x.pause(); }); }, true);
-  }).catch(function () { document.getElementById("empty").hidden = false; });
+  var gate = document.getElementById("gate"), app = document.getElementById("app"), grid = document.getElementById("grid"), loaded = false;
+  function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fname(v) { var t = String(v.title || "").replace(/#\S+/g, "").replace(/[^\w\s.-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 50); return "Mystery - " + (t || v.id) + ".mp4"; }
+  function load() {
+    if (loaded) return; loaded = true;
+    fetch("manifest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) {
+      // only videos that are downloaded to this site (videos/…)
+      var vids = ((m && m.videos) || []).filter(function (v) { return /^videos\/[\w-]+\.mp4$/.test(v.video || ""); });
+      if (!vids.length) { document.getElementById("empty").hidden = false; return; }
+      document.getElementById("count").textContent = "⬇ " + vids.length + " videos saved here";
+      grid.innerHTML = vids.map(function (v, i) {
+        var src = esc(v.video), poster = /^videos\/[\w-]+\.jpg$/.test(v.poster || "") ? ' poster="' + esc(v.poster) + '"' : "";
+        return '<figure class="v"><div class="v__media"><video src="' + src + '"' + poster + ' controls playsinline preload="none"></video>' +
+          (i === 0 ? '<span class="tag">🆕 Latest</span>' : "") + "</div><figcaption>" +
+          (v.title ? '<span class="t">' + esc(v.title) + "</span>" : "") +
+          '<span class="row"><a class="dl" href="' + src + '" download="' + esc(fname(v)) + '">⬇ Download</a>' +
+          (v.mb ? '<span class="mb">' + esc(v.mb) + " MB</span>" : "") + "</span></figcaption></figure>";
+      }).join("");
+      // only one video plays at a time
+      grid.addEventListener("play", function (e) { [].forEach.call(grid.querySelectorAll("video"), function (x) { if (x !== e.target) x.pause(); }); }, true);
+    }).catch(function () { document.getElementById("empty").hidden = false; });
+  }
+  function show() { gate.hidden = true; app.hidden = false; load(); }
+  function ask() { if (window.coachLock && window.coachLock.open) window.coachLock.open(show, function () {}); }
+  document.getElementById("unlock").addEventListener("click", ask);
+  // arriving from the 🔮 button on the mango page right after the passcode: open straight away (once)
+  var ok = 0; try { ok = +sessionStorage.getItem("mystery-ok") || 0; sessionStorage.removeItem("mystery-ok"); } catch (e) {}
+  if (Date.now() - ok < 60000) show(); else ask();
 })();
 </script>
-<script async src="https://www.tiktok.com/embed.js"></script>
 <script src="../coach/config.js?v=10"></script>
 <script src="../coach/live.js?v=26" defer></script>
 <script src="../coach/extras.js?v=14" defer></script>

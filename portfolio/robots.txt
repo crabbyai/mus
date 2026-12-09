@@ -12,6 +12,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /mystery/
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
