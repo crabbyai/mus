@@ -11,7 +11,7 @@
   var C = window.COACH || {};
   var WA = C.whatsapp || "16134083945";
   var LI = "https://www.linkedin.com/in/adeelahmedrahman";
-  var PAGE = "https://pakistani.luxury/jobs/";
+  var PAGE = "https://crabbyai.github.io/mus/jobs/";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }

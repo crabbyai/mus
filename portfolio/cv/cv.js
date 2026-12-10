@@ -6,12 +6,12 @@
 (function () {
   "use strict";
   var P = window.PRO, $ = P.$, $$ = P.$$;
-  var BASE = "https://pakistani.luxury/cv/";
+  var BASE = "https://crabbyai.github.io/mus/cv/";
   var V = {
-    teacher: { pdf: "adeel-ahmed-rahman-cv-english-teacher.pdf", site: "https://pakistani.luxury/teacher/", label: "English Teacher (Japan)" },
-    actor: { pdf: "adeel-ahmed-rahman-cv-actor.pdf", site: "https://pakistani.luxury/actor/", label: "Actor" },
-    business: { pdf: "adeel-ahmed-rahman-cv-business.pdf", site: "https://pakistani.luxury/mangoes/", label: "Business & Partnerships" },
-    full: { pdf: "adeel-ahmed-rahman-cv.pdf", site: "https://pakistani.luxury/", label: "Full CV" }
+    teacher: { pdf: "adeel-ahmed-rahman-cv-english-teacher.pdf", site: "https://crabbyai.github.io/mus/teacher/", label: "English Teacher (Japan)" },
+    actor: { pdf: "adeel-ahmed-rahman-cv-actor.pdf", site: "https://crabbyai.github.io/mus/actor/", label: "Actor" },
+    business: { pdf: "adeel-ahmed-rahman-cv-business.pdf", site: "https://crabbyai.github.io/mus/mangoes/", label: "Business & Partnerships" },
+    full: { pdf: "adeel-ahmed-rahman-cv.pdf", site: "https://crabbyai.github.io/mus/", label: "Full CV" }
   };
   var ALIAS = { japan: "teacher", english: "teacher", esl: "teacher", teaching: "teacher", film: "actor", director: "actor", drama: "actor", acting: "actor", mango: "business", mangoes: "business", partner: "business", farmers: "business", all: "full" };
   var cur = "full";

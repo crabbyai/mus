@@ -22,7 +22,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "portfolio")
 OUT = os.path.join(ROOT, "data", "ai-kb.json")
-BASE = "https://pakistani.luxury"
+BASE = "https://crabbyai.github.io/mus"
 
 # (site key, file, public path)
 PAGES = [

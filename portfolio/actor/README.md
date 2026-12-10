@@ -1,7 +1,7 @@
 # Adeel Rahman — Actor · Karachi & Lahore
 
 The acting portfolio. It lives in `portfolio/actor/` and is served at
-`https://pakistani.luxury/actor/`, beside the property site at `/`.
+`https://crabbyai.github.io/mus/actor/`, beside the property site at `/`.
 It borrows the property site's stylesheet, fonts, portraits and animation
 libraries from one folder up (`../css`, `../assets`, `../js/vendor`), so the two
 look like one family. Everything else is in this folder.

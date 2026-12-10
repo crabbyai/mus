@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var P = window.PRO, $ = P.$, $$ = P.$$;
-  var PAGE = "https://pakistani.luxury/german-shepherd/calculator/";
+  var PAGE = "https://crabbyai.github.io/mus/german-shepherd/calculator/";
   var DAY = 864e5;
 
   function parse(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null; }

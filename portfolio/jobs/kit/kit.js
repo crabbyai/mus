@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var P = window.PRO, $ = P.$, $$ = P.$$, S = P.store;
-  var SITE = "https://pakistani.luxury";
+  var SITE = "https://crabbyai.github.io/mus";
   var U = {
     cv_teacher: SITE + "/cv/?for=teacher", pdf_teacher: SITE + "/cv/adeel-ahmed-rahman-cv-english-teacher.pdf",
     cv_actor: SITE + "/cv/?for=actor", pdf_actor: SITE + "/cv/adeel-ahmed-rahman-cv-actor.pdf",
@@ -55,37 +55,37 @@
     ],
     film: [
       { t: "Message to a director, producer or casting team (English)", wa: true, mail: true, subj: "Actor for {role|your next project}: Adeel Ahmed Rahman",
-        b: "Assalam o Alaikum {contact|Sir/Madam},\n\nI'm reaching out on behalf of Adeel Ahmed Rahman, a Canadian-born actor based in Karachi and Lahore, for {role|your upcoming project}{atcompany}.\n\nAdeel is bilingual on camera in Urdu and English. He plays professionals, power roles and the overseas Pakistani for real, with no borrowed accent. He holds an MBA from Carleton University, and he is punctual, prepared and off-book.\n\nActor CV: {cv_actor}\nProfile: https://pakistani.luxury/actor/\n\nHe'd be glad to audition or send a self-tape. You can reach him on WhatsApp at +1 613 408 3945.\n\nThank you!\n{me}" },
+        b: "Assalam o Alaikum {contact|Sir/Madam},\n\nI'm reaching out on behalf of Adeel Ahmed Rahman, a Canadian-born actor based in Karachi and Lahore, for {role|your upcoming project}{atcompany}.\n\nAdeel is bilingual on camera in Urdu and English. He plays professionals, power roles and the overseas Pakistani for real, with no borrowed accent. He holds an MBA from Carleton University, and he is punctual, prepared and off-book.\n\nActor CV: {cv_actor}\nProfile: https://crabbyai.github.io/mus/actor/\n\nHe'd be glad to audition or send a self-tape. You can reach him on WhatsApp at +1 613 408 3945.\n\nThank you!\n{me}" },
       { t: "Same message in Urdu", wa: true, lang: "ur",
-        b: "السلام علیکم {contact|صاحب}،\n\nمیں عدیل احمد رحمان کی طرف سے رابطہ کر رہا/رہی ہوں۔ عدیل کینیڈا میں پیدا ہونے والے اداکار ہیں جو کراچی اور لاہور میں کام کرتے ہیں۔ وہ کیمرے پر اردو اور انگریزی دونوں روانی سے بولتے ہیں، اور پروفیشنل، بااثر کرداروں اور بیرونِ ملک پاکستانی کا کردار حقیقی انداز میں نبھاتے ہیں۔\n\n{role|آپ کے نئے پراجیکٹ} کے لیے وہ آڈیشن دینے یا سیلف ٹیپ بھیجنے کو تیار ہیں۔\n\nسی وی: {cv_actor}\nپروفائل: https://pakistani.luxury/actor/\nواٹس ایپ: ‎+1 613 408 3945\n\nشکریہ،\n{me}" },
+        b: "السلام علیکم {contact|صاحب}،\n\nمیں عدیل احمد رحمان کی طرف سے رابطہ کر رہا/رہی ہوں۔ عدیل کینیڈا میں پیدا ہونے والے اداکار ہیں جو کراچی اور لاہور میں کام کرتے ہیں۔ وہ کیمرے پر اردو اور انگریزی دونوں روانی سے بولتے ہیں، اور پروفیشنل، بااثر کرداروں اور بیرونِ ملک پاکستانی کا کردار حقیقی انداز میں نبھاتے ہیں۔\n\n{role|آپ کے نئے پراجیکٹ} کے لیے وہ آڈیشن دینے یا سیلف ٹیپ بھیجنے کو تیار ہیں۔\n\nسی وی: {cv_actor}\nپروفائل: https://crabbyai.github.io/mus/actor/\nواٹس ایپ: ‎+1 613 408 3945\n\nشکریہ،\n{me}" },
       { t: "Comment on a casting call", wa: false,
         b: "Hi! Adeel Ahmed Rahman, a Canadian-born actor in Karachi and Lahore, bilingual in Urdu and English, would love to be considered. CV: {cv_actor}. WhatsApp: +1 613 408 3945" }
     ],
     mango: [
       { t: "Message to a mango farmer (Urdu)", wa: true, lang: "ur",
-        b: "السلام علیکم {contact|بھائی جان}،\n\nمیرا نام {me} ہے، اور میں عدیل احمد رحمان کی طرف سے بات کر رہا/رہی ہوں۔ عدیل ملتانی مینگوز چلاتے ہیں اور ملتان کے چونسہ، انور رٹول، سندھڑی اور لنگڑا آم کینیڈا، امریکہ، برطانیہ، آسٹریلیا اور دبئی کے گاہکوں تک پہنچاتے ہیں۔\n\nوہ ملتان کے آم کے کاشتکاروں اور باغ مالکان کے ساتھ لمبے عرصے کی شراکت چاہتے ہیں۔ کیا آپ اس سیزن کے بارے میں بات کرنا چاہیں گے؟\n\nتفصیل: https://pakistani.luxury/mangoes/\nعدیل کا واٹس ایپ: ‎+1 613 408 3945\n\nشکریہ،\n{me}" },
+        b: "السلام علیکم {contact|بھائی جان}،\n\nمیرا نام {me} ہے، اور میں عدیل احمد رحمان کی طرف سے بات کر رہا/رہی ہوں۔ عدیل ملتانی مینگوز چلاتے ہیں اور ملتان کے چونسہ، انور رٹول، سندھڑی اور لنگڑا آم کینیڈا، امریکہ، برطانیہ، آسٹریلیا اور دبئی کے گاہکوں تک پہنچاتے ہیں۔\n\nوہ ملتان کے آم کے کاشتکاروں اور باغ مالکان کے ساتھ لمبے عرصے کی شراکت چاہتے ہیں۔ کیا آپ اس سیزن کے بارے میں بات کرنا چاہیں گے؟\n\nتفصیل: https://crabbyai.github.io/mus/mangoes/\nعدیل کا واٹس ایپ: ‎+1 613 408 3945\n\nشکریہ،\n{me}" },
       { t: "Message to a mango farmer (English / WhatsApp)", wa: true,
-        b: "Assalam o Alaikum {contact|bhai}! I'm {me}, contacting you for Adeel Ahmed Rahman. Adeel runs Multani Mangoes and sells Chaunsa, Anwar Ratol, Sindhri and Langra from Multan to customers in Canada, the USA, the UK, Australia and Dubai.\n\nHe's looking for Multani mango farmers and orchard owners for a long-term partnership. Could we talk about this season?\n\nAbout Adeel: {cv_business}\nMangoes: https://pakistani.luxury/mangoes/\nAdeel's WhatsApp: +1 613 408 3945" },
+        b: "Assalam o Alaikum {contact|bhai}! I'm {me}, contacting you for Adeel Ahmed Rahman. Adeel runs Multani Mangoes and sells Chaunsa, Anwar Ratol, Sindhri and Langra from Multan to customers in Canada, the USA, the UK, Australia and Dubai.\n\nHe's looking for Multani mango farmers and orchard owners for a long-term partnership. Could we talk about this season?\n\nAbout Adeel: {cv_business}\nMangoes: https://crabbyai.github.io/mus/mangoes/\nAdeel's WhatsApp: +1 613 408 3945" },
       { t: "Questions to ask (then send it as a lead below)", wa: false,
         b: "1. Your name and WhatsApp number\n2. Where is the orchard? (village / tehsil)\n3. How many acres?\n4. Which varieties? (Chaunsa, Anwar Ratol, Sindhri, Langra, other)\n5. Roughly how much fruit each season?\n6. Do you sell to exporters or the mandi now?\n7. Best time for Adeel to call?" }
     ],
     mind: [
       { t: "Friendly intro (only where the group allows it)", wa: true,
-        b: "Hi {contact|there}! I saw your post about manifestation and synchronicities, and it reminded me of Adeel Ahmed Rahman. He's a consciousness coach who helps people get clear on what they truly want and go after it with focus, certainty and prayer (dhikr and dua). It's open to everyone.\n\nIf you're curious, his page is here: https://pakistani.luxury/\nYou can also message him directly on WhatsApp: +1 613 408 3945" },
+        b: "Hi {contact|there}! I saw your post about manifestation and synchronicities, and it reminded me of Adeel Ahmed Rahman. He's a consciousness coach who helps people get clear on what they truly want and go after it with focus, certainty and prayer (dhikr and dua). It's open to everyone.\n\nIf you're curious, his page is here: https://crabbyai.github.io/mus/\nYou can also message him directly on WhatsApp: +1 613 408 3945" },
       { t: "Short comment reply", wa: false,
-        b: "This really resonates 🤍 If you ever want help going deeper with manifestation, Adeel Ahmed Rahman coaches people 1:1: https://pakistani.luxury/" }
+        b: "This really resonates 🤍 If you ever want help going deeper with manifestation, Adeel Ahmed Rahman coaches people 1:1: https://crabbyai.github.io/mus/" }
     ],
     mkt: [
       { t: "Post about Adeel (all pages)", wa: true,
-        b: "Meet Adeel Ahmed Rahman 🇨🇦🇵🇰\n\n• Native English teacher for Japanese learners: pakistani.luxury/teacher/\n• Actor in Karachi & Lahore: pakistani.luxury/actor/\n• Multani mangoes shipped to Canada, the USA, the UK, Australia & Dubai: pakistani.luxury/mangoes/\n• Real estate in Islamabad & Lahore: pakistani.luxury/realtor/\n• Manifestation & dua coaching: pakistani.luxury/\n\nMessage him on WhatsApp: +1 613 408 3945" },
+        b: "Meet Adeel Ahmed Rahman 🇨🇦🇵🇰\n\n• Native English teacher for Japanese learners: crabbyai.github.io/mus/teacher/\n• Actor in Karachi & Lahore: crabbyai.github.io/mus/actor/\n• Multani mangoes shipped to Canada, the USA, the UK, Australia & Dubai: crabbyai.github.io/mus/mangoes/\n• Real estate in Islamabad & Lahore: crabbyai.github.io/mus/realtor/\n• Manifestation & dua coaching: crabbyai.github.io/mus/\n\nMessage him on WhatsApp: +1 613 408 3945" },
       { t: "Mango post", wa: true,
-        b: "🥭 Real Multani mangoes, delivered abroad.\nChaunsa, Anwar Ratol, Sindhri & Langra, hand-picked in Multan and shipped to Canada, the USA, the UK, Australia & Dubai.\n\nOrder: https://pakistani.luxury/mangoes/" },
+        b: "🥭 Real Multani mangoes, delivered abroad.\nChaunsa, Anwar Ratol, Sindhri & Langra, hand-picked in Multan and shipped to Canada, the USA, the UK, Australia & Dubai.\n\nOrder: https://crabbyai.github.io/mus/mangoes/" },
       { t: "English lessons post", wa: true,
-        b: "Learning English? 🇯🇵 Adeel Rahman is a Canadian native English teacher (BA English, University of Waterloo) who specialises in Japanese learners: Eiken, TOEIC, conversation and pronunciation. Free trial lesson: https://pakistani.luxury/teacher/" }
+        b: "Learning English? 🇯🇵 Adeel Rahman is a Canadian native English teacher (BA English, University of Waterloo) who specialises in Japanese learners: Eiken, TOEIC, conversation and pronunciation. Free trial lesson: https://crabbyai.github.io/mus/teacher/" }
     ],
     gsd: [
       { t: "Message to a stud owner or kennel", wa: true,
-        b: "Assalam o Alaikum / Hello {contact|there}!\n\nI'm contacting you for Adeel Ahmed Rahman. He's looking for a German Shepherd stud for his 8-year-old black purebred female, who has papers. Is your male available for stud?\n\nWhat he asks for: registration papers, hip and elbow results, a calm, confident temperament and a recent vet check.\n\nDetails, and a form to send photos and papers: https://pakistani.luxury/german-shepherd/\nWhatsApp: +1 613 408 3945\n\n{me}" }
+        b: "Assalam o Alaikum / Hello {contact|there}!\n\nI'm contacting you for Adeel Ahmed Rahman. He's looking for a German Shepherd stud for his 8-year-old black purebred female, who has papers. Is your male available for stud?\n\nWhat he asks for: registration papers, hip and elbow results, a calm, confident temperament and a recent vet check.\n\nDetails, and a form to send photos and papers: https://crabbyai.github.io/mus/german-shepherd/\nWhatsApp: +1 613 408 3945\n\n{me}" }
     ]
   };
 

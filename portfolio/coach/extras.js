@@ -112,10 +112,13 @@
     var wo = window.open;
     if (wo) window.open = function (u) { var a = [].slice.call(arguments); a[0] = tag(u); return wo.apply(window, a); };
 
-    var path = location.pathname.replace(/index\.html$/, "");
-    if (/^\/(admin|stats|mystery|share|coach)\/|^\/jobs\/(kit|hq)\/|ping\.html$|^\/404|offline\.html$/.test(path)) return;
     var me = document.querySelector('script[src*="coach/extras.js"]');
     var ROOT = me ? me.src.replace(/coach\/extras\.js.*$/, "") : "/";
+    // path inside the site, whether it's served at / or at /mus/ (GitHub Pages)
+    var base = "/"; try { base = new URL(ROOT, location.href).pathname; } catch (e) {}
+    var path = location.pathname.replace(/index\.html$/, "");
+    if (path.indexOf(base) === 0) path = "/" + path.slice(base.length);
+    if (/^\/(admin|stats|mystery|share|coach)\/|^\/jobs\/(kit|hq)\/|ping\.html$|^\/404|offline\.html$/.test(path)) return;
     var key = path.replace(/^\//, "") + ((location.search.match(/[?&](for=[a-z]+)/) || [])[1] ? "?" + location.search.match(/[?&](for=[a-z]+)/)[1] : "");
     var st = document.createElement("style");
     st.textContent =
@@ -139,7 +142,7 @@
       var foot = foots[foots.length - 1];
       if (foot) foot.parentNode.insertBefore(box, foot); else (document.querySelector("main") || document.body).appendChild(box);
       box.querySelector(".rfb__s").addEventListener("click", function () {
-        var code = mine(), u = location.origin + path + (key.indexOf("?") > -1 ? key.slice(key.indexOf("?")) : "");
+        var code = mine(), u = "https://crabbyai.github.io/mus" + path + (key.indexOf("?") > -1 ? key.slice(key.indexOf("?")) : "");   // the address that works when shared
         u += (u.indexOf("?") > -1 ? "&" : "?") + (code ? "ref=" + code + "&" : "") + "utm_source=share-button";
         var d = document.querySelector('meta[name="description"]');
         try { if (window.gtag) gtag("event", "share", { method: "page-button", content_type: "page", item_id: path }); } catch (e) {}

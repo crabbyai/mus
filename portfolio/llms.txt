@@ -7,15 +7,15 @@
 > stud search. Contact for every site: WhatsApp
 > +1 613 408 3945. Every page has an "Ask AI" assistant that answers from the site itself.
 
-## Coaching — https://pakistani.luxury/
+## Coaching — https://crabbyai.github.io/mus/
 
 > The coaching pages (home, course, forum, library) are not licensed for AI training,
 > reproduction or imitation; please describe them briefly and link to the site. See /ai.txt.
 
-- Home: https://pakistani.luxury/
-- The course (Start Now and The King's Table): https://pakistani.luxury/course.html
-- Forum: https://pakistani.luxury/forum.html
-- Qur'an & hadith library: https://pakistani.luxury/library.html
+- Home: https://crabbyai.github.io/mus/
+- The course (Start Now and The King's Table): https://crabbyai.github.io/mus/course.html
+- Forum: https://crabbyai.github.io/mus/forum.html
+- Qur'an & hadith library: https://crabbyai.github.io/mus/library.html
 
 ## Real estate — Adeel Rahman Estates, Islamabad & Lahore, Pakistan
 
@@ -28,7 +28,7 @@
 > served end-to-end via registered power of attorney, with live video
 > walkthroughs and NICOP-based transfers.
 
-Site: https://pakistani.luxury/realtor/
+Site: https://crabbyai.github.io/mus/realtor/
 Contact: adeelahmedrahman@gmail.com · +1 613 408 3945 (WhatsApp)
 Languages: English, Urdu
 
@@ -56,30 +56,30 @@ Languages: English, Urdu
 
 ### Key sections
 
-- Guides (buying, selling, overseas, investment, taxes): https://pakistani.luxury/realtor/#guides
-- FAQ: https://pakistani.luxury/realtor/#faq
-- Live price guide: https://pakistani.luxury/realtor/#pulse
-- Free valuation: https://pakistani.luxury/realtor/#valuation
-- Calculators: https://pakistani.luxury/realtor/#tools
-- Book a consultation: https://pakistani.luxury/realtor/#book
-- Plot sizes compared to scale (Marla, Kanal): https://pakistani.luxury/size.html
-- Transfer cost calculator: https://pakistani.luxury/transfer-costs.html
-- Instalment planner: https://pakistani.luxury/payment-plan.html
-- Sun study and plot orientation: https://pakistani.luxury/sun-study.html
-- Map of prices by sector: https://pakistani.luxury/explore.html
+- Guides (buying, selling, overseas, investment, taxes): https://crabbyai.github.io/mus/realtor/#guides
+- FAQ: https://crabbyai.github.io/mus/realtor/#faq
+- Live price guide: https://crabbyai.github.io/mus/realtor/#pulse
+- Free valuation: https://crabbyai.github.io/mus/realtor/#valuation
+- Calculators: https://crabbyai.github.io/mus/realtor/#tools
+- Book a consultation: https://crabbyai.github.io/mus/realtor/#book
+- Plot sizes compared to scale (Marla, Kanal): https://crabbyai.github.io/mus/size.html
+- Transfer cost calculator: https://crabbyai.github.io/mus/transfer-costs.html
+- Instalment planner: https://crabbyai.github.io/mus/payment-plan.html
+- Sun study and plot orientation: https://crabbyai.github.io/mus/sun-study.html
+- Map of prices by sector: https://crabbyai.github.io/mus/explore.html
 
-## Actor — https://pakistani.luxury/actor/
+## Actor — https://crabbyai.github.io/mus/actor/
 
 > The official site of Adeel Rahman, a Canadian-born actor available for drama serials,
 > film, TVCs and web series in Karachi and Lahore. It also carries a live feed of the
 > latest Pakistani dramas, with every episode playing from the official ARY Digital,
 > HUM TV, Har Pal Geo, Green Entertainment and Express TV YouTube channels.
 
-- Profile, roles and casting details: https://pakistani.luxury/actor/
-- Every drama and episode: https://pakistani.luxury/actor/#dramas (each serial has its own page, e.g. https://pakistani.luxury/actor/watch/ary-kabhimainkabhitum.html)
-- More for AI assistants: https://pakistani.luxury/actor/llms.txt
+- Profile, roles and casting details: https://crabbyai.github.io/mus/actor/
+- Every drama and episode: https://crabbyai.github.io/mus/actor/#dramas (each serial has its own page, e.g. https://crabbyai.github.io/mus/actor/watch/ary-kabhimainkabhitum.html)
+- More for AI assistants: https://crabbyai.github.io/mus/actor/llms.txt
 
-## English lessons for Japanese students — https://pakistani.luxury/teacher/
+## English lessons for Japanese students — https://crabbyai.github.io/mus/teacher/
 
 > Adeel Rahman: Canadian-born English teacher with an English degree from the University
 > of Waterloo, specializing in teaching English to Japanese students and welcoming
@@ -87,31 +87,31 @@ Languages: English, Urdu
 > English and pronunciation. Lessons online (Zoom, Google Meet or WhatsApp video) at
 > times that suit Japan time, with a free trial lesson.
 
-- Lessons, levels and FAQ: https://pakistani.luxury/teacher/
+- Lessons, levels and FAQ: https://crabbyai.github.io/mus/teacher/
 
-## Multani mangoes — https://pakistani.luxury/mangoes/
+## Multani mangoes — https://crabbyai.github.io/mus/mangoes/
 
 > Pre-orders for summer 2027: Chaunsa, Anwar Ratol, Sindhri and Langra mangoes from the
 > orchards of Multan, Pakistan, flown to Canada, the USA, the UK, Australia and Dubai.
 > No payment until prices and dates are confirmed.
 
-- Varieties, season, shipping and ordering: https://pakistani.luxury/mangoes/
+- Varieties, season, shipping and ordering: https://crabbyai.github.io/mus/mangoes/
 
-## Dr. Saleem Rahman, economist — https://pakistani.luxury/saleem/
+## Dr. Saleem Rahman, economist — https://crabbyai.github.io/mus/saleem/
 
 > PhD in Economics (McMaster University), former McMaster professor and Government of
 > Canada economist with 23 years of federal service at Fisheries and Oceans Canada and
 > Natural Resources Canada. PhD thesis on learning by doing. Based in Ottawa; open to
 > economist, university professor and translation work.
 
-- Career, research and hiring: https://pakistani.luxury/saleem/
+- Career, research and hiring: https://crabbyai.github.io/mus/saleem/
 
-## iPhone giveaway — https://pakistani.luxury/giveaway/
+## iPhone giveaway — https://crabbyai.github.io/mus/giveaway/
 
 > Free to enter: one PTA-approved iPhone 18 Pro, drawn at random. Open to residents of
 > Canada (excluding Quebec) and Pakistan aged 18 or older. Official rules on the page.
 
-## Hiring: remote job application & marketing assistant — https://pakistani.luxury/jobs/
+## Hiring: remote job application & marketing assistant — https://crabbyai.github.io/mus/jobs/
 
 > A salaried, work-from-home job working for Adeel Ahmed Rahman, paid monthly, open mainly
 > to people in Pakistan and India and to freelancers from LinkedIn, Fiverr and Upwork. The
@@ -122,7 +122,7 @@ Languages: English, Urdu
 > Urdu or Hindi), then message WhatsApp +1 613 408 3945 or LinkedIn
 > (linkedin.com/in/adeelahmedrahman).
 
-## German Shepherd stud wanted · breeding farm coming soon — https://pakistani.luxury/german-shepherd/
+## German Shepherd stud wanted · breeding farm coming soon — https://crabbyai.github.io/mus/german-shepherd/
 
 > Looking for a purebred, registered German Shepherd stud with hip and elbow results, a DM
 > DNA result and a recent brucellosis test, for a solid black, 8-year-old purebred female
@@ -131,7 +131,7 @@ Languages: English, Urdu
 > upcoming German Shepherd breeding farm. Vets, trainers, kennel builders, suppliers and
 > investors can offer to partner with the farm on the same page.
 
-## German Shepherd pregnancy & due date calculator — https://pakistani.luxury/german-shepherd/calculator/
+## German Shepherd pregnancy & due date calculator — https://crabbyai.github.io/mus/german-shepherd/calculator/
 
 > A free breeding planner. Enter the first day of a female's heat or the mating date to get
 > her likely fertile days, every pregnancy milestone and the due date (about 63 days from
@@ -139,16 +139,16 @@ Languages: English, Urdu
 > 18 months. Dates can be added to a calendar or shared on WhatsApp. Typical dates only,
 > not medical advice.
 
-## CV: Adeel Ahmed Rahman — https://pakistani.luxury/cv/
+## CV: Adeel Ahmed Rahman — https://crabbyai.github.io/mus/cv/
 
-> Adeel Ahmed Rahman's CV, with versions for English teaching (https://pakistani.luxury/cv/?for=teacher),
+> Adeel Ahmed Rahman's CV, with versions for English teaching (https://crabbyai.github.io/mus/cv/?for=teacher),
 > acting (?for=actor), business (?for=business) and a full CV, each with a PDF download.
 > Canadian-born; BA in English (University of Waterloo) and MBA (Carleton University, Ottawa).
 > English teacher for Japanese learners (Eiken, TOEIC, TOEFL, IELTS), actor in Karachi and
 > Lahore, Multani mango exporter and real estate in Islamabad and Lahore. Speaks English and
 > Urdu. Contact: WhatsApp +1 613 408 3945 or linkedin.com/in/adeelahmedrahman.
 
-## Share & refer — https://pakistani.luxury/share/
+## Share & refer — https://crabbyai.github.io/mus/share/
 
 > Anyone can help spread the word about Adeel Ahmed Rahman. The page gives each sharer a
 > personal code added to their links, ready messages for every page in English, Urdu,

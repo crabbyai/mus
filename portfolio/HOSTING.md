@@ -28,7 +28,7 @@ folder and make `index.html` the entry page.
 2. New Project → import, or drag-and-drop the folder with the Vercel CLI.
 
 ### 4. GitHub Pages (what it's on now)
-Live at `https://pakistani.luxury/` (the old `https://crabbyai.github.io/mus/` address still works). To publish under your own
+Live at `https://crabbyai.github.io/mus/` (the old `https://crabbyai.github.io/mus/` address still works). To publish under your own
 GitHub account, create a repo, upload these files, then in
 **Settings → Pages** set the source to your branch.
 

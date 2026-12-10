@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var API = "https://adeel-inbox.adeelrahman.workers.dev";
-  var SITE = "https://pakistani.luxury";
+  var SITE = "https://crabbyai.github.io/mus";
   var TOKEN_KEY = "ar-admin-token", STAGE_KEY = "ar-admin-stages";
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

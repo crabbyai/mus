@@ -238,7 +238,7 @@
         '<p class="gwm__fine">No purchase necessary. One entry per person. Odds depend on the number of eligible entries. Apple is not a sponsor of this giveaway and isn\'t involved in it. Your details are used only to run the giveaway and contact the winner (and for updates only if you tick the box). <a href="' + RULES + '#rules" target="_blank" rel="noopener">Official Rules</a></p>' +
       "</form>" +
       '<div class="gwm__done" hidden><h3>You\'re entered! 🎉</h3><p>Good luck! The winner is drawn on <b>' + esc(DATE) + "</b> and contacted by WhatsApp and email.</p>" +
-        '<div class="row"><a class="wa" href="https://wa.me/' + esc(C.whatsapp || "") + "?text=" + encodeURIComponent("Assalam-o-alaikum! I just entered the iPhone 18 Pro giveaway on pakistani.luxury 🎁") + '" target="_blank" rel="noopener">💬 Say salam on WhatsApp</a>' +
+        '<div class="row"><a class="wa" href="https://wa.me/' + esc(C.whatsapp || "") + "?text=" + encodeURIComponent("Assalam-o-alaikum! I just entered the iPhone 18 Pro giveaway 🎁 https://crabbyai.github.io/mus/giveaway/") + '" target="_blank" rel="noopener">💬 Say salam on WhatsApp</a>' +
         '<button type="button" class="sh">📤 Tell a friend</button></div></div>' +
       '<button type="button" class="gwm__snz">Not now · hide the drops for a day</button></div>'));
   }

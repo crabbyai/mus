@@ -8,7 +8,7 @@
   "use strict";
   var P = window.PRO, $ = P.$, $$ = P.$$, esc = P.esc;
   var PAGES = window.AR_PAGES || [], GROUPS = window.AR_GROUPS || {}, WHERE = window.AR_WHERE || [];
-  var BASE = "https://pakistani.luxury/", ROOT = "../";
+  var BASE = "https://crabbyai.github.io/mus/", ROOT = "../";
   var BYK = {}; PAGES.forEach(function (p) { BYK[p.k] = p; });
   var LANGS = { en: "English", ur: "اردو", ja: "日本語", hi: "हिंदी" };
   var enc = encodeURIComponent;

@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var WA = (window.COACH && COACH.whatsapp) || "16134083945";
-  var PAGE = "https://pakistani.luxury/german-shepherd/";
+  var PAGE = "https://crabbyai.github.io/mus/german-shepherd/";
   var $ = function (s) { return document.querySelector(s); };
   function waLink(text) { return "https://wa.me/" + WA + (text ? "?text=" + encodeURIComponent(text) : ""); }
   function ga(n, p) { try { if (window.gtag) gtag("event", n, p || {}); } catch (e) {} }

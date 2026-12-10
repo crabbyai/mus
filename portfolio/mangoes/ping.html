@@ -61,7 +61,7 @@ textarea{min-height:110px}
 <script>
 (function () {
   var KEY = "mango-list-v1", TKEY = "mango-tpl-v1";
-  var DEF = "Assalam-o-alaikum {name}! 🥭 Adeel Rahman here, Multani Mangoes. The next shipment is coming: Chaunsa, Sindhri, Anwar Ratol and more. Pickup at 2045 Carling Avenue, Ottawa (lobby). Want me to save boxes for you? Order here: https://pakistani.luxury/mangoes/#order or on Google Forms: https://docs.google.com/forms/d/e/1FAIpQLSdWAiKkY7q-NzLqMld_HdATqTAQWF40WOIyvBtUOb5VgLFTFg/viewform";
+  var DEF = "Assalam-o-alaikum {name}! 🥭 Adeel Rahman here, Multani Mangoes. The next shipment is coming: Chaunsa, Sindhri, Anwar Ratol and more. Pickup at 2045 Carling Avenue, Ottawa (lobby). Want me to save boxes for you? Order here: https://crabbyai.github.io/mus/mangoes/#order or on Google Forms: https://docs.google.com/forms/d/e/1FAIpQLSdWAiKkY7q-NzLqMld_HdATqTAQWF40WOIyvBtUOb5VgLFTFg/viewform";
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
   function save(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }

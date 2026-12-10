@@ -95,8 +95,8 @@
     var n = first(it.name), id = d(it, "applicant_id");
     return [
       ["👋 Interview", "Assalam o Alaikum " + n + "! This is Adeel Rahman. Thank you for applying (" + id + "). Are you free for a short WhatsApp call today or tomorrow? What time suits you?"],
-      ["🧪 Trial task", "Hi " + n + "! Here's a short paid trial. Today, please apply to 5 English-teaching jobs in Japan for me using my CV and the templates in the Team kit: https://pakistani.luxury/jobs/kit/ Log each one in the tracker and send me the daily report at the end. Thank you!"],
-      ["✅ Hired", "Welcome to the team, " + n + "! 🎉 Everything you need is in the Team kit: https://pakistani.luxury/jobs/kit/ (my CV, messages, where to apply, the tracker and the daily report). Your Applicant ID is " + id + ". Please send your first daily report today."],
+      ["🧪 Trial task", "Hi " + n + "! Here's a short paid trial. Today, please apply to 5 English-teaching jobs in Japan for me using my CV and the templates in the Team kit: https://crabbyai.github.io/mus/jobs/kit/ Log each one in the tracker and send me the daily report at the end. Thank you!"],
+      ["✅ Hired", "Welcome to the team, " + n + "! 🎉 Everything you need is in the Team kit: https://crabbyai.github.io/mus/jobs/kit/ (my CV, messages, where to apply, the tracker and the daily report). Your Applicant ID is " + id + ". Please send your first daily report today."],
       ["🙏 Not now", "Hi " + n + ", thank you for applying and for your time. I've chosen other people for now, but I'll keep your details and message you if a place opens up. All the best!"]
     ];
   }
@@ -124,7 +124,7 @@
   }
   function renderApps() {
     var all = apps();
-    if (!all.length) return '<div class="card"><h2>No applicants yet</h2><p>Sign-ups from pakistani.luxury/jobs/ appear here, with their writing test and CV. Share the job using the Recruit tab.</p></div>';
+    if (!all.length) return '<div class="card"><h2>No applicants yet</h2><p>Sign-ups from crabbyai.github.io/mus/jobs/ appear here, with their writing test and CV. Share the job using the Recruit tab.</p></div>';
     var week = Date.now() - 7 * 864e5, nWeek = all.filter(function (it) { return it.created >= week; }).length;
     var counts = {}; all.forEach(function (it) { var s = stageOf(it); counts[s] = (counts[s] || 0) + 1; });
     var countries = countBy(all, function (it) { return d(it, "country"); });
@@ -200,19 +200,19 @@
   function renderRecruit() {
     var srcs = [["linkedin", "LinkedIn"], ["fiverr", "Fiverr"], ["upwork", "Upwork"], ["facebook", "Facebook"], ["whatsapp", "WhatsApp"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["rozee", "Rozee.pk"], ["indeed", "Indeed"], ["telegram", "Telegram"]];
     return '<div class="card"><h2>Share the job</h2><p>Each link tells you which site a sign-up came from (see "Where sign-ups come from" on the Applicants tab). Tap to copy.</p><div class="linkgrid">' +
-      srcs.map(function (s) { var u = "https://pakistani.luxury/jobs/?src=" + s[0]; return '<button type="button" class="chip" data-copylink="' + u + '">' + s[1] + "</button>"; }).join("") +
-      '</div><div class="item__actions" style="margin-top:1rem"><a class="btn btn--wa btn--sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Work from home, paid monthly 💼 I'm hiring remote assistants. Sign up in 2 minutes: https://pakistani.luxury/jobs/?src=whatsapp") + '">Post on WhatsApp</a>' +
-      '<a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent("https://pakistani.luxury/jobs/?src=linkedin") + '">Post on LinkedIn</a></div></div>' +
+      srcs.map(function (s) { var u = "https://crabbyai.github.io/mus/jobs/?src=" + s[0]; return '<button type="button" class="chip" data-copylink="' + u + '">' + s[1] + "</button>"; }).join("") +
+      '</div><div class="item__actions" style="margin-top:1rem"><a class="btn btn--wa btn--sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Work from home, paid monthly 💼 I'm hiring remote assistants. Sign up in 2 minutes: https://crabbyai.github.io/mus/jobs/?src=whatsapp") + '">Post on WhatsApp</a>' +
+      '<a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent("https://crabbyai.github.io/mus/jobs/?src=linkedin") + '">Post on LinkedIn</a></div></div>' +
       '<div class="grid2"><div class="card"><h3>📣 Ready-made job ads</h3><p class="muted">LinkedIn, Facebook, Urdu and Hindi posts, an Upwork job post, a Rozee.pk ad and one-tap candidate searches.</p><div class="item__actions" style="margin-top:.8rem"><a class="btn btn--gold btn--sm" href="../jobs/kit/#recruit" target="_blank" rel="noopener">Open the recruiting kit</a></div></div>' +
-      '<div class="card"><h3>📄 Your CV</h3><p class="muted">Four versions with PDFs: teacher, actor, business and full.</p><div class="item__actions" style="margin-top:.8rem"><a class="btn btn--gold btn--sm" href="../cv/" target="_blank" rel="noopener">Open CV</a><button type="button" class="btn btn--ghost btn--sm" data-copylink="https://pakistani.luxury/cv/?for=teacher">Copy teacher CV link</button><button type="button" class="btn btn--ghost btn--sm" data-copylink="https://pakistani.luxury/cv/?for=actor">Copy actor CV link</button></div></div>' +
+      '<div class="card"><h3>📄 Your CV</h3><p class="muted">Four versions with PDFs: teacher, actor, business and full.</p><div class="item__actions" style="margin-top:.8rem"><a class="btn btn--gold btn--sm" href="../cv/" target="_blank" rel="noopener">Open CV</a><button type="button" class="btn btn--ghost btn--sm" data-copylink="https://crabbyai.github.io/mus/cv/?for=teacher">Copy teacher CV link</button><button type="button" class="btn btn--ghost btn--sm" data-copylink="https://crabbyai.github.io/mus/cv/?for=actor">Copy actor CV link</button></div></div>' +
       '<div class="card"><h3>🔎 Find people now</h3><div class="item__actions"><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.linkedin.com/search/results/people/?keywords=virtual%20assistant%20pakistan">LinkedIn · Pakistan</a><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.linkedin.com/search/results/people/?keywords=virtual%20assistant%20india">LinkedIn · India</a><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.upwork.com/nx/search/talent/?q=job%20application%20assistant">Upwork</a><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.fiverr.com/search/gigs?query=job%20application%20assistant">Fiverr</a></div></div>' +
-      '<div class="card"><h3>🧰 Team kit</h3><p class="muted">Send this to everyone you hire: cover letters, where to apply, the tracker, leads and the daily report.</p><div class="item__actions" style="margin-top:.8rem"><button type="button" class="btn btn--gold btn--sm" data-copylink="https://pakistani.luxury/jobs/kit/">Copy Team kit link</button></div></div></div>';
+      '<div class="card"><h3>🧰 Team kit</h3><p class="muted">Send this to everyone you hire: cover letters, where to apply, the tracker, leads and the daily report.</p><div class="item__actions" style="margin-top:.8rem"><button type="button" class="btn btn--gold btn--sm" data-copylink="https://crabbyai.github.io/mus/jobs/kit/">Copy Team kit link</button></div></div></div>';
   }
 
 
   /* ---------- sharers: people spreading the CV and pages by word of mouth ---------- */
   var DB = "https://minder-faa09-default-rtdb.firebaseio.com", visits = null, visitsAt = 0, shareSub = "board";
-  var SHARE = "https://pakistani.luxury/share/";
+  var SHARE = "https://crabbyai.github.io/mus/share/";
   function loadVisits() {
     if (visits && Date.now() - visitsAt < 120000) return;
     visitsAt = Date.now();
