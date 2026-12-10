@@ -62,7 +62,7 @@
         '<a class="leadfb__btn leadfb__btn--wa" href="' + WA + "?text=" + encodeURIComponent(message) + '" target="_blank" rel="noopener">Try WhatsApp again</a>' +
         '<a class="leadfb__btn leadfb__btn--mail" href="' + mailHref + '">Send as email</a>' +
         '<button class="leadfb__btn leadfb__btn--copy" type="button">Copy message</button>' +
-        '<a class="leadfb__btn leadfb__btn--call" href="tel:' + PHONE + '">Call ' + PHONE + '</a>' +
+        '<a class="leadfb__btn leadfb__btn--call" href="https://wa.me/' + PHONE.replace(/\D/g, "") + '?text=' + encodeURIComponent("Assalam o Alaikum Adeel, I'd like to call you on WhatsApp. When is a good time?") + '" target="_blank" rel="noopener">WhatsApp call ' + PHONE + '</a>' +
       "</div>";
     wrap.appendChild(card);
     document.body.appendChild(wrap);

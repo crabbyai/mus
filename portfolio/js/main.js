@@ -761,7 +761,7 @@ function renderLiveDeals(items) {
         <div class="deal__price"><span>${price ? "Demand" : "Best price"}</span><strong>${price || "Ask me →"}</strong></div>
         <div class="deal__actions">
           <a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener">WhatsApp Now</a>
-          <a class="btn btn--ghost btn--sm" href="tel:+16134083945">Call</a>
+          <a class="btn btn--ghost btn--sm" href="https://wa.me/16134083945?text=Assalam%20o%20Alaikum%20Adeel%2C%20I%27d%20like%20to%20call%20you%20on%20WhatsApp.%20When%20is%20a%20good%20time%3F" target="_blank" rel="noopener">WhatsApp call</a>
         </div>
         <button class="card__tour-btn deal__tour-btn" type="button">▶ Watch Video Tour</button>
       </div>`;
@@ -805,7 +805,7 @@ function renderStaticDeals() {
         <div class="deal__price"><span>Demand</span><strong>${d.demand}</strong></div>
         <div class="deal__actions">
           <a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener">WhatsApp Now</a>
-          <a class="btn btn--ghost btn--sm" href="tel:+16134083945">Call</a>
+          <a class="btn btn--ghost btn--sm" href="https://wa.me/16134083945?text=Assalam%20o%20Alaikum%20Adeel%2C%20I%27d%20like%20to%20call%20you%20on%20WhatsApp.%20When%20is%20a%20good%20time%3F" target="_blank" rel="noopener">WhatsApp call</a>
         </div>
         <button class="card__tour-btn deal__tour-btn" type="button">⌂ Build Me One Like This</button>
       </div>`;

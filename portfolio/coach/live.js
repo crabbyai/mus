@@ -78,7 +78,7 @@ function place(v) { var ci = v.ci || ""; return ci ? ci + (v.rg && v.rg !== ci ?
   var returning = false; try { returning = !!localStorage.getItem("coach-seen"); localStorage.setItem("coach-seen", "1"); } catch (e) {}
   var started = Date.now(), seen = { g: 0, an: 0, ct: 0 }, visitSent = false;
   /* ---- more detail, still anonymous: which page, how far they scrolled, what they looked at and tapped ---- */
-  var path = location.pathname, pg = (path.match(/\/(actor|realtor|stats|saleem|mangoes|teacher|mystery)\//) || [])[1] || ((path.match(/\/([a-z0-9-]+)\.html$/) || [])[1] || "").replace(/^index$/, "") || "coach";
+  var path = location.pathname, pg = ((path.match(/\/(jobs\/kit|jobs\/hq|german-shepherd\/calculator|actor|realtor|stats|saleem|mangoes|teacher|mystery|jobs|cv|share|german-shepherd|giveaway|links)\//) || [])[1] || "").replace("/", "-") || ((path.match(/\/([a-z0-9-]+)\.html$/) || [])[1] || "").replace(/^index$/, "") || "coach";
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var sp = Number(ss("coach-sp") || 0) + 1; ss("coach-sp", String(sp));                         // pages seen this visit

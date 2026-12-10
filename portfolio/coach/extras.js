@@ -131,8 +131,70 @@
       ".rfb__b .rfb__s{background:linear-gradient(135deg,#f6dfa4,#e8c87e 55%,#c9a45c);border-color:transparent;color:#1a1206!important}" +
       ".rfb__b a:hover,.rfb__b button:hover{transform:translateY(-1px)}" +
       "@media(max-width:600px){.rfb__b{width:100%}.rfb__b a,.rfb__b button{flex:1 1 auto;justify-content:center}}" +
+      /* social row: reactions with live counts, views and shares, follow links */
+      ".rfb__soc{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:12px;margin-top:2px;border-top:1px solid rgba(255,255,255,.08)}" +
+      ".rfb__rx{display:flex;flex-wrap:wrap;gap:6px}" +
+      ".rfb__rx button{display:inline-flex;align-items:center;gap:.35rem;min-height:38px;margin:0;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#f4efe4!important;font:700 .88rem/1 Manrope,system-ui,sans-serif;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}" +
+      ".rfb__rx button:hover{transform:translateY(-1px)}.rfb__rx button[aria-pressed=\"true\"]{background:rgba(232,200,126,.2);border-color:#e8c87e}" +
+      ".rfb__rx button.pop{animation:rfbPop .4s ease-out}@keyframes rfbPop{40%{transform:scale(1.18)}}" +
+      ".rfb__rx b{font-weight:800;color:#e8c87e;min-width:.6em}.rfb__rx b:empty{display:none}" +
+      ".rfb__stats{display:flex;flex-wrap:wrap;gap:12px;font:600 .82rem Manrope,system-ui,sans-serif;color:#bdb7cc}.rfb__stats b{color:#fff}" +
+      ".rfb__fol{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 .8rem Manrope,system-ui,sans-serif;color:#bdb7cc}" +
+      ".rfb__fol a{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#f4efe4!important;text-decoration:none!important;font-weight:700}" +
+      ".rfb__fol a:hover{border-color:#e8c87e}.rfb__fol a.rfb__all{background:rgba(232,200,126,.14);border-color:rgba(232,200,126,.5)}" +
+      "@media(prefers-reduced-motion:reduce){.rfb__rx button.pop{animation:none}}" +
       "@media print{.rfb{display:none!important}}";
     document.head.appendChild(st);
+    /* live counts in the site's own database (the one visitor stats already use); if it can't be reached,
+       reactions still work on this device and the numbers simply stay hidden */
+    var DB = ((window.COACH || {}).live || {}).databaseURL || "";
+    var SK = (key.split("?")[0].replace(/\/$/, "").replace(/\.html$/, "") || "home").replace(/[.#$\[\]\/]/g, "_").slice(0, 60);
+    var RX = [["love", "❤️", "Love it"], ["fire", "🔥", "Fire"], ["clap", "👏", "Applause"], ["ameen", "🤲", "Ameen"]];
+    var FOLLOW = [["https://www.tiktok.com/@humiliator", "🎵 TikTok"], ["https://www.instagram.com/adeelrahman.realestate/", "📸 Instagram"], ["https://www.snapchat.com/add/androgenic", "👻 Snapchat"], ["https://www.linkedin.com/in/employer", "in LinkedIn"], ["https://wa.me/16134083945", "💬 WhatsApp"]];
+    var bot = /bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent || "") || navigator.webdriver, owner = store("coach-owner") === "1";
+    var counts = null, live = !!DB;
+    function fmt(n) { n = +n || 0; return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e4 ? Math.round(n / 1e3) + "k" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : String(n); }
+    function mineRx() { try { return JSON.parse(store("rx:" + SK) || "[]"); } catch (e) { return []; } }
+    function bump(sub, by) {
+      if (!live) return Promise.resolve();
+      return fetch(DB + "/social/" + SK + "/" + sub + ".json", { method: "PUT", body: JSON.stringify({ ".sv": { increment: by || 1 } }), keepalive: true })
+        .then(function (r) { if (!r.ok) live = false; }).catch(function () { live = false; });
+    }
+    function paint(box) {
+      var mine = mineRx();
+      RX.forEach(function (x) {
+        var b = box.querySelector('[data-rx="' + x[0] + '"]'); if (!b) return;
+        b.setAttribute("aria-pressed", String(mine.indexOf(x[0]) > -1));
+        var n = counts && counts.r ? +counts.r[x[0]] || 0 : 0;
+        b.querySelector("b").textContent = live && counts && n > 0 ? fmt(n) : "";
+      });
+      var v = counts ? +counts.v || 0 : 0, sh = counts ? +counts.s || 0 : 0, out = [];
+      if (live && counts && v >= 5) out.push("👁 <b>" + fmt(v) + "</b> views");
+      if (live && counts && sh >= 1) out.push("↗ <b>" + fmt(sh) + "</b> shares");
+      box.querySelector(".rfb__stats").innerHTML = out.map(function (t) { return "<span>" + t + "</span>"; }).join("");
+    }
+    function social(box) {
+      var soc = document.createElement("div"); soc.className = "rfb__soc";
+      soc.innerHTML = '<div class="rfb__rx" role="group" aria-label="React to this page">' + RX.map(function (x) { return '<button type="button" data-rx="' + x[0] + '" aria-pressed="false" aria-label="' + x[2] + '" title="' + x[2] + '">' + x[1] + " <b></b></button>"; }).join("") + '</div><div class="rfb__stats" aria-live="polite"></div>' +
+        '<div class="rfb__fol"><span>Follow Adeel:</span>' + FOLLOW.map(function (f) { return '<a href="' + f[0] + '" target="_blank" rel="noopener">' + f[1] + "</a>"; }).join("") + '<a class="rfb__all" href="' + ROOT + 'links/">🔗 All my links</a></div>';
+      box.querySelector(".rfb__in").appendChild(soc);
+      soc.querySelector(".rfb__rx").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-rx]"); if (!b) return;
+        var k = b.getAttribute("data-rx"), mine = mineRx(), on = mine.indexOf(k) < 0;
+        if (on) mine.push(k); else mine.splice(mine.indexOf(k), 1);
+        store("rx:" + SK, JSON.stringify(mine));
+        counts = counts || { r: {} }; counts.r = counts.r || {}; counts.r[k] = Math.max(0, (+counts.r[k] || 0) + (on ? 1 : -1));
+        b.classList.remove("pop"); void b.offsetWidth; if (on) b.classList.add("pop");
+        paint(box); bump("r/" + k, on ? 1 : -1);
+        try { if (on && window.gtag) gtag("event", "react", { reaction: k, item_id: SK }); } catch (x) {}
+      });
+      paint(box);
+      if (!live) return;
+      var seen = false; try { seen = sessionStorage.getItem("sv:" + SK) === "1"; sessionStorage.setItem("sv:" + SK, "1"); } catch (e) {}
+      (bot || owner || seen ? Promise.resolve() : bump("v")).then(function () {
+        return fetch(DB + "/social/" + SK + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); });
+      }).then(function (d) { if (d && d.error) throw 0; counts = d || {}; paint(box); }).catch(function () { live = false; paint(box); });
+    }
     function build() {
       if (document.querySelector(".rfb")) return;
       var box = document.createElement("aside"); box.className = "rfb"; box.setAttribute("aria-label", "Share or refer");
@@ -141,7 +203,9 @@
       var foots = [].filter.call(document.querySelectorAll("footer"), function (f) { return f.parentElement === document.body || (f.parentElement && f.parentElement.tagName === "MAIN"); });
       var foot = foots[foots.length - 1];
       if (foot) foot.parentNode.insertBefore(box, foot); else (document.querySelector("main") || document.body).appendChild(box);
+      social(box);
       box.querySelector(".rfb__s").addEventListener("click", function () {
+        bump("s"); if (counts) { counts.s = (+counts.s || 0) + 1; paint(box); }
         var code = mine(), u = "https://crabbyai.github.io/mus" + path + (key.indexOf("?") > -1 ? key.slice(key.indexOf("?")) : "");   // the address that works when shared
         u += (u.indexOf("?") > -1 ? "&" : "?") + (code ? "ref=" + code + "&" : "") + "utm_source=share-button";
         var d = document.querySelector('meta[name="description"]');

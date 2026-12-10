@@ -36,6 +36,7 @@
     { e: "🧰", t: "Team kit", who: "For people you've hired", p: "/jobs/kit/", d: "Your CVs, cover letters, job boards, an application tracker and the daily report form.", s: "Welcome to the team! Everything you need is here:" },
     { e: "📄", t: "Your CV", who: "For employers", p: "/cv/", d: "Four versions (main, English teacher, actor, business), each with a PDF.", s: "Here's my CV:" },
     { e: "🤝", t: "Share & refer", who: "For friends and supporters", p: "/share/", d: "Lets people share your CV and pages, refer you, and write you a recommendation.", s: "If you'd like to help me get hired, everything is here:" },
+    { e: "🔗", t: "All my links", who: "For your TikTok, Instagram and WhatsApp bio", p: "/links/", d: "One page with WhatsApp, call, CV, jobs, every site, your socials, a save-contact button and a QR code.", s: "Everything about me in one place:" },
     { e: "📋", t: "Applicants board", who: "Only you", p: "/admin/#team", d: "Every applicant with stages, CV downloads, private notes, daily reports and CSV export.", own: 1 }
   ];
   function renderPages() {
