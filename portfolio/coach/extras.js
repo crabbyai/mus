@@ -113,7 +113,7 @@
     if (wo) window.open = function (u) { var a = [].slice.call(arguments); a[0] = tag(u); return wo.apply(window, a); };
 
     var path = location.pathname.replace(/index\.html$/, "");
-    if (/^\/(admin|stats|mystery|share|coach)\/|^\/jobs\/kit\/|ping\.html$|^\/404|offline\.html$/.test(path)) return;
+    if (/^\/(admin|stats|mystery|share|coach)\/|^\/jobs\/(kit|hq)\/|ping\.html$|^\/404|offline\.html$/.test(path)) return;
     var me = document.querySelector('script[src*="coach/extras.js"]');
     var ROOT = me ? me.src.replace(/coach\/extras\.js.*$/, "") : "/";
     var key = path.replace(/^\//, "") + ((location.search.match(/[?&](for=[a-z]+)/) || [])[1] ? "?" + location.search.match(/[?&](for=[a-z]+)/)[1] : "");
@@ -353,7 +353,7 @@
   (function () {
     var me = document.querySelector('script[src*="coach/extras.js"]');
     if (!me || document.querySelector('script[src*="coach/ai.js"]')) return;
-    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=4"); s.defer = true; document.head.appendChild(s); };
+    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=5"); s.defer = true; document.head.appendChild(s); };
     var idle = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
     if (document.readyState === "complete") idle(go, { timeout: 2500 }); else addEventListener("load", function () { idle(go, { timeout: 2500 }); });
   })();

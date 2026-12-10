@@ -21,16 +21,16 @@
 <meta name="twitter:image" content="https://pakistani.luxury/assets/share/mangoes.jpg" />
 <meta name="cf-beacon-token" content="4330d6b7cb40476e8495fe81a3a61c58" />
 <link rel="stylesheet" href="../css/fonts.css" />
-<link rel="stylesheet" href="mangoes.css?v=15" />
+<link rel="stylesheet" href="mangoes.css?v=16" />
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "Product", "name": "Multani mangoes — export boxes",
   "description": "Chaunsa, Anwar Ratol, Sindhri and Langra mangoes from Multan, Pakistan, shipped to Canada, the USA, the UK, Australia and the UAE.",
   "brand": { "@type": "Brand", "name": "Adeel Rahman · Multani Mangoes" }, "countryOfOrigin": "PK" }
 </script>
-<link rel="stylesheet" href="../css/sites.css?v=8">
+<link rel="stylesheet" href="../css/sites.css?v=9">
 </head>
 <body class="sb-pad">
-<div class="sitebar"><nav class="sites sites--main" aria-label="My sites"><a href="../" data-ic="🕌">Coach</a><a href="../actor/" class="s-actor" data-ic="🎬">Actor</a><a href="../realtor/" data-ic="🏡">Realtor</a><a href="../teacher/" class="s-teach" data-ic="📚">Teacher</a><a href="../mangoes/" class="s-mango" data-ic="🥭" aria-current="page">Mangoes</a><a href="../#scorpion-street-3d" class="nav-play">🎮 Play</a></nav></div>
+<div class="sitebar"><nav class="sites sites--main" aria-label="My sites"><a href="../" data-ic="🕌">Coach</a><a href="../actor/" class="s-actor" data-ic="🎬">Actor</a><a href="../realtor/" data-ic="🏡">Realtor</a><a href="../teacher/" class="s-teach" data-ic="📚">Teacher</a><a href="../mangoes/" class="s-mango" data-ic="🥭" aria-current="page">Mangoes</a><a href="../jobs/" class="s-jobs" data-ic="💼">Jobs</a><a href="../#scorpion-street-3d" class="nav-play">🎮 Play</a></nav></div>
 
 <a class="skip" href="#top">Skip to content</a>
 
@@ -398,7 +398,7 @@
 </main>
 
 <footer class="foot">
-  <p class="mys"><a href="../mystery/" aria-label="Mystery (passcode)">🔮 Mystery <span class="mys__ic" aria-hidden="true">🔒</span></a></p>
+  <p class="mys"><a href="../mystery/" data-ok="mystery-ok" aria-label="Mystery (passcode)">🔮 Mystery <span class="mys__ic" aria-hidden="true">🔒</span></a> <a href="../jobs/hq/" data-ok="hq-ok" aria-label="Hiring HQ (passcode)">💼 Hiring HQ <span class="mys__ic" aria-hidden="true">🔒</span></a></p>
   <div class="mlock-wrap"><button type="button" class="mlock" aria-label="Open the private mango list (passcode)"><span class="mlock__ic">🥭🔒</span></button></div>
   <p><strong>Multani Mangoes</strong> by Adeel Rahman · Multan, Pakistan → Canada · USA · UK · Australia · UAE</p>
   <p><a href="https://wa.me/16134083945" target="_blank" rel="noopener">WhatsApp +1 613 408 3945</a> · <a href="mailto:adeelahmedrahman@gmail.com">adeelahmedrahman@gmail.com</a></p>
@@ -412,7 +412,7 @@
 <!-- anonymous visit stats (same as the coach page) -->
 <script src="../coach/config.js?v=10"></script>
 <script src="../coach/live.js?v=26" defer></script>
-<script src="../coach/extras.js?v=14" defer></script>
+<script src="../coach/extras.js?v=15" defer></script>
 <script>
 /* The mango video: always playing on a loop. Phones only allow sound after a tap, so the first tap anywhere turns it on.
    When you scroll past it, it keeps playing in a small corner player. */
@@ -448,7 +448,7 @@
 </script>
 <script src="../coach/lock.js?v=10"></script>
 <script>
-/* 🥭🔒 opens the private mango list and 🔮 opens Mystery, both after the passcode (same keypad as the coach page) */
+/* 🥭🔒 opens the private mango list, 🔮 Mystery and 💼 Hiring HQ, all after the passcode (same keypad as the coach page) */
 (function () {
   [].forEach.call(document.querySelectorAll(".mys a"), function (a) {
     var ic = a.querySelector(".mys__ic");
@@ -457,7 +457,7 @@
       e.preventDefault(); if (ic) ic.textContent = "✨🔒";
       window.coachLock.open(function () {
         if (ic) ic.textContent = "🔓";
-        try { sessionStorage.setItem("mystery-ok", String(Date.now())); } catch (x) {}
+        try { sessionStorage.setItem(a.getAttribute("data-ok") || "mystery-ok", String(Date.now())); } catch (x) {}
         setTimeout(function () { location.href = a.href; }, 400);
       }, function () { if (ic) ic.textContent = "🔒"; });
     });

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Hiring HQ · Adeel Rahman</title>
+<meta name="description" content="Private page." />
+<meta name="theme-color" content="#0a0d1a" />
+<link rel="stylesheet" href="../../css/fonts.css" />
+<style>
+:root{--bg:#0a0d1a;--bg2:#121730;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);--line:rgba(232,200,126,.22);--line2:rgba(255,255,255,.12);--gold:#e8c87e;--gold2:#f6dfa4;--cream:#f4efe4;--muted:#b0abbe;--wa:#25d366;--ok:#4ade80;--err:#ff8a8a;--r:20px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1f2850,var(--bg) 62%);color:var(--cream);font:400 1rem/1.55 "Manrope",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+a{color:var(--gold2)}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:70px 16px 110px}
+.back{position:fixed;left:16px;top:14px;z-index:5;padding:.45rem .9rem;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;padding:24px 16px}
+.gate .big{font-size:3rem}
+.k{color:var(--gold);letter-spacing:.18em;font-size:.72rem;text-transform:uppercase;font-weight:800;margin:0}
+h1{font:500 clamp(2.2rem,6vw,3.4rem)/1.1 "Playfair Display",Georgia,serif;margin:.3rem 0 .5rem}
+h2{font:500 1.55rem/1.2 "Playfair Display",Georgia,serif;margin:0 0 .3rem}
+.sub{color:var(--muted);max-width:640px;margin:0}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:1.1rem 0 0}
+.jump a{padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:.85rem;background:var(--card)}
+section{margin-top:2.2rem;scroll-margin-top:70px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:0;border-radius:999px;padding:.6rem 1.05rem;font:800 .88rem system-ui,sans-serif;cursor:pointer;text-decoration:none;color:#1c1206;background:linear-gradient(180deg,var(--gold2),#c99a45)}
+.btn--wa{background:var(--wa);color:#04210f}
+.btn--o{background:none;border:1px solid var(--line);color:var(--gold2)}
+.btn--sm{padding:.42rem .8rem;font-size:.8rem}
+.btn:focus-visible,.jump a:focus-visible,.tab:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:.4rem 0 1rem}
+.kpi{background:var(--card2);border:1px solid var(--line2);border-radius:16px;padding:.7rem .9rem}
+.kpi b{display:block;font:600 1.7rem/1.1 "Playfair Display",Georgia,serif;color:var(--gold2)}
+.kpi span{font-size:.78rem;color:var(--muted)}
+.apps{display:grid;gap:10px}
+.app{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:.8rem .9rem}
+.app.is-new{border-color:rgba(74,222,128,.5)}
+.app__top{display:flex;flex-wrap:wrap;gap:.3rem .7rem;font-size:.78rem;color:var(--muted)}
+.app__name{font-weight:800;font-size:1.02rem;margin:.15rem 0}
+.app__what{font-size:.85rem;color:#d9d3c4;margin:0 0 .5rem;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:.05rem .5rem;border-radius:999px;background:rgba(232,200,126,.14);color:var(--gold2);font-weight:800}
+.badge--new{background:rgba(74,222,128,.16);color:var(--ok)}
+.msg{padding:.8rem 1rem;border-radius:14px;border:1px dashed var(--line);color:var(--muted)}
+.msg.err{border-color:rgba(255,138,138,.45);color:var(--err)}
+form.si{display:flex;flex-wrap:wrap;gap:8px;margin-top:.6rem}
+form.si input{flex:1 1 220px;min-width:0;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--line2);background:#070a14;color:#fff;font:inherit}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.pg{display:flex;flex-direction:column;gap:.45rem}
+.pg__h{display:flex;align-items:center;gap:.6rem}
+.pg__e{font-size:1.6rem;line-height:1}
+.pg__t{font-weight:800;margin:0}
+.pg__who{font-size:.75rem;color:var(--gold);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.pg p{margin:0;font-size:.88rem;color:#d9d3c4}
+.pg .row{margin-top:auto;padding-top:.3rem}
+.pg__url{font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}
+.tabs{display:flex;gap:6px;margin:.6rem 0}
+.tab{border:1px solid var(--line2);background:none;color:var(--cream);border-radius:999px;padding:.35rem .85rem;font:700 .85rem system-ui,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--gold);color:#1c1206;border-color:var(--gold)}
+textarea{width:100%;min-height:150px;padding:.8rem .9rem;border-radius:14px;border:1px solid var(--line2);background:#070a14;color:#fff;font:inherit;line-height:1.5;resize:vertical}
+textarea[dir="rtl"]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}
+.where{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:.8rem}
+.where a{display:block;padding:.6rem .8rem;border-radius:14px;border:1px solid var(--line2);background:var(--card);text-decoration:none;color:var(--cream);font-size:.86rem}
+.where a b{display:block;color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;border:1px solid var(--line);color:#fff;padding:.55rem 1rem;border-radius:999px;font-weight:700;font-size:.85rem;z-index:20}
+.foot{margin-top:2.6rem;text-align:center;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<a class="back" href="../">← Jobs page</a>
+
+<div class="gate" id="gate">
+  <span class="big" aria-hidden="true">💼</span>
+  <p class="sub">Hiring HQ is private.</p>
+  <button type="button" class="btn" id="unlock">🔒 Enter passcode</button>
+</div>
+
+<main class="wrap" id="app" hidden>
+  <p class="k">Only you · Hiring HQ</p>
+  <h1>Everything for your jobs, in one place</h1>
+  <p class="sub">See who applied, open every job page I built for you, and send ready messages to find more people.</p>
+  <nav class="jump" aria-label="On this page"><a href="#people">👥 Who applied</a><a href="#pages">🗂️ Job pages</a><a href="#find">📣 Find people</a></nav>
+
+  <section id="people" aria-labelledby="people-h">
+    <h2 id="people-h">👥 Who applied</h2>
+    <p class="sub">Everyone who signs up on your jobs page lands here: newest first.</p>
+    <div id="live" style="margin-top:.9rem"><p class="msg">Loading…</p></div>
+    <div class="row" style="margin-top:1rem">
+      <a class="btn" href="../../admin/#team">Open the full board: stages, CVs, notes, CSV →</a>
+      <button type="button" class="btn btn--o" id="refresh" hidden>↻ Refresh</button>
+    </div>
+  </section>
+
+  <section id="pages" aria-labelledby="pages-h">
+    <h2 id="pages-h">🗂️ Your job pages</h2>
+    <p class="sub">Open, copy or send any of them.</p>
+    <div class="pages" id="pagelist" style="margin-top:.9rem"></div>
+  </section>
+
+  <section id="find" aria-labelledby="find-h">
+    <h2 id="find-h">📣 Find more people</h2>
+    <p class="sub">A ready job ad with your link. Edit it if you like, then send it.</p>
+    <div class="card" style="margin-top:.9rem">
+      <div class="tabs" role="tablist" aria-label="Language">
+        <button type="button" class="tab" role="tab" data-l="en" aria-selected="true">English</button>
+        <button type="button" class="tab" role="tab" data-l="ur" aria-selected="false" lang="ur">اردو</button>
+        <button type="button" class="tab" role="tab" data-l="hi" aria-selected="false" lang="hi">हिंदी</button>
+      </div>
+      <label for="ad" class="sub" style="font-size:.8rem">Your message</label>
+      <textarea id="ad"></textarea>
+      <div class="row" style="margin-top:.7rem">
+        <a class="btn btn--wa" id="adWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <a class="btn btn--o" id="adLi" target="_blank" rel="noopener" href="#">LinkedIn</a>
+        <a class="btn btn--o" id="adFb" target="_blank" rel="noopener" href="#">Facebook</a>
+        <button type="button" class="btn btn--o" id="adCopy">Copy</button>
+        <button type="button" class="btn btn--o" id="adShare" hidden>Share…</button>
+      </div>
+      <div class="where">
+        <a href="https://www.facebook.com/search/groups/?q=remote%20jobs%20pakistan" target="_blank" rel="noopener"><b>Facebook groups</b>Remote jobs Pakistan groups</a>
+        <a href="https://www.facebook.com/search/groups/?q=online%20jobs%20india%20work%20from%20home" target="_blank" rel="noopener"><b>Facebook groups</b>Work-from-home India groups</a>
+        <a href="https://www.linkedin.com/search/results/people/?keywords=virtual%20assistant%20pakistan" target="_blank" rel="noopener"><b>LinkedIn</b>Virtual assistants in Pakistan</a>
+        <a href="https://www.upwork.com/nx/search/talent/?q=job%20application%20assistant" target="_blank" rel="noopener"><b>Upwork</b>Job application assistants</a>
+      </div>
+      <p class="sub" style="font-size:.8rem;margin-top:.8rem">More ready ads (Upwork, Rozee.pk, Urdu and Hindi posts) are in the board's 📣 Recruit tab.</p>
+    </div>
+  </section>
+
+  <p class="foot">Hiring HQ is only for you: it asks for your passcode each time.</p>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="../../coach/config.js?v=10"></script>
+<script src="../../coach/lock.js?v=10"></script>
+<script src="hq.js?v=1"></script>
+<script src="../../coach/live.js?v=26" defer></script>
+<script src="../../coach/extras.js?v=15" defer></script>
+</body>
+</html>

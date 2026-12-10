@@ -20,7 +20,7 @@
   var ROOT = me ? me.src.replace(/coach\/ai\.js.*$/, "") : location.origin + "/";
   var PATH = location.href.indexOf(ROOT) === 0 ? "/" + location.href.slice(ROOT.length).split(/[?#]/)[0] : location.pathname;
   PATH = PATH.replace(/index\.html$/, "");
-  if (/^\/(stats|mystery|admin)\/|ping\.html$/.test(PATH)) return;
+  if (/^\/(stats|mystery|admin)\/|^\/jobs\/hq\/|ping\.html$/.test(PATH)) return;
 
   var SITE = /^\/realtor\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs)\.html/.test(PATH) ? "realtor"
     : /^\/actor\//.test(PATH) ? "actor" : /^\/teacher\//.test(PATH) ? "teacher" : /^\/mangoes\//.test(PATH) ? "mangoes"

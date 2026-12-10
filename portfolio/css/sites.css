@@ -39,3 +39,8 @@
 @media(max-width:899px){.langorb{bottom:160px!important}}
 /* phones: the back-to-top arrow moves to the right so it never sits on the tasbih */
 @media(max-width:899px){.to-top{left:auto!important;right:1rem!important}}
+.sites--main .s-jobs{border-color:#9ff0cf;background:linear-gradient(180deg,rgba(16,185,129,.34),rgba(4,32,24,.72));text-shadow:0 0 10px rgba(120,240,195,.8);animation:jobsGlow 2.2s ease-in-out infinite alternate}
+.sites--main .s-jobs[aria-current]{background:linear-gradient(135deg,#eafff6,#8ff0c8 50%,#14a374)!important;color:#03251a!important;border-color:#fff!important}
+@keyframes jobsGlow{to{box-shadow:0 0 24px rgba(60,220,160,.85),0 0 46px rgba(40,200,140,.35)}}
+@media(prefers-reduced-motion:reduce){.sites--main .s-jobs{animation:none}}
+@media(max-width:420px){.sites--main{gap:.18rem!important}.sites--main a{flex:1 1 auto!important;padding:.38rem .1rem!important;font-size:.63rem!important;letter-spacing:-.01em}.sites--main a[data-ic]::before{font-size:1.25rem}}

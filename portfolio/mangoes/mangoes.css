@@ -290,4 +290,4 @@ em { font-style: italic; color: var(--mango-2); font-family: var(--serif); }
 .btn--wa{background:#25d366!important;color:#04210f!important;border:0}
 @media(prefers-reduced-motion:reduce){.mq__r h3,.pk2__pin{animation:none}}
 
-.mys{margin:.4rem 0}.mys a{display:inline-block;padding:.45rem 1.1rem;border-radius:999px;border:1px solid rgba(196,139,255,.6);color:#e6c8ff;text-decoration:none;font-weight:800;box-shadow:0 0 16px rgba(170,90,255,.35)}
+.mys{margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}.mys a{display:inline-block;padding:.45rem 1.1rem;border-radius:999px;border:1px solid rgba(196,139,255,.6);color:#e6c8ff;text-decoration:none;font-weight:800;box-shadow:0 0 16px rgba(170,90,255,.35)}

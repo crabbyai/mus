@@ -75,7 +75,7 @@
   $("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
     api("/api/admin/login", { method: "POST", json: { password: new FormData(e.target).get("password") } })
-      .then(function (d) { setToken(d.token); e.target.reset(); show("inbox"); })
+      .then(function (d) { setToken(d.token); e.target.reset(); show(location.hash === "#team" ? "team" : "inbox"); })
       .catch(function (err) { notice(err.message, true); });
   });
   $("pwForm").addEventListener("submit", function (e) {
@@ -293,7 +293,7 @@
   if (!API) { show("unconfigured"); return; }
   api("/api/admin/status").then(function (s) {
     if (!s.hasPassword) show("setup");
-    else if (token()) show("inbox");
+    else if (token()) show(location.hash === "#team" ? "team" : "inbox");
     else show("login");
   }).catch(function () { show("unconfigured"); notice("Can't reach the inbox server right now", true); });
   // Keep the inbox fresh while the page is open.
