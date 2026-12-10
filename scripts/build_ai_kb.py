@@ -58,7 +58,7 @@ SITES = {
     "mangoes": {"name": "Multani mangoes, export boxes", "u": "/mangoes/"},
     "saleem": {"name": "Dr. Saleem Rahman, economist", "u": "/saleem/"},
     "giveaway": {"name": "iPhone giveaway", "u": "/giveaway/"},
-    "jobs": {"name": "Remote job: job application & marketing assistant", "u": "/jobs/"},
+    "jobs": {"name": "Hiring: recruiters & a job-application assistant (apply to the jobs I choose, for me)", "u": "/jobs/"},
     "gsd": {"name": "German Shepherd stud wanted & puppy waitlist", "u": "/german-shepherd/"},
     "cv": {"name": "Adeel Ahmed Rahman, CV", "u": "/cv/"},
 }

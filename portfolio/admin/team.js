@@ -95,14 +95,15 @@
     var n = first(it.name), id = d(it, "applicant_id");
     return [
       ["👋 Interview", "Assalam o Alaikum " + n + "! This is Adeel Rahman. Thank you for applying (" + id + "). Are you free for a short WhatsApp call today or tomorrow? What time suits you?"],
-      ["🧪 Trial task", "Hi " + n + "! Here's a short paid trial. Today, please apply to 5 English-teaching jobs in Japan for me using my CV and the templates in the Team kit: https://crabbyai.github.io/mus/jobs/kit/ Log each one in the tracker and send me the daily report at the end. Thank you!"],
+      ["🧪 Trial task", "Hi " + n + "! Here's a short paid trial. Today, please apply to the 5 jobs I send you on WhatsApp, using my CV and the cover letters in the Team kit: https://crabbyai.github.io/mus/jobs/kit/ Log each one in the tracker and send me the daily report at the end. Thank you!"],
       ["✅ Hired", "Welcome to the team, " + n + "! 🎉 Everything you need is in the Team kit: https://crabbyai.github.io/mus/jobs/kit/ (my CV, messages, where to apply, the tracker and the daily report). Your Applicant ID is " + id + ". Please send your first daily report today."],
       ["🙏 Not now", "Hi " + n + ", thank you for applying and for your time. I've chosen other people for now, but I'll keep your details and message you if a place opens up. All the best!"]
     ];
   }
   function appCard(it) {
     var st = stageOf(it), num = phoneDigits(d(it, "whatsapp") || it.contact), note = noteOf(it);
-    var rows = [["Missions", d(it, "missions")], ["Languages", d(it, "languages")], ["Experience", d(it, "experience")], ["Hours a day", d(it, "hours")], ["Can start", d(it, "start")],
+    var sq = [["sq_daily", "10+ a day"], ["sq_linkedin", "LinkedIn"], ["sq_sheets", "Sheets"], ["sq_honest", "Real details only"]].filter(function (q) { return d(it, q[0]); }).map(function (q) { return q[1] + ": " + d(it, q[0]); }).join(" · ");
+    var rows = [["Jobs", d(it, "missions")], ["Screening", sq], ["Skills match", d(it, "skills_match")], ["Skill check", d(it, "quiz_score")], ["Languages", d(it, "languages")], ["Experience", d(it, "experience")], ["Hours a day", d(it, "hours")], ["Can start", d(it, "start")],
       ["Expected pay", d(it, "pay") ? d(it, "pay") + " " + d(it, "currency") + " / month" : ""], ["Found us on", d(it, "source")], ["Referred by", d(it, "ref")], ["Email", d(it, "email")]];
     var dl = rows.filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
     var prof = d(it, "profile"); if (/^https?:\/\//i.test(prof)) dl += '<dt>Profile</dt><dd><a href="' + esc(prof) + '" target="_blank" rel="noopener">' + esc(prof.replace(/^https?:\/\/(www\.)?/, "")) + "</a></dd>";
@@ -128,7 +129,7 @@
     var week = Date.now() - 7 * 864e5, nWeek = all.filter(function (it) { return it.created >= week; }).length;
     var counts = {}; all.forEach(function (it) { var s = stageOf(it); counts[s] = (counts[s] || 0) + 1; });
     var countries = countBy(all, function (it) { return d(it, "country"); });
-    var missions = ["Japan teaching jobs", "Mango farmers", "Karachi directors", "Manifestation clients", "Marketing my pages", "German Shepherd stud"];
+    var missions = ["Apply to jobs I choose", "Recruiter", "Japan teaching jobs", "Mango farmers", "Karachi directors", "Manifestation clients", "Marketing my pages", "German Shepherd stud"];
     var list = filtered();
     return '<div class="kpis kpis--4"><div class="kpi"><strong>' + all.length + '</strong><span>Applicants</span></div><div class="kpi"><strong>' + nWeek + '</strong><span>This week</span></div><div class="kpi"><strong>' + (counts.trial || 0) + '</strong><span>On trial</span></div><div class="kpi"><strong>' + (counts.hired || 0) + "</strong><span>Hired</span></div></div>" +
       '<div class="grid2"><div class="card"><h3>Where sign-ups come from</h3><ul class="rows">' + rowsHTML(countBy(all, function (it) { return d(it, "source"); })) + '</ul></div><div class="card"><h3>Countries</h3><ul class="rows">' + rowsHTML(countries) + "</ul></div></div>" +
@@ -203,7 +204,7 @@
       srcs.map(function (s) { var u = "https://crabbyai.github.io/mus/jobs/?src=" + s[0]; return '<button type="button" class="chip" data-copylink="' + u + '">' + s[1] + "</button>"; }).join("") +
       '</div><div class="item__actions" style="margin-top:1rem"><a class="btn btn--wa btn--sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Work from home, paid monthly 💼 I'm hiring remote assistants. Sign up in 2 minutes: https://crabbyai.github.io/mus/jobs/?src=whatsapp") + '">Post on WhatsApp</a>' +
       '<a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent("https://crabbyai.github.io/mus/jobs/?src=linkedin") + '">Post on LinkedIn</a></div></div>' +
-      '<div class="grid2"><div class="card"><h3>📣 Ready-made job ads</h3><p class="muted">LinkedIn, Facebook, Urdu and Hindi posts, an Upwork job post, a Rozee.pk ad and one-tap candidate searches.</p><div class="item__actions" style="margin-top:.8rem"><a class="btn btn--gold btn--sm" href="../jobs/kit/#recruit" target="_blank" rel="noopener">Open the recruiting kit</a></div></div>' +
+      '<div class="grid2"><div class="card"><h3>📣 Ready-made job ads</h3><p class="muted">LinkedIn, Facebook and Urdu posts, an Upwork job post, a Rozee.pk ad and one-tap candidate searches.</p><div class="item__actions" style="margin-top:.8rem"><a class="btn btn--gold btn--sm" href="../jobs/kit/#recruit" target="_blank" rel="noopener">Open the recruiting kit</a></div></div>' +
       '<div class="card"><h3>📄 Your CV</h3><p class="muted">Four versions with PDFs: teacher, actor, business and full.</p><div class="item__actions" style="margin-top:.8rem"><a class="btn btn--gold btn--sm" href="../cv/" target="_blank" rel="noopener">Open CV</a><button type="button" class="btn btn--ghost btn--sm" data-copylink="https://crabbyai.github.io/mus/cv/?for=teacher">Copy teacher CV link</button><button type="button" class="btn btn--ghost btn--sm" data-copylink="https://crabbyai.github.io/mus/cv/?for=actor">Copy actor CV link</button></div></div>' +
       '<div class="card"><h3>🔎 Find people now</h3><div class="item__actions"><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.linkedin.com/search/results/people/?keywords=virtual%20assistant%20pakistan">LinkedIn · Pakistan</a><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.linkedin.com/search/results/people/?keywords=virtual%20assistant%20india">LinkedIn · India</a><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.upwork.com/nx/search/talent/?q=job%20application%20assistant">Upwork</a><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://www.fiverr.com/search/gigs?query=job%20application%20assistant">Fiverr</a></div></div>' +
       '<div class="card"><h3>🧰 Team kit</h3><p class="muted">Send this to everyone you hire: cover letters, where to apply, the tracker, leads and the daily report.</p><div class="item__actions" style="margin-top:.8rem"><button type="button" class="btn btn--gold btn--sm" data-copylink="https://crabbyai.github.io/mus/jobs/kit/">Copy Team kit link</button></div></div></div>';
@@ -368,8 +369,8 @@
       return;
     }
     if (e.target.closest("#appsCsv")) {
-      csv([["Date", "Applicant ID", "Name", "WhatsApp", "Email", "Country", "City", "Missions", "Languages", "Experience", "Hours", "Start", "Expected pay", "Currency", "Source", "Referred by", "Profile", "Stage", "Note", "Writing test", "Why hire"]].concat(filtered().map(function (it) {
-        return [day(it.created), d(it, "applicant_id"), it.name, d(it, "whatsapp"), d(it, "email"), d(it, "country"), d(it, "city"), d(it, "missions"), d(it, "languages"), d(it, "experience"), d(it, "hours"), d(it, "start"), d(it, "pay"), d(it, "currency"), d(it, "source"), d(it, "ref"), d(it, "profile"), ST[stageOf(it)].replace(/^\S+\s/, ""), noteOf(it), d(it, "writing_sample"), d(it, "message")];
+      csv([["Date", "Applicant ID", "Name", "WhatsApp", "Email", "Country", "City", "Missions", "Languages", "Experience", "Hours", "Start", "Expected pay", "Currency", "Source", "Referred by", "Profile", "Stage", "Note", "Writing test", "Why hire", "Skills match", "Skill check", "Real details only"]].concat(filtered().map(function (it) {
+        return [day(it.created), d(it, "applicant_id"), it.name, d(it, "whatsapp"), d(it, "email"), d(it, "country"), d(it, "city"), d(it, "missions"), d(it, "languages"), d(it, "experience"), d(it, "hours"), d(it, "start"), d(it, "pay"), d(it, "currency"), d(it, "source"), d(it, "ref"), d(it, "profile"), ST[stageOf(it)].replace(/^\S+\s/, ""), noteOf(it), d(it, "writing_sample"), d(it, "message"), d(it, "skills_match"), d(it, "quiz_score"), d(it, "sq_honest")];
       })), "applicants-" + day(Date.now()) + ".csv");
       return;
     }
