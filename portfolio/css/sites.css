@@ -45,4 +45,3 @@
 @media(prefers-reduced-motion:reduce){.sites--main .s-jobs{animation:none}}
 @media(max-width:420px){.sites--main{gap:.18rem!important}.sites--main a{flex:1 1 auto!important;padding:.38rem .1rem!important;font-size:.63rem!important;letter-spacing:-.01em}.sites--main a[data-ic]::before{font-size:1.25rem}}
 .sites--main .s-work{white-space:nowrap}
-@media(max-width:340px){.sites--main .s-work__x{display:none}}
