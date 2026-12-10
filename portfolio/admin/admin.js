@@ -13,7 +13,7 @@
   var TOKEN_KEY = "ar-admin-token";
   var SITE_NAMES = { actor: "Actor", coach: "Coach", realtor: "Realtor", mangoes: "Mangoes", hiring: "Job sign-ups", gsd: "German Shepherds", other: "Other" };
   var state = { site: "", status: "new", days: 7, items: [] };
-  var KINDS = { "job-signup": "💼 Job sign-up", "daily-report": "✅ Daily report", "lead": "🤝 Lead from the team", "gsd-stud-offer": "🐕 Stud offer", "gsd-puppy-waitlist": "🐶 Puppy waitlist", "gsd-partner": "🤝 Farm partner", "sharer": "📣 New sharer", "referral": "🙋 Referral", "recommendation": "⭐ Recommendation" };
+  var KINDS = { "job-signup": "💼 Job sign-up", "daily-report": "✅ Daily report", "lead": "🤝 Lead from the team", "gsd-stud-offer": "🐕 Stud offer", "gsd-puppy-waitlist": "🐶 Puppy waitlist", "gsd-partner": "🤝 Farm partner", "sharer": "📣 New sharer", "referral": "🙋 Referral", "recommendation": "⭐ Recommendation", "job-for-me": "🎯 Job for me (from a recruiter)" };
 
   function token() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
   function setToken(t) { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch (e) { /* private mode */ } }

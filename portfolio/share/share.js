@@ -10,7 +10,7 @@
   var PAGES = window.AR_PAGES || [], GROUPS = window.AR_GROUPS || {}, WHERE = window.AR_WHERE || [];
   var BASE = "https://crabbyai.github.io/mus/", ROOT = "../";
   var BYK = {}; PAGES.forEach(function (p) { BYK[p.k] = p; });
-  var LANGS = { en: "English", ur: "اردو", ja: "日本語", hi: "हिंदी" };
+  var LANGS = { en: "English", ur: "اردو", ja: "日本語" };
   var enc = encodeURIComponent;
 
   var me = P.store.get("share_me", null);
@@ -437,7 +437,6 @@
   function greet(lang, first) {
     if (lang === "ur") return "السلام علیکم" + (first ? " " + first : "") + "!";
     if (lang === "ja") return first ? first + "さん、こんにちは！" : "こんにちは！";
-    if (lang === "hi") return "नमस्ते" + (first ? " " + first : "") + "!";
     return "Hi" + (first ? " " + first : "") + "!";
   }
   var rfMode = "link";

@@ -31,11 +31,11 @@
 
   /* ---------- your job pages ---------- */
   var PAGES = [
-    { e: "💼", t: "Jobs page", who: "For people who want the job", p: "/jobs/", d: "The job ad and the 2-minute sign-up: CV upload, writing test, in English, Urdu and Hindi.", s: "Remote job, paid monthly, work from home. Sign up in 2 minutes:" },
+    { e: "💼", t: "Jobs page", who: "For people who want the job", p: "/jobs/", d: "The job post: recruiters and an assistant to apply to the jobs you choose. Easy Apply, screening questions, skill check, recruiter form, in English and Urdu.", s: "Remote job, paid monthly, work from home. Sign up in 2 minutes:" },
     { e: "✍️", t: "Sign-up form (direct)", who: "For someone you're already talking to", p: "/jobs/#apply", d: "Opens straight at the form, so they can apply right away.", s: "Here's the sign-up form for the remote job (2 minutes):" },
     { e: "🧰", t: "Team kit", who: "For people you've hired", p: "/jobs/kit/", d: "Your CVs, cover letters, job boards, an application tracker and the daily report form.", s: "Welcome to the team! Everything you need is here:" },
     { e: "📄", t: "Your CV", who: "For employers", p: "/cv/", d: "Four versions (main, English teacher, actor, business), each with a PDF.", s: "Here's my CV:" },
-    { e: "🤝", t: "Share & refer", who: "For friends and supporters", p: "/share/", d: "Lets people share your CV and pages, refer you, and write you a recommendation.", s: "If you'd like to help me get hired, everything is here:" },
+    { e: "🤝", t: "Share & refer", who: "For friends and supporters", p: "/share/", d: "Lets people share your CV and pages, refer you, and write you a recommendation.", s: "If you can share my CV or refer me, everything is here:" },
     { e: "🔗", t: "All my links", who: "For your TikTok, Instagram and WhatsApp bio", p: "/links/", d: "One page with WhatsApp, call, CV, jobs, every site, your socials, a save-contact button and a QR code.", s: "Everything about me in one place:" },
     { e: "📋", t: "Applicants board", who: "Only you", p: "/admin/#team", d: "Every applicant with stages, CV downloads, private notes, daily reports and CSV export.", own: 1 }
   ];
@@ -53,9 +53,8 @@
 
   /* ---------- find more people ---------- */
   var ADS = {
-    en: "💼 Remote job: Job Application & Marketing Assistant (salaried, work from home)\n\nPaid every month. Work from home in Pakistan, India or anywhere. Apply to jobs for me every day until I'm hired, find partners and clients, and market my websites. Freelancers from LinkedIn, Fiverr and Upwork are welcome.\n\nSign up in 2 minutes: " + SITE + "/jobs/",
-    ur: "💼 گھر بیٹھے ماہانہ تنخواہ والی نوکری\n\nپاکستان، بھارت یا کہیں سے بھی گھر بیٹھے کام کریں۔ نوکری ملنے تک روزانہ میری طرف سے نوکریوں کے لیے اپلائی کریں، پارٹنر اور کلائنٹ ڈھونڈیں، اور میری ویب سائٹس کی مارکیٹنگ کریں۔ لنکڈاِن، فائیور اور اپ ورک کے فری لانسرز بھی خوش آمدید۔\n\n۲ منٹ میں سائن اپ کریں:\n" + SITE + "/jobs/?lang=ur",
-    hi: "💼 घर बैठे महीने की सैलरी वाली नौकरी\n\nपाकिस्तान, भारत या कहीं से भी घर बैठे काम करें। नौकरी मिलने तक रोज़ मेरी ओर से नौकरियों के लिए अप्लाई करें, पार्टनर और क्लाइंट ढूँढें, और मेरी वेबसाइटों की मार्केटिंग करें। LinkedIn, Fiverr और Upwork के फ्रीलांसर भी स्वागत हैं।\n\n2 मिनट में साइन अप करें: " + SITE + "/jobs/?lang=hi"
+    en: "💼 Remote job: Recruiter & Job-Application Assistant (salaried, work from home)\n\nI need people to apply to the jobs I choose, for me. I send you the jobs; you apply with my real CV and a short cover letter, log each one and send me a daily report. Paid every month, flexible hours, from Pakistan or anywhere. Freelancers from LinkedIn, Fiverr and Upwork are welcome.\n\nNo fees, ever. Easy Apply in 2 minutes: " + SITE + "/jobs/",
+    ur: "💼 گھر بیٹھے ماہانہ تنخواہ والی نوکری\n\nمجھے ریکروٹرز اور ایک اسسٹنٹ چاہیے جو میری طرف سے میری چنی ہوئی نوکریوں پر اپلائی کرے۔ میں آپ کو نوکریاں بھیجوں گا، آپ میری اصل سی وی اور مختصر کور لیٹر کے ساتھ اپلائی کریں، ہر درخواست لکھ کر رکھیں اور روزانہ رپورٹ بھیجیں۔ ماہانہ تنخواہ، اپنی مرضی کے اوقات۔ کوئی فیس نہیں۔\n\n۲ منٹ میں اپلائی کریں:\n" + SITE + "/jobs/?lang=ur"
   };
   var lang = "en";
   function adText() { return $("ad").value.trim(); }
