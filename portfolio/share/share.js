@@ -265,7 +265,7 @@
   function vcard() {
     return ["BEGIN:VCARD", "VERSION:3.0", "N:Rahman;Adeel Ahmed;;;", "FN:Adeel Ahmed Rahman", "TITLE:English Teacher · Actor · MBA",
       "TEL;TYPE=CELL:+16134083945", "EMAIL;TYPE=INTERNET:adeelahmedrahman@gmail.com", "URL:" + link(BYK.cv, "vcard"),
-      "X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/adeelahmedrahman",
+      "X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/employer",
       "NOTE:CV: " + link(BYK.cv, "vcard") + (me && me.name ? " · Shared by " + me.name.replace(/[\r\n;]/g, " ") : ""), "END:VCARD"].join("\r\n");
   }
   $("#stVcf").addEventListener("click", function () {
