@@ -357,4 +357,67 @@
     var idle = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
     if (document.readyState === "complete") idle(go, { timeout: 2500 }); else addEventListener("load", function () { idle(go, { timeout: 2500 }); });
   })();
+
+  (function () {   // 💼 "Work for me" in the top bar opens a menu: job openings, apply, team kit, share & refer, Hiring HQ
+    var btns = document.querySelectorAll(".sites a.s-work"); if (!btns.length) return;
+    var me = document.querySelector('script[src*="coach/extras.js"]'); if (!me) return;
+    var root = me.src.replace(/coach\/extras\.js.*$/, "");
+    var ITEMS = [
+      ["💼", "Job openings", "Paid monthly · work from home", "jobs/"],
+      ["✍️", "Apply in 2 minutes", "Sign up, then message me on WhatsApp", "jobs/#apply"],
+      ["🧰", "Team kit", "CVs, job boards and the daily report", "jobs/kit/"],
+      ["🤝", "Share & refer", "Help spread the word", "share/"],
+      ["🔒", "Hiring HQ", "Only for Adeel · passcode", "jobs/hq/", 1]
+    ];
+    var st = document.createElement("style");
+    st.textContent =
+      ".wm{position:fixed;z-index:1001;width:min(320px,calc(100vw - 24px));padding:8px;border-radius:18px;background:rgba(10,14,30,.97);border:1px solid rgba(159,240,207,.45);box-shadow:0 24px 60px -18px rgba(0,0,0,.85),0 0 30px rgba(60,220,160,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:system-ui,sans-serif;text-align:left;animation:wmIn .16s ease-out}" +
+      "@keyframes wmIn{from{opacity:0;transform:translateY(-6px)}}" +
+      ".wm__h{margin:.25rem .7rem .4rem;font:800 .68rem/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9ff0cf}" +
+      ".wm a{display:flex;align-items:center;gap:.7rem;padding:.6rem .7rem;border-radius:12px;color:#f4efe4!important;text-decoration:none!important}" +
+      ".wm a:hover,.wm a:focus-visible{background:rgba(159,240,207,.13);outline:none}" +
+      ".wm a b{display:block;font-size:.93rem;line-height:1.25}.wm a small{display:block;font-size:.75rem;line-height:1.3;color:#b9b4c6}" +
+      ".wm__e{font-size:1.35rem;line-height:1;width:1.7rem;text-align:center;flex:none}.wm__e img{width:1.35rem;height:1.35rem}" +
+      ".wm a.wm--own{margin-top:4px;border-top:1px solid rgba(255,255,255,.1);border-radius:0 0 12px 12px;opacity:.85}" +
+      ".sites a.s-work[aria-expanded=\"true\"]{outline:2px solid #9ff0cf;outline-offset:2px}" +
+      "@media(prefers-reduced-motion:reduce){.wm{animation:none}}";
+    document.head.appendChild(st);
+    var panel = null, owner = null;
+    function place() {
+      if (!panel) return;
+      var r = owner.getBoundingClientRect(), w = panel.offsetWidth;
+      panel.style.left = Math.round(Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12)) + "px";
+      panel.style.top = Math.round(r.bottom + 8) + "px";
+    }
+    function onDoc(e) { if (panel && !panel.contains(e.target) && !owner.contains(e.target)) close(); }
+    function onKey(e) { if (e.key === "Escape") close(true); }
+    function onScroll() { close(); }
+    function close(focus) {
+      if (!panel) return;
+      panel.remove(); panel = null; owner.setAttribute("aria-expanded", "false");
+      document.removeEventListener("click", onDoc, true); document.removeEventListener("keydown", onKey);
+      removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll);
+      if (focus) owner.focus();
+    }
+    function open(b, kb) {
+      owner = b;
+      panel = document.createElement("div"); panel.className = "wm"; panel.id = "wmMenu";
+      panel.setAttribute("role", "navigation"); panel.setAttribute("aria-label", "Work for me");
+      panel.innerHTML = '<p class="wm__h">💼 Work for me</p>' + ITEMS.map(function (it) {
+        return '<a href="' + esc(root + it[3]) + '"' + (it[4] ? ' class="wm--own"' : "") + '><span class="wm__e" aria-hidden="true">' + it[0] + "</span><span><b>" + esc(it[1]) + "</b><small>" + esc(it[2]) + "</small></span></a>";
+      }).join("");
+      document.body.appendChild(panel); place(); b.setAttribute("aria-expanded", "true");
+      document.addEventListener("click", onDoc, true); document.addEventListener("keydown", onKey);
+      setTimeout(function () { addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); }, 250);
+      if (kb) { var f = panel.querySelector("a"); if (f) f.focus(); }
+    }
+    [].forEach.call(btns, function (b) {
+      b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "wmMenu");
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (panel && owner === b) { close(); return; }
+        close(); open(b, e.detail === 0);
+      });
+    });
+  })();
 })();
