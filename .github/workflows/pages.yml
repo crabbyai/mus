@@ -30,6 +30,10 @@ jobs:
         # from the pages being deployed. If it fails, the committed copy ships instead.
         run: python3 scripts/build_ai_kb.py || echo "::warning::AI knowledge base not rebuilt; deploying the committed copy"
 
+      - name: Build llms-full.txt
+        # Full text of the pages open to AI search (teacher, jobs, CV, links, mangoes, German Shepherd).
+        run: python3 scripts/build_llms_full.py || echo "::warning::llms-full.txt not rebuilt; deploying the committed copy"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -47,3 +51,17 @@ jobs:
           # deploy-pages caps timeout at 600000ms; keep error tolerance high
           timeout: 600000
           error_count: 15
+
+      - name: Tell search engines what changed (IndexNow)
+        # Bing, Yandex, Seznam and Naver; Bing also feeds ChatGPT search, Copilot and DuckDuckGo.
+        # Sends only pages from the sitemaps that changed in this push. Never fails the deploy.
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$BEFORE" ]; then
+            git fetch --no-tags --depth=1 origin "$BEFORE" 2>/dev/null || true
+            python3 scripts/indexnow.py "$BEFORE" "$GITHUB_SHA"
+          else
+            python3 scripts/indexnow.py --all
+          fi

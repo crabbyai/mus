@@ -46,6 +46,7 @@ User-agent: PetalBot
 Disallow: /
 Disallow: /data/ai-kb.json
 Allow: /llms.txt
+Allow: /llms-full.txt
 Allow: /realtor/
 Allow: /actor/
 Allow: /teacher/

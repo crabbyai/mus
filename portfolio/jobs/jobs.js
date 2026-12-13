@@ -84,7 +84,7 @@
       "q5.q": "5. ای میل کا کون سا عنوان بہترین ہے؟", "q5.w": "عنوان میں عہدہ اور نام: آجر کے لیے ڈھونڈنا آسان۔",
       "ck.go": "میرے جوابات چیک کریں", "ck.need": "پہلے تمام 5 سوالوں کے جواب دیں۔", "ck.res": "آپ کا اسکور {n}/5 ہے۔", "ck.pass": "پاس", "ck.retry": "دوبارہ کوشش کریں", "ck.added": "آپ کی درخواست میں شامل کر دیا گیا۔",
       "k.more": "مزید نوکریاں", "mj.h": "عدیل کی مزید نوکریاں", "mj.p": "ایک یا کئی کے لیے اپلائی کریں۔ سب کے لیے ایک ہی مختصر درخواست۔", "mj.main": "مرکزی نوکری",
-      "j.meta": "عدیل احمد رحمان · ریموٹ · تنخواہ دار", "j.meta2": "عدیل احمد رحمان · پاکستان", "j.see": "صفحہ دیکھیں",
+      "j.meta": "عدیل احمد رحمان · ریموٹ · تنخواہ دار", "j.meta2": "عدیل احمد رحمان · پاکستان", "j.see": "صفحہ دیکھیں", "j.det": "تفصیل دیکھیں",
       "j1.t": "جاب ایپلیکیشن اسسٹنٹ", "j1.p": "میری چنی ہوئی نوکریوں پر روزانہ میری طرف سے، میری سی وی اور کور لیٹر کے ساتھ اپلائی کریں۔",
       "j2.t": "ریکروٹر (فری لانس یا ایجنسی)", "j2.p": "میری مطلوبہ نوکریوں کے لیے میری سی وی آجروں اور ریکروٹرز تک پہنچائیں، اور میرے انٹرویو طے کریں۔",
       "j3.t": "کاسٹنگ آؤٹ ریچ: کراچی اور لاہور", "j3.p": "میرا ایکٹر پیج اور شو ریل ڈائریکٹرز، پروڈیوسرز اور کاسٹنگ ٹیموں کو بھیجیں، اور آڈیشن طے کریں۔",
@@ -616,6 +616,12 @@
   /* ---------------- start ---------------- */
   $$(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); ga("jobs_lang", { lang: lang }); }); });
   loadDraft();
+  (function () {   /* ?role=… from the single-job pages (/jobs/recruiter/ etc.) picks that job in the form */
+    var v = qs.get("role"), box = v && ROLE[v] && $("input[name=missions][value='" + v + "']", form);
+    if (!box) return;
+    if (!box.checked) { box.checked = true; good($("#missionsPick")); saveDraft(); }
+    ga("jobs_role_link", { role: v });
+  })();
   if (ref && !$("#f-ref").value) $("#f-ref").value = ref;
   if (!$("#f-source").value) { var gs = guessSource(); if (gs) $("#f-source").value = gs; }
   var startLang = (qs.get("lang") || store("jobs_lang") || "").toLowerCase();
