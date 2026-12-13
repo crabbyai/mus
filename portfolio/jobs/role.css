@@ -1,0 +1,37 @@
+/* Single-job pages (/jobs/<role>/) */
+:root{--bg:#0a0d1a;--line:rgba(232,200,126,.22);--line2:rgba(255,255,255,.12);--gold:#e8c87e;--gold2:#f6dfa4;--cream:#f4efe4;--muted:#b0abbe;--wa:#25d366;--li:#0a66c2;--ok:#4ade80}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);background-image:radial-gradient(1100px 600px at 85% -10%,rgba(98,70,190,.32),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(232,200,126,.1),transparent 60%);color:var(--cream);font:400 1rem/1.65 "Manrope",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+a{color:var(--gold)}img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0;color:#fff;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5.4vw,3rem);margin:.6rem 0 .4rem}h2{font-size:clamp(1.4rem,3.4vw,1.8rem);margin-bottom:.6rem}h3{font-size:1.1rem;margin:1rem 0 .4rem;color:var(--gold2)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:8px}
+.top{position:sticky;top:0;z-index:50;background:rgba(10,13,26,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:.6rem;height:60px}.top__home{color:var(--cream);text-decoration:none;font-weight:800}.top__sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.3rem;border-radius:999px;border:1px solid transparent;font:800 1rem/1.1 "Manrope",system-ui,sans-serif;text-decoration:none;cursor:pointer;color:#fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn--sm{min-height:40px;padding:.5rem .95rem;font-size:.88rem}
+.btn--li{background:var(--li);box-shadow:0 12px 30px -12px rgba(10,102,194,.9)}.btn--li:hover{background:#004182}
+.btn--wa{background:var(--wa);color:#04210f}.btn--ghost{background:rgba(255,255,255,.06);border-color:var(--line2);color:var(--cream)}
+section{padding:40px 0}.hero{padding-top:28px}
+.crumbs{font-size:.85rem;color:var(--muted)}.crumbs a{color:var(--muted)}
+.co{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem;font-size:.92rem;color:var(--muted)}.co b{color:#fff}.co img{width:56px;height:56px;border-radius:14px;border:2px solid var(--gold);object-fit:cover}
+.lead{color:var(--muted);font-size:1.08rem;max-width:68ch;margin:.6rem 0 0}
+.ins{list-style:none;padding:0;margin:1rem 0;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-weight:700;font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.4rem 0 1.2rem}.tags span{padding:.25rem .7rem;border-radius:999px;border:1px solid var(--line);background:rgba(232,200,126,.08);font-size:.82rem;font-weight:700;color:var(--gold2)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:rgba(255,255,255,.045);border:1px solid var(--line2);border-radius:22px;padding:1.3rem 1.4rem}
+.card p{color:#d8d3e2}
+.list{margin:0;padding-left:1.2rem}.list li{margin:.35rem 0}.list.ok{list-style:none;padding:0}.list.ok li::before{content:"✓ ";color:var(--ok);font-weight:900}
+.steps{margin:0 0 1rem;padding-left:1.2rem}.steps li{margin:.4rem 0}
+.warn{background:rgba(255,138,138,.08);border:1px solid rgba(255,138,138,.3);border-radius:14px;padding:.7rem .9rem;font-size:.92rem}
+.more{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.more a{display:flex;flex-direction:column;gap:.15rem;padding:1rem 1.1rem;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-decoration:none;color:var(--cream);height:100%}
+.more a:hover{border-color:var(--gold)}.more span{font-size:1.6rem}.more small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:.5rem;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,13,26,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.mbar .btn--li{flex:1}
+@media(min-width:900px){.mbar{display:none}body{padding-bottom:0}}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}

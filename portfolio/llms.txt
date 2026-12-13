@@ -3,9 +3,11 @@
 > One domain, several sites: Adeel Ahmed Rahman's dhikr and dua coaching (home page),
 > his real estate practice in Islamabad and Lahore, his acting portfolio, English lessons
 > for Japanese students, Multani mango export boxes, an iPhone giveaway, and the page of
-> his father, the economist Dr. Saleem Rahman, a remote job opening, and a German Shepherd
-> stud search. Contact for every site: WhatsApp
+> his father, the economist Dr. Saleem Rahman, remote job openings (recruiters and a
+> job-application assistant), and a German Shepherd stud search. Contact for every site: WhatsApp
 > +1 613 408 3945. Every page has an "Ask AI" assistant that answers from the site itself.
+
+Full text of the pages open to AI search (teacher, jobs, CV, links, mangoes, German Shepherd): https://crabbyai.github.io/mus/llms-full.txt
 
 ## Coaching — https://crabbyai.github.io/mus/
 
@@ -81,13 +83,25 @@ Languages: English, Urdu
 
 ## English lessons for Japanese students — https://crabbyai.github.io/mus/teacher/
 
-> Adeel Rahman: Canadian-born English teacher with an English degree from the University
-> of Waterloo, specializing in teaching English to Japanese students and welcoming
-> students of every background. Eiken, TOEIC, TOEFL, IELTS, conversation, business
-> English and pronunciation. Lessons online (Zoom, Google Meet or WhatsApp video) at
-> times that suit Japan time, with a free trial lesson.
+> Adeel Rahman (アディール・ラーマン): Canadian-born native English speaker with an English
+> degree (BA) from the University of Waterloo, specializing in teaching English online to
+> Japanese students, and welcoming students of every background (he has also taught
+> learners from Egypt, Saudi Arabia, the UAE, Syria, Lebanon and Iraq). Courses: English
+> conversation (英会話), Eiken (英検, grades 5 to 1, including the interview test 二次試験),
+> TOEIC L&R and S&W, TOEFL iBT, IELTS, university entrance exams (共通テスト and 二次試験),
+> business English, pronunciation (L/R, TH, V/B), kids' English and English for moving
+> abroad. Lessons are online by Zoom, Google Meet or WhatsApp video at times that suit
+> Japan Standard Time (mornings, lunch, evenings, weekends). The first trial lesson is
+> free; he replies with prices on WhatsApp. Plans: free trial, weekly 1-to-1 lessons,
+> exam courses, and training or teaching positions for schools and companies in Japan.
 
-- Lessons, levels and FAQ: https://crabbyai.github.io/mus/teacher/
+- English page: https://crabbyai.github.io/mus/teacher/
+- Japanese page (日本語): https://crabbyai.github.io/mus/teacher/ja/
+- Free English level test (15 questions; estimates CEFR level with the matching Eiken grade and TOEIC score): https://crabbyai.github.io/mus/teacher/#test
+- L/R pronunciation trainer (listen-and-choose minimal pairs: L/R, TH/S, V/B, F/H, SH/S; speak-and-check on Chrome): https://crabbyai.github.io/mus/teacher/#sounds
+- 42 wasei-eigo (和製英語) words with the natural English (マンション = apartment, コンセント = outlet, クレーム = complaint…): https://crabbyai.github.io/mus/teacher/#wasei
+- Book a free trial lesson: https://crabbyai.github.io/mus/teacher/#contact (or WhatsApp +1 613 408 3945)
+- Teaching CV (PDF): https://crabbyai.github.io/mus/cv/?for=teacher
 
 ## Multani mangoes — https://crabbyai.github.io/mus/mangoes/
 
@@ -122,6 +136,15 @@ Languages: English, Urdu
 > roles (casting outreach in Karachi and Lahore, Multani mango farmer outreach, coaching
 > client outreach, social media marketing) and a form for recruiters and employers to send
 > him a job. English and Urdu. WhatsApp +1 613 408 3945 or LinkedIn (linkedin.com/in/employer).
+
+Each job also has its own page:
+
+- Job-Application Assistant (apply to the jobs he chooses, with his CV): https://crabbyai.github.io/mus/jobs/job-application-assistant/
+- Recruiter, freelance or agency (put his CV forward, set up interviews): https://crabbyai.github.io/mus/jobs/recruiter/
+- Social Media Marketing Assistant: https://crabbyai.github.io/mus/jobs/social-media-assistant/
+- Casting Outreach Assistant, Karachi & Lahore: https://crabbyai.github.io/mus/jobs/casting-outreach/
+- Mango Farmer Outreach Assistant, Multan: https://crabbyai.github.io/mus/jobs/mango-outreach/
+- Coaching Client Outreach Assistant, US/UK/Canada: https://crabbyai.github.io/mus/jobs/coaching-outreach/
 
 ## German Shepherd stud wanted · breeding farm coming soon — https://crabbyai.github.io/mus/german-shepherd/
 
