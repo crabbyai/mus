@@ -138,11 +138,6 @@ em{font-family:var(--serif);font-style:italic;color:var(--gold-bright)}
 @media(min-width:600px){.hero picture{aspect-ratio:16/11}.offer .hero img{object-position:50% 72%}}
 @keyframes breathe{to{transform:scale(1.1)}}
 .hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,30,0) 72%,var(--ink-2) 100%)}
-/* whole photo, never cropped: natural shape on phones; on wider screens it fits the height, with a soft blurred fill at the sides */
-.hero picture.hero__full{aspect-ratio:auto;max-height:none;background:#0a0f1e}
-.hero picture.hero__full img{display:block;height:auto;object-fit:contain;transform:none;animation:none}
-.hero picture.hero__full::after{z-index:2;background:linear-gradient(180deg,rgba(10,15,30,0) 95%,var(--ink-2) 100%)}
-@media(min-width:600px){.hero picture.hero__full{height:min(82vh,880px)}.hero picture.hero__full::before{content:"";position:absolute;inset:-30px;background:url(coach/assets/mirror-1-bg.jpg) center/cover;filter:blur(28px) brightness(.5)}.hero picture.hero__full img{position:relative;z-index:1;width:auto;max-width:100%;height:100%;margin:0 auto}}
 /* caption sits under the photo so it never covers the face */
 .hero__cap{position:relative;z-index:1;padding:1.3rem 1.4rem 0}
 @media(min-width:600px){.hero__cap{padding:1.6rem 2.4rem 0}}
@@ -1484,7 +1479,7 @@ html{scroll-padding-top:70px}
   <!-- ===== OFFER ===== -->
   <article class="offer" id="start">
     <div class="hero">
-      <picture class="hero__full"><source srcset="coach/assets/mirror-1.webp" type="image/webp"><img src="coach/assets/mirror-1.jpg" alt="Adeel Ahmed Rahman" width="1200" height="1600" fetchpriority="high"></picture>
+      <picture><source srcset="coach/assets/lobby-2.webp" type="image/webp"><img src="coach/assets/lobby-2.jpg" alt="Adeel Ahmed Rahman" fetchpriority="high"></picture>
       <div class="hero__cap">
         <div class="hero-orn"><svg aria-hidden="true"><use href="#crescent"/></svg><span lang="ar">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّهِ</span></div>
         <span class="tag up" data-i18n="hero.tag">622 · Start Now · Adeel Ahmed Rahman</span>
