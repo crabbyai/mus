@@ -39,7 +39,7 @@ Recruiters with a job for me: <https://crabbyai.github.io/mus/jobs/#recruiters> 
 |---|---|
 | [Coach](https://crabbyai.github.io/mus/) | Dhikr and dua coaching, free course, forum and Qur'an & hadith library |
 | [Actor](https://crabbyai.github.io/mus/actor/) | Canadian-born actor for Pakistani dramas, film and ads in Karachi and Lahore |
-| [Real estate](https://crabbyai.github.io/mus/realtor/) | Homes in Islamabad and Lahore, with price-per-marla tools, payment plans and transfer costs |
+| [Real estate](https://crabbyai.github.io/mus/realtor/) | Homes in Islamabad and Lahore, with price-per-marla tools, a [marla / kanal / sq ft converter](https://crabbyai.github.io/mus/marla-calculator.html), payment plans and transfer costs |
 | [Multani mangoes](https://crabbyai.github.io/mus/mangoes/) | Chaunsa, Anwar Ratol and Sindhri mangoes from Multan, pre-order for summer 2027 |
 | [German Shepherds](https://crabbyai.github.io/mus/german-shepherd/) | Stud search and farm plan, with a [breeding calculator](https://crabbyai.github.io/mus/german-shepherd/calculator/) |
 | [Dr. Saleem Rahman](https://crabbyai.github.io/mus/saleem/) | Economist, Ottawa (PhD, McMaster) |
