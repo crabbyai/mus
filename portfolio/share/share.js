@@ -281,11 +281,13 @@
     if (!imgCache[src]) imgCache[src] = new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; });
     return imgCache[src];
   }
-  var fontsP;
-  function fonts() {
+  var fontsP, urP;
+  function fonts(ur) {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    if (!fontsP) fontsP = Promise.all(['600 80px "Playfair Display"', '800 40px "Manrope"', '600 40px "Manrope"', '400 40px "Noto Nastaliq Urdu"'].map(function (f) { return document.fonts.load(f, "اAa").catch(function () {}); }));
-    return fontsP;
+    if (!fontsP) fontsP = Promise.all(['600 80px "Playfair Display"', '800 40px "Manrope"', '600 40px "Manrope"'].map(function (f) { return document.fonts.load(f, "Aa").catch(function () {}); }));
+    /* The Urdu font is big (≈230K), so it is fetched only when an Urdu picture is drawn. */
+    if (ur && !urP) urP = document.fonts.load('400 40px "Noto Nastaliq Urdu"', "ا").catch(function () {});
+    return ur ? Promise.all([fontsP, urP]) : fontsP;
   }
   function wrap(x, text, maxW) {
     var out = [];
@@ -321,7 +323,7 @@
   function draw() {
     var my = ++drawing;
     var p = cur(), f = st.fmt, W = FMT[f][0], H = FMT[f][1], cv = $("#mkCv");
-    return Promise.all([P.loadQR(), fonts(), loadImg(ROOT + "assets/share/" + p.img)]).then(function (r) {
+    return Promise.all([P.loadQR(), fonts(st.lang === "ur"), loadImg(ROOT + "assets/share/" + p.img)]).then(function (r) {
       if (my !== drawing) return;
       var img = r[2], light = f === "flyer", u = link(p, f === "flyer" ? "flyer" : "status"), lang = st.lang, rtl = lang === "ur";
       cv.width = W; cv.height = H;
