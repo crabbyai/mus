@@ -91,6 +91,7 @@ Free level test · 無料レベルチェック
 ### What's your English level? Find out in 3 minutes
 15 quick grammar questions, from beginner to advanced. You'll get your CEFR level with the matching Eiken grade and TOEIC score, and you can send it with your booking. 英検・TOEICの目安もわかります。
 ✅ Free · ⏱️ About 3 minutes · 🔒 Nothing is sent until you book
+📊 Full 30-question test with reading and listening (in Japanese) →
 🎙️ Taking the Eiken speaking test? Practise grades 3 to 1 with an examiner voice, timers and recording: free Eiken interview practice (Japanese).
 Pronunciation trainer · 発音トレーニング
 ### Can you hear the difference between L and R?
@@ -384,7 +385,7 @@ WhatsApp has opened with your message. If it didn't, tap below. I'll reply to ar
 💬 Open WhatsApp🔊 Practise L/R while you wait
 Or email adeel.rahman@uwaterloo.ca · WhatsApp +1 613 408 3945
 Adeel Rahman · English teacher for Japanese students · BA English, University of Waterloo
-🇯🇵 日本語ページ📄 Teaching CV (PDF)📝 Level test🔊 L/R trainer📖 和製英語🎙️ Eiken interview practice📖 109 和製英語 + quiz👄 Pronunciation: 8 sounds🔗 All my links📣 Share & refer
+🇯🇵 日本語ページ📄 Teaching CV (PDF)📝 Level test🔊 L/R trainer📖 和製英語🎙️ Eiken interview practice📖 109 和製英語 + quiz👄 Pronunciation: 8 sounds📊 30-question level test🔗 All my links📣 Share & refer
 School names on this page are listed for information only. Adeel Rahman has not taught at these schools and is not affiliated with them.
 
 ---
@@ -471,6 +472,7 @@ I like dog → I like dogs。数えることと複数形が自然にできるよ
 ### あなたの英語レベルは？ 3分でチェック
 初級から上級まで15問の文法問題。CEFRレベルと、英検の級・TOEICスコアの目安がわかります。結果はそのまま予約フォームに追加されます。
 ✅ 無料 · ⏱️ 約3分 · 🔒 予約するまで何も送信されません
+📊 30問の詳しい診断（読解・リスニングつき）→
 🎙️ 英検の二次試験（面接）を受ける方へ：3級〜1級の面接練習ツール（無料） で、面接官の音声・タイマー・録音つきで本番どおりに練習できます。
 発音トレーニング · Pronunciation
 ### LとRの違い、聞き分けられますか？
@@ -653,7 +655,7 @@ WhatsAppが開きました。開かない場合は下のボタンを押してく
 💬 WhatsAppを開く🔊 待つ間にLとRを練習
 メール adeel.rahman@uwaterloo.ca · WhatsApp +1 613 408 3945
 アディール・ラーマン（Adeel Rahman） · 日本人のための英語講師 · ウォータールー大学 英文学士
-🇨🇦 English page📄 講師用履歴書（PDF）📝 レベルチェック🔊 発音トレーニング📖 和製英語🎙️ 英検 面接練習📖 和製英語 109語👄 発音練習🔗 リンク一覧
+🇨🇦 English page📄 講師用履歴書（PDF）📝 レベルチェック🔊 発音トレーニング📖 和製英語🎙️ 英検 面接練習📖 和製英語 109語👄 発音練習📊 英語レベル診断🔗 リンク一覧
 
 ---
 
@@ -774,7 +776,7 @@ Point（立場）→ Reason（理由）→ Example（例）→ Point（まとめ
 入室のあいさつからカードの受け渡し、質問への答え方、退室まで。あなたの級と苦手に合わせた模擬面接で、改善点を具体的にお伝えします。
 📚 無料体験を予約💬 WhatsAppで相談📝 無料レベルチェック
 アディール・ラーマン（Adeel Rahman） · 日本人のための英語講師 · ウォータールー大学 英文学士
-🇯🇵 英語レッスン（日本語）🇨🇦 English page📝 レベルチェック👄 発音練習📖 和製英語 109語📣 シェア🔗 リンク一覧
+🇯🇵 英語レッスン（日本語）🇨🇦 English page📊 英語レベル診断👄 発音練習📖 和製英語 109語📣 シェア🔗 リンク一覧
 英検®は公益財団法人 日本英語検定協会の登録商標です。このページは同協会とは関係がなく、承認・推奨を受けたものではありません。
 
 ---
@@ -1141,9 +1143,9 @@ on doctor's orders のように言います。
 オンライン英会話 · ネイティブ講師
 ### 「通じる英語」を、レッスンで自分のものに
 和製英語、L と R の発音、英検の面接まで。日本人の学習者がつまずきやすいところを、カナダ人ネイティブ講師がマンツーマンでサポートします。最初のレッスンは無料です。
-📚 無料体験を予約📝 無料レベルチェック👄 発音練習（8つの音）🎙️ 英検 面接練習
+📚 無料体験を予約📊 英語レベル診断（30問）👄 発音練習（8つの音）🎙️ 英検 面接練習
 アディール・ラーマン（Adeel Rahman） · 日本人のための英語講師 · ウォータールー大学 英文学士
-🇯🇵 英語レッスン（日本語）🇨🇦 English page🎙️ 英検 面接練習👄 発音練習📝 レベルチェック🔗 リンク一覧
+🇯🇵 英語レッスン（日本語）🇨🇦 English page🎙️ 英検 面接練習👄 発音練習📊 レベル診断📝 レベルチェック🔗 リンク一覧
 
 ---
 
@@ -1268,9 +1270,66 @@ V
 オンライン英会話 · ネイティブ講師
 ### あなたの発音を、ネイティブ講師が直接チェック
 音声だけでは気づきにくいクセも、レッスンなら一緒に直せます。L と R、TH、カタカナのリズムまで、日本人がつまずきやすいところをマンツーマンでサポートします。最初のレッスンは無料です。
-📚 無料体験を予約📝 無料レベルチェック📖 和製英語 一覧🎙️ 英検 面接練習
+📚 無料体験を予約📊 英語レベル診断（30問）📖 和製英語 一覧🎙️ 英検 面接練習
 アディール・ラーマン（Adeel Rahman） · 日本人のための英語講師 · ウォータールー大学 英文学士
-🇯🇵 英語レッスン（日本語）🇨🇦 English page📖 和製英語🎙️ 英検 面接練習📝 レベルチェック🔗 リンク一覧
+🇯🇵 英語レッスン（日本語）🇨🇦 English page📖 和製英語🎙️ 英検 面接練習📊 英語レベル診断🔗 リンク一覧
+
+---
+
+# 英語レベル診断テスト（無料）｜30問で CEFR・英検・TOEIC の目安がわかる
+
+Source: https://crabbyai.github.io/mus/teacher/ja/level/
+
+無料 · 登録不要 · 約10分
+## 英語レベル診断テスト 30問で、今のレベルがわかる
+Free English level test: CEFR, Eiken and TOEIC guide.
+文法・語彙・読解・リスニングの全30問に答えると、CEFR レベルと、英検の級・TOEIC スコアの目安がわかります。スキル別の結果と、全問の解説つき。カナダ人ネイティブ講師アディール・ラーマンが作成しました。
+📝 テストを始める📊 レベル対応表
+レベル診断 · Level test
+### 英語レベル診断テスト（全30問）
+問題はやさしい順に並んでいます。わからない問題は、当てずっぽうではなく「わからない」を選ぶと、より正確な結果になります。
+- 📝 全30問
+- ⏱️ 約10分
+- 🎧 リスニングあり
+- 🔒 結果はこの端末だけに保存
+⚠️ この端末では英語の音声が使えないため、リスニング問題を除いた 25 問で診断します。
+テストの内容
+### 3つのパートで、4つの力をチェック
+CEFR の A1（入門）から C1（上級）まで、各レベルの問題が同じ数ずつ入っています。
+#### Part 1 文法・語彙（20問）
+空欄に入る語句を選びます。時制、受け身、仮定法、関係代名詞、よく使う動詞の組み合わせなど。
+#### Part 2 読解（5問）
+短い英文（メール・お知らせ・説明文など）を読んで、内容に合う答えを選びます。
+#### Part 3 リスニング（5問）
+英語の音声を聞いて答えます。音声は 1 問につき 3 回まで再生できます。
+レベルの目安
+### CEFR・英検・TOEIC の対応表
+診断結果は、この表にそって表示されます。
+| CEFR | 英検 | TOEIC L&R（目安） | できること
+| A1 | 5級 – 4級 | 120 – 220 | 自己紹介、簡単な日常フレーズ
+| A2 | 3級 – 準2級 | 225 – 545 | 買い物、道案内、短く簡単な会話
+| B1 | 2級 | 550 – 780 | 旅行、仕事の基本、意見を簡単に説明
+| B2 | 準1級 | 785 – 940 | 会議、ニュース、留学、自然なディスカッション
+| C1 | 1級 | 945 – 990 | 仕事や学術の場で英語を楽に使える
+レッスン計画のためのおおよその比較で、公式な換算ではありません。
+よくある質問
+### 英語レベル診断についてよくある質問
+#### このテストの結果は公式なものですか？
+いいえ。英検・TOEIC・CEFR の公式な判定ではなく、レッスン計画のためのおおよその目安です。正式なスコアや級が必要な場合は、各試験を受験してください。
+#### どのくらい時間がかかりますか？
+全30問で、10分ほどです。リスニング問題があるので、音が出る環境で受けてください。
+#### 英検や TOEIC との対応はどう決めていますか？
+結果は CEFR（A1〜C1）で出し、ページ内の対応表にそって英検の級と TOEIC L&R スコアの目安を表示しています。試験によって測る力が違うため、あくまで目安です。
+#### 「わからない」を選ぶとどうなりますか？
+不正解として数えます。当てずっぽうで答えるより、わからない問題は「わからない」を選んだほうが、実際のレベルに近い結果になります。
+#### 結果はどこかに送信されますか？
+いいえ。結果はこの端末の中だけで計算・保存されます。結果のボタンから無料体験を申し込むと、レベルが予約フォームに入り、送信したときに講師に伝わります。
+オンライン英会話 · ネイティブ講師
+### レベルがわかったら、次の一歩はレッスンで
+診断結果をもとに、あなたのレベルと目標（英会話・英検・TOEIC・留学・仕事）に合わせたレッスンを、カナダ人ネイティブ講師がマンツーマンで組み立てます。最初のレッスンは無料です。
+📚 無料体験を予約👄 発音練習📖 和製英語 一覧🎙️ 英検 面接練習
+アディール・ラーマン（Adeel Rahman） · 日本人のための英語講師 · ウォータールー大学 英文学士
+🇯🇵 英語レッスン（日本語）🇨🇦 English page👄 発音練習📖 和製英語🎙️ 英検 面接練習🔗 リンク一覧
 
 ---
 
