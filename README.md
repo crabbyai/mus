@@ -19,6 +19,7 @@ I need recruiters and an assistant to apply to the jobs I choose, for me. Work f
 | Job | Page |
 |---|---|
 | All jobs + Easy Apply | <https://crabbyai.github.io/mus/jobs/> |
+| اردو: گھر بیٹھے نوکری (Urdu) | <https://crabbyai.github.io/mus/jobs/ur/> |
 | Job-Application Assistant | <https://crabbyai.github.io/mus/jobs/job-application-assistant/> |
 | Recruiter (freelance or agency) | <https://crabbyai.github.io/mus/jobs/recruiter/> |
 | Social Media Marketing Assistant | <https://crabbyai.github.io/mus/jobs/social-media-assistant/> |

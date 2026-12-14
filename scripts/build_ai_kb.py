@@ -45,6 +45,7 @@ PAGES = [
     ("saleem", "saleem/index.html", "/saleem/"),
     ("giveaway", "giveaway/index.html", "/giveaway/"),
     ("jobs", "jobs/index.html", "/jobs/"),
+    ("jobs", "jobs/ur/index.html", "/jobs/ur/"),
     ("jobs", "jobs/job-application-assistant/index.html", "/jobs/job-application-assistant/"),
     ("jobs", "jobs/recruiter/index.html", "/jobs/recruiter/"),
     ("jobs", "jobs/social-media-assistant/index.html", "/jobs/social-media-assistant/"),

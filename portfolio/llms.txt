@@ -140,6 +140,7 @@ Languages: English, Urdu
 
 Each job also has its own page:
 
+- Urdu page (اردو): the same remote, salaried jobs explained in Urdu, for applicants in Pakistan: https://crabbyai.github.io/mus/jobs/ur/
 - Job-Application Assistant (apply to the jobs he chooses, with his CV): https://crabbyai.github.io/mus/jobs/job-application-assistant/
 - Recruiter, freelance or agency (put his CV forward, set up interviews): https://crabbyai.github.io/mus/jobs/recruiter/
 - Social Media Marketing Assistant: https://crabbyai.github.io/mus/jobs/social-media-assistant/
