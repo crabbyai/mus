@@ -28,6 +28,8 @@
       k: "instalment installment payment plan down payment quarterly possession bahria dha schedule" },
     { t: "What it costs to transfer", s: "Taxes, stamp duty & fees", u: "transfer-costs.html",
       k: "tax transfer cost stamp duty cvt registration 236k 236c filer non-filer capital gains commission fbr" },
+    { t: "Marla calculator", s: "Marla, kanal, sq ft & acres", u: "marla-calculator.html",
+      k: "marla kanal square feet sq ft sqft yard metre meter acre convert converter size area plot 225 272" },
     { t: "All tools", s: "Every calculator in one place", u: "tools.html",
       k: "tools calculators utilities" },
 

@@ -65,6 +65,7 @@ Languages: English, Urdu
 - Calculators: https://crabbyai.github.io/mus/realtor/#tools
 - Book a consultation: https://crabbyai.github.io/mus/realtor/#book
 - Plot sizes compared to scale (Marla, Kanal): https://crabbyai.github.io/mus/size.html
+- Marla, kanal and square feet converter (225, 250 or 272.25 sq ft per marla): https://crabbyai.github.io/mus/marla-calculator.html
 - Transfer cost calculator: https://crabbyai.github.io/mus/transfer-costs.html
 - Instalment planner: https://crabbyai.github.io/mus/payment-plan.html
 - Sun study and plot orientation: https://crabbyai.github.io/mus/sun-study.html

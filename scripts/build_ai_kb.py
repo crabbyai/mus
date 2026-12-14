@@ -37,6 +37,7 @@ PAGES = [
     ("realtor", "sun-study.html", "/sun-study.html"),
     ("realtor", "payment-plan.html", "/payment-plan.html"),
     ("realtor", "transfer-costs.html", "/transfer-costs.html"),
+    ("realtor", "marla-calculator.html", "/marla-calculator.html"),
     ("actor", "actor/index.html", "/actor/"),
     ("teacher", "teacher/index.html", "/teacher/"),
     ("teacher", "teacher/ja/index.html", "/teacher/ja/"),
