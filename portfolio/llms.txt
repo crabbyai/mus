@@ -106,6 +106,7 @@ Languages: English, Urdu
 - Free English level test (15 questions; estimates CEFR level with the matching Eiken grade and TOEIC score): https://crabbyai.github.io/mus/teacher/#test
 - L/R pronunciation trainer (listen-and-choose minimal pairs: L/R, TH/S, V/B, F/H, SH/S; speak-and-check on Chrome): https://crabbyai.github.io/mus/teacher/#sounds
 - 42 wasei-eigo (和製英語) words with the natural English (マンション = apartment, コンセント = outlet, クレーム = complaint…): https://crabbyai.github.io/mus/teacher/#wasei
+- Free IELTS Speaking practice test, in English: a timed mock test of Parts 1, 2 and 3 with an examiner voice, one-minute preparation and two-minute talk timers, optional recording, 8 original cue cards with Part 3 questions, 8 Part 1 topics, a sample Part 2 answer with notes, useful phrases, tips and a self-check on the four speaking criteria (not a band score; original questions, not real test questions): https://crabbyai.github.io/mus/teacher/ielts/
 - Book a free trial lesson: https://crabbyai.github.io/mus/teacher/#contact (or WhatsApp +1 613 408 3945)
 - Teaching CV (PDF): https://crabbyai.github.io/mus/cv/?for=teacher
 
