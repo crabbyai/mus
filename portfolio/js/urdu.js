@@ -64,7 +64,7 @@
   function load() {
     if (DICT) return Promise.resolve(DICT);
     if (loading) return loading;
-    loading = fetch("data/ur.json?v=2", { cache: "force-cache" })
+    loading = fetch("data/ur.json?v=3", { cache: "force-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { DICT = j; return j; })
       .catch(function () { loading = null; return null; });
