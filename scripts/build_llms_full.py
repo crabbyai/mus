@@ -11,7 +11,7 @@ import html.parser, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "portfolio")
 BASE = "https://crabbyai.github.io/mus/"
 PAGES = [
-    "teacher/index.html", "teacher/ja/index.html", "teacher/ja/eiken/index.html", "teacher/ja/wasei/index.html", "teacher/ja/hatsuon/index.html", "teacher/ja/level/index.html",
+    "teacher/index.html", "teacher/ja/index.html", "teacher/ja/eiken/index.html", "teacher/ja/wasei/index.html", "teacher/ja/hatsuon/index.html", "teacher/ja/level/index.html", "teacher/ja/email/index.html",
     "jobs/index.html", "jobs/job-application-assistant/index.html", "jobs/recruiter/index.html",
     "jobs/social-media-assistant/index.html", "jobs/casting-outreach/index.html",
     "jobs/mango-outreach/index.html", "jobs/coaching-outreach/index.html", "jobs/safe/index.html",
