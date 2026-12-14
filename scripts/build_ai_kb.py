@@ -40,6 +40,7 @@ PAGES = [
     ("actor", "actor/index.html", "/actor/"),
     ("teacher", "teacher/index.html", "/teacher/"),
     ("teacher", "teacher/ja/index.html", "/teacher/ja/"),
+    ("teacher", "teacher/ja/eiken/index.html", "/teacher/ja/eiken/"),
     ("mangoes", "mangoes/index.html", "/mangoes/"),
     ("saleem", "saleem/index.html", "/saleem/"),
     ("giveaway", "giveaway/index.html", "/giveaway/"),
