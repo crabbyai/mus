@@ -248,6 +248,14 @@
     var g = a.getAttribute("data-goal"), gs = $("#b-goal"); if (g && gs) gs.value = g;
     ga("teacher_plan_pick", { plan: a.getAttribute("data-plan") });
   });
+  /* links from other pages (e.g. the Eiken practice page) can preselect: ?plan=Exam%20course&goal=Eiken%20%2F%20英検 */
+  try {
+    var qp = new URLSearchParams(location.search);
+    [["plan", "#b-plan"], ["goal", "#b-goal"]].forEach(function (x) {
+      var v = qp.get(x[0]), el = $(x[1]); if (!v || !el) return;
+      for (var i = 0; i < el.options.length; i++) if ((el.options[i].value || el.options[i].text) === v) { el.selectedIndex = i; break; }
+    });
+  } catch (e) {}
 
   /* ---------- 7. booking form ---------- */
   var f = $("#tform");

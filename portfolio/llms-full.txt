@@ -35,7 +35,7 @@ From a child's first ABCs to a board-room presentation, each lesson is built aro
 Natural everyday English: small talk, opinions, travel, phone calls and the reactions that keep a conversation moving.
 Book conversation →
 #### 英検 · Eiken
-Grades 5 to 1, including the interview test (二次試験): reading, writing, listening and speaking practice with real past-paper style tasks.
+Grades 5 to 1, including the interview test (二次試験): reading, writing, listening and speaking practice with real past-paper style tasks. Try the free Eiken interview practice tool (in Japanese).
 Book Eiken prep →
 #### TOEIC L&R / S&W
 Score-focused strategy for the Listening & Reading test, plus Speaking & Writing for promotion and job applications.
@@ -91,6 +91,7 @@ Free level test · 無料レベルチェック
 ### What's your English level? Find out in 3 minutes
 15 quick grammar questions, from beginner to advanced. You'll get your CEFR level with the matching Eiken grade and TOEIC score, and you can send it with your booking. 英検・TOEICの目安もわかります。
 ✅ Free · ⏱️ About 3 minutes · 🔒 Nothing is sent until you book
+🎙️ Taking the Eiken speaking test? Practise grades 3 to 1 with an examiner voice, timers and recording: free Eiken interview practice (Japanese).
 Pronunciation trainer · 発音トレーニング
 ### Can you hear the difference between L and R?
 Press play, listen, and pick the word you heard. Practise the sounds Japanese speakers find hardest: L/R, TH/S, V/B, F/H and SH/S. On Chrome you can also say the word and get instant feedback.
@@ -381,7 +382,7 @@ WhatsApp has opened with your message. If it didn't, tap below. I'll reply to ar
 💬 Open WhatsApp🔊 Practise L/R while you wait
 Or email adeel.rahman@uwaterloo.ca · WhatsApp +1 613 408 3945
 Adeel Rahman · English teacher for Japanese students · BA English, University of Waterloo
-🇯🇵 日本語ページ📄 Teaching CV (PDF)📝 Level test🔊 L/R trainer📖 和製英語🔗 All my links📣 Share & refer
+🇯🇵 日本語ページ📄 Teaching CV (PDF)📝 Level test🔊 L/R trainer📖 和製英語🎙️ Eiken interview practice🔗 All my links📣 Share & refer
 School names on this page are listed for information only. Adeel Rahman has not taught at these schools and is not affiliated with them.
 
 ---
@@ -412,7 +413,7 @@ BA英文学・ウォータールー大学
 雑談、意見を言う、旅行、電話、そして会話を続けるための「あいづち」まで。自然な日常英語を身につけます。
 英会話を予約 →
 #### 英検（5級〜1級）
-二次試験（面接）を含む全級に対応。過去問形式の課題で、リーディング・ライティング・リスニング・スピーキングを練習します。
+二次試験（面接）を含む全級に対応。過去問形式の課題で、リーディング・ライティング・リスニング・スピーキングを練習します。無料の面接練習ツールもどうぞ。
 英検対策を予約 →
 #### TOEIC L&R / S&W
 スコアアップのための戦略。昇進や転職に必要なスピーキング・ライティングにも対応します。
@@ -468,6 +469,7 @@ I like dog → I like dogs。数えることと複数形が自然にできるよ
 ### あなたの英語レベルは？ 3分でチェック
 初級から上級まで15問の文法問題。CEFRレベルと、英検の級・TOEICスコアの目安がわかります。結果はそのまま予約フォームに追加されます。
 ✅ 無料 · ⏱️ 約3分 · 🔒 予約するまで何も送信されません
+🎙️ 英検の二次試験（面接）を受ける方へ：3級〜1級の面接練習ツール（無料） で、面接官の音声・タイマー・録音つきで本番どおりに練習できます。
 発音トレーニング · Pronunciation
 ### LとRの違い、聞き分けられますか？
 「音声を聞く」を押して、聞こえた単語を選んでください。日本人が苦手な L/R、TH/S、V/B、F/H、SH/S を練習できます。Chromeでは単語を声に出して言うと、正しく発音できたかチェックできます。
@@ -647,7 +649,129 @@ WhatsAppが開きました。開かない場合は下のボタンを押してく
 💬 WhatsAppを開く🔊 待つ間にLとRを練習
 メール adeel.rahman@uwaterloo.ca · WhatsApp +1 613 408 3945
 アディール・ラーマン（Adeel Rahman） · 日本人のための英語講師 · ウォータールー大学 英文学士
-🇨🇦 English page📄 講師用履歴書（PDF）📝 レベルチェック🔊 発音トレーニング📖 和製英語🔗 リンク一覧
+🇨🇦 English page📄 講師用履歴書（PDF）📝 レベルチェック🔊 発音トレーニング📖 和製英語🎙️ 英検 面接練習🔗 リンク一覧
+
+---
+
+# 英検 二次試験（面接）練習｜3級〜1級 無料の模擬面接・音読・録音｜アディール・ラーマン
+
+Source: https://crabbyai.github.io/mus/teacher/ja/eiken/
+
+無料 · 英検 二次試験 · 3級〜1級
+## 英検の面接を、 声に出して練習しよう
+Eiken speaking test practice, out loud.
+問題カードを見て、面接官の英語の質問を聞き、タイマーに合わせて答え、自分の声を録音して聞き返す。本番と同じ流れで、何度でも無料で練習できます。問題はすべて、カナダ人ネイティブ講師アディール・ラーマンが作ったオリジナルです。
+🎙️ 練習を始める🚪 入室〜退室の英語
+53級〜1級
+10オリジナルカード
+🔊面接官の音声
+🔒録音は端末の中だけ
+⚠️ このページの問題はすべてオリジナルで、実際の英検の問題ではありません。形式・時間は目安です。英検の形式は年度によって変わることがあるので、受験前に必ず英検の公式サイトで最新の情報を確認してください。
+面接の流れ · How it goes
+### 入室から退室まで、5つのステップ
+どの級も大まかな流れは同じです。最初と最後のあいさつも、落ち着いた態度で行えば好印象につながります。
+- 🚪入室・あいさつ
+ノックして入室。May I come in? / Hello. カードを渡して着席。
+- 🙋名前と級の確認
+名前を言い、受ける級を確認。How are you? などの軽い会話。
+- 🃏問題カード
+3級〜2級はパッセージの黙読と音読。準1級・1級は自由会話のあとイラストやトピック。
+- 💬質問に答える
+パッセージ・イラスト・あなた自身や社会についての質問。
+- 👋カードを返して退室
+Here you are. / Thank you. Goodbye. 最後まで笑顔で。
+練習する · Practice
+### 級を選んで、本番どおりに練習
+「🔊 質問を聞く」で面接官の質問が英語で流れます。本番と同じく、質問文は最初はかくれています。録音はあなたの端末の中だけで再生され、どこにも送信されません。
+#### 3級の面接（目安 約5分）
+- 入室・あいさつ、名前と受験級の確認
+- 問題カードのパッセージを黙読（20秒）→ 音読
+- No.1 パッセージについての質問
+- No.2・No.3 イラストについての質問
+- No.4・No.5 あなた自身についての質問（カードを裏返してから）
+ポイント：単語だけでなく、主語と動詞のある文で答えましょう。
+#### 準2級の面接（目安 約6分）
+- 入室・あいさつ、名前と受験級の確認
+- パッセージを黙読（20秒）→ 音読
+- No.1 パッセージについての質問
+- No.2 イラストAの人物の動作を説明 ／ No.3 イラストBの状況を説明
+- No.4・No.5 あなたの意見を問う質問（カードを裏返してから）
+ポイント：イラストAは現在進行形で5人分。意見の質問は Yes / No ＋ 理由2つ。
+#### 2級の面接（目安 約7分）
+- 入室・あいさつ、名前と受験級の確認
+- パッセージを黙読（20秒）→ 音読
+- No.1 パッセージについての質問
+- No.2 3コマのイラストを見てナレーション（準備20秒）
+- No.3・No.4 社会的な話題についての意見（カードを裏返してから）
+ポイント：ナレーションは書き出しの文から、過去形・過去進行形で。
+#### 準1級の面接（目安 約8分）
+- 入室・あいさつ、簡単な自由会話
+- 4コマのイラストを見てナレーション（準備1分 → 2分）
+- No.1 イラストに関する質問
+- No.2〜No.4 社会的な話題についての質問
+ポイント：音読はありません。4コマ目の「問題」や「オチ」を流れの変化として伝えましょう。
+#### 1級の面接（目安 約10分）
+- 入室・あいさつ、簡単な自由会話
+- 5つのトピックから1つを選び、準備1分 → スピーチ2分
+- スピーチの内容や関連するテーマについての質疑応答
+ポイント：立場 → 理由と具体例 → 反対意見への配慮 → 結論。質疑応答では反論を受け止めてから答えます。
+🔇 このブラウザでは英語の音声が使えないため、質問文を表示しています。音声で練習するには Chrome・Safari・Edge の最新版をお使いください。
+入室・退室 · Entering & leaving
+### 最初と最後の英語を、ロールプレイで
+「▶ 通しで聞く」で会話の流れを確認し、「🎭 受験者役で練習」では面接官のセリフのあとに、あなたが声に出して答えます（4秒後にお手本が流れます）。
+#### 🚪 入室から着席まで
+#### 👋 試験の終わりと退室
+💡 3級〜2級では、アティチュード（自分から話そうとする積極性・聞き取りやすい声・自然なやりとり）も評価の対象です。入室から退室まで、相手の目を見てはっきり話しましょう。採点の詳細は英検の公式サイトで確認できます。
+困ったとき · Lifesaver phrases
+### だまってしまう前に、このひと言
+タップすると英語の音声が流れます。いくつか口ぐせにしておくと、本番で頭が真っ白になっても会話を続けられます。
+#### 👂 聞き取れなかったとき
+#### 🤔 考える時間がほしいとき
+#### 🔁 言い直したいとき
+#### 💭 意見を言うとき
+#### 🧩 例を挙げるとき
+#### 🤝 反論を受け止めるとき（準1級・1級）
+合格のコツ · Tips
+### 日本人の受験者がつまずきやすい6つのポイント
+#### 単語ではなく文で
+Soccer. → He is playing soccer.
+主語と動詞のある文で答えるだけで、伝わり方が大きく変わります。
+#### 名詞は代名詞に
+Because many students… → Because they…
+質問に出てきた名詞は he / she / they / it に置きかえるのが自然です。
+#### 時制をそろえる
+Have you ever…? → Yes, I have. I went to…
+経験は現在完了、具体的な出来事は過去形で。
+#### 沈黙しない
+Let me see… Well…
+考えている間も、つなぎの言葉で「話す意思」を見せましょう。
+#### 意見は PREP で
+Point（立場）→ Reason（理由）→ Example（例）→ Point（まとめ）。
+理由は2つ用意すると、時間内に安定して話せます。
+#### 目線と声
+カードを見たままにせず、答えるときは面接官の目を見て、少し大きめの声で。
+録音を聞き返すと、自分の声の大きさとスピードがよくわかります。
+よくある質問
+### よくある質問
+#### このページの問題は、実際の英検の問題ですか？
+いいえ。すべて講師のアディール・ラーマンが作成したオリジナル問題です。面接の流れに慣れるための練習用で、実際の試験問題とは関係ありません。
+#### 録音した声はどこかに送られますか？
+いいえ。録音はあなたの端末（ブラウザ）の中だけで再生でき、ページを閉じると消えます。どこにも送信・保存されません。
+#### 音声が出ない／録音できません。
+端末の音量とマナーモード、ブラウザのマイクの許可を確認してください。Chrome・Safari・Edge の最新版がおすすめです。マイクが使えない場合も、タイマーだけで練習できます。
+#### 試験の形式や時間は正確ですか？
+ページ内の形式と時間は目安です。英検の形式は年度によって変わることがあるため、受験前に必ず英検の公式サイトで最新の情報を確認してください。
+#### 先生と本番形式で模擬面接ができますか？
+はい。オンラインで入室から退室まで本番形式の模擬面接を行い、回答の内容・発音・アティチュードについて具体的にフィードバックします。まずは無料体験レッスンからどうぞ。
+#### 4級・5級の練習はできますか？
+4級・5級のスピーキングテストはパソコンやスマートフォンで受ける別の形式のため、このページでは3級〜1級を扱っています。レッスンでは4級・5級の対策にも対応します。
+先生と模擬面接 · Mock interview
+### 本番の前に、ネイティブ講師と一度通しておきませんか？
+入室のあいさつからカードの受け渡し、質問への答え方、退室まで。あなたの級と苦手に合わせた模擬面接で、改善点を具体的にお伝えします。
+📚 無料体験を予約💬 WhatsAppで相談📝 無料レベルチェック
+アディール・ラーマン（Adeel Rahman） · 日本人のための英語講師 · ウォータールー大学 英文学士
+🇯🇵 英語レッスン（日本語）🇨🇦 English page📝 レベルチェック🔊 発音トレーニング📖 和製英語🔗 リンク一覧
+英検®は公益財団法人 日本英語検定協会の登録商標です。このページは同協会とは関係がなく、承認・推奨を受けたものではありません。
 
 ---
 
