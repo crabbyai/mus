@@ -12,6 +12,7 @@ Canadian-born native English speaker, BA English (University of Waterloo). Onlin
 - 和製英語 一覧: <https://crabbyai.github.io/mus/teacher/ja/wasei/> — 英語で通じないカタカナ語109語と自然な英語（音声・クイズつき・無料）
 - 英語の発音練習: <https://crabbyai.github.io/mus/teacher/ja/hatsuon/> — L と R・B と V・TH など日本人が苦手な8つの音を、口の形と音声で解説。聞き分けテストつき（無料）
 - 英語レベル診断: <https://crabbyai.github.io/mus/teacher/ja/level/> — 文法・語彙・読解・リスニングの30問で CEFR・英検・TOEIC の目安がわかる（無料・全問解説つき）
+- 英語ビジネスメール: <https://crabbyai.github.io/mus/teacher/ja/email/> — 依頼・お礼・謝罪・催促・日程調整など12場面のテンプレート。名前を入れるだけで丁寧版・フレンドリー版が完成（無料）
 - Free tools on the page: a 15-question **English level test** (CEFR + Eiken + TOEIC estimate), an **L/R pronunciation trainer**, and a list of **42 wasei-eigo (和製英語) words** with the natural English
 - Teaching CV: <https://crabbyai.github.io/mus/cv/?for=teacher>
 

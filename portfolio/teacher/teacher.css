@@ -151,10 +151,10 @@ h1,h2,.jp-sub{text-wrap:balance}
 .wl li{align-content:start}
 /* free tools hub (top of both teacher pages) */
 .ftools{padding-top:2.2rem;padding-bottom:1.2rem}.ftools .head{margin-bottom:1.2rem}
-.ft{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .ft a{display:flex;flex-direction:column;gap:.3rem;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1rem 1.1rem 1.1rem;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
 .ft a::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#ffe0e8,transparent 70%)}
 .ft a:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 18px 40px -26px rgba(15,26,46,.55)}
 .ft i{font-style:normal;font-size:1.7rem}.ft b{font-size:1.05rem;line-height:1.35}.ft span{color:var(--muted);font-size:.86rem;line-height:1.55}.ft em{font-style:normal;font-weight:800;font-size:.82rem;color:var(--red);margin-top:auto;padding-top:.3rem}
-@media(max-width:900px){.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr}.ft a:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:480px){.ft{grid-template-columns:1fr}.ft a{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:.7rem}.ft span{flex-basis:100%}.ft em{margin-top:0}}
