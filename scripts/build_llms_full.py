@@ -14,7 +14,7 @@ PAGES = [
     "teacher/index.html", "teacher/ja/index.html", "teacher/ja/eiken/index.html", "teacher/ja/wasei/index.html", "teacher/ja/hatsuon/index.html", "teacher/ja/level/index.html",
     "jobs/index.html", "jobs/job-application-assistant/index.html", "jobs/recruiter/index.html",
     "jobs/social-media-assistant/index.html", "jobs/casting-outreach/index.html",
-    "jobs/mango-outreach/index.html", "jobs/coaching-outreach/index.html",
+    "jobs/mango-outreach/index.html", "jobs/coaching-outreach/index.html", "jobs/safe/index.html",
     "cv/index.html", "links/index.html", "mangoes/index.html",
     "german-shepherd/index.html", "german-shepherd/calculator/index.html",
 ]

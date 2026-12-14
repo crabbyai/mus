@@ -144,6 +144,7 @@ Languages: English, Urdu
 Each job also has its own page:
 
 - Urdu page (اردو): the same remote, salaried jobs explained in Urdu, for applicants in Pakistan: https://crabbyai.github.io/mus/jobs/ur/
+- Fake job checker: 11 yes/no questions about an online job offer (fees, task groups, deposits, OTP or ID requests, money forwarding, APK links, pressure) that show a risk level and explain each red flag, plus common online job scams in Pakistan, what to do if you already paid, and an Urdu summary. Adeel never asks anyone to pay to get or keep a job: https://crabbyai.github.io/mus/jobs/safe/
 - Job-Application Assistant (apply to the jobs he chooses, with his CV): https://crabbyai.github.io/mus/jobs/job-application-assistant/
 - Recruiter, freelance or agency (put his CV forward, set up interviews): https://crabbyai.github.io/mus/jobs/recruiter/
 - Social Media Marketing Assistant: https://crabbyai.github.io/mus/jobs/social-media-assistant/
