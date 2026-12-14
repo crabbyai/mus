@@ -30,8 +30,8 @@ BAEnglish · University of Waterloo
 - 🎁 Free trial lesson
 Free tools · 無料ツール
 ### Free English practice tools for Japanese learners
-No sign-up. The tools are in Japanese, with English audio.
-30-question level testGrammar, vocabulary, reading and listening, with a CEFR, Eiken and TOEIC guideTake the test → Pronunciation: 8 hard soundsL/R, B/V, TH and more, with mouth diagrams and a listening testPractise → Eiken interview practiceGrades 3 to 1, with an examiner voice, timers, recording and model answersPractise → 109 和製英語 wordsKatakana words that don't work in English, and what to say instead, with a quizSee the list → 12 business email templatesAsking, thanking, following up and more, in polite and friendly versions you can copyWrite an email →
+No sign-up. The IELTS mock test is in English; the others are in Japanese, with English audio.
+IELTS Speaking mock testParts 1, 2 and 3 with an examiner voice, timers, recording and 8 cue cardsPractise → 30-question level testGrammar, vocabulary, reading and listening, with a CEFR, Eiken and TOEIC guideTake the test → Pronunciation: 8 hard soundsL/R, B/V, TH and more, with mouth diagrams and a listening testPractise → Eiken interview practiceGrades 3 to 1, with an examiner voice, timers, recording and model answersPractise → 109 和製英語 wordsKatakana words that don't work in English, and what to say instead, with a quizSee the list → 12 business email templatesAsking, thanking, following up and more, in polite and friendly versions you can copyWrite an email →
 What I teach · 指導内容
 ### Every kind of English a Japanese learner needs
 From a child's first ABCs to a board-room presentation, each lesson is built around your goal.
@@ -45,7 +45,7 @@ Book Eiken prep →
 Score-focused strategy for the Listening & Reading test, plus Speaking & Writing for promotion and job applications.
 Book TOEIC prep →
 #### TOEFL iBT & IELTS
-Study-abroad preparation: integrated tasks, academic essays, note-taking and timed speaking practice.
+Study-abroad preparation: integrated tasks, academic essays, note-taking and timed speaking practice. Try the free IELTS Speaking mock test.
 Book TOEFL / IELTS →
 #### 大学受験 · Entrance exams
 Reading speed and accuracy for the Common Test (共通テスト), plus university second-stage English (二次試験): translation and free writing.
@@ -389,7 +389,7 @@ WhatsApp has opened with your message. If it didn't, tap below. I'll reply to ar
 💬 Open WhatsApp🔊 Practise L/R while you wait
 Or email adeel.rahman@uwaterloo.ca · WhatsApp +1 613 408 3945
 Adeel Rahman · English teacher for Japanese students · BA English, University of Waterloo
-🇯🇵 日本語ページ📄 Teaching CV (PDF)📝 Level test🔊 L/R trainer📖 和製英語🎙️ Eiken interview practice📖 109 和製英語 + quiz👄 Pronunciation: 8 sounds📊 30-question level test✉️ Business email templates🔗 All my links📣 Share & refer
+🇯🇵 日本語ページ📄 Teaching CV (PDF)📝 Level test🔊 L/R trainer📖 和製英語🎙️ Eiken interview practice📖 109 和製英語 + quiz👄 Pronunciation: 8 sounds📊 30-question level test✉️ Business email templates🎙️ IELTS Speaking practice🔗 All my links📣 Share & refer
 School names on this page are listed for information only. Adeel Rahman has not taught at these schools and is not affiliated with them.
 
 ---
@@ -662,7 +662,7 @@ WhatsAppが開きました。開かない場合は下のボタンを押してく
 💬 WhatsAppを開く🔊 待つ間にLとRを練習
 メール adeel.rahman@uwaterloo.ca · WhatsApp +1 613 408 3945
 アディール・ラーマン（Adeel Rahman） · 日本人のための英語講師 · ウォータールー大学 英文学士
-🇨🇦 English page📄 講師用履歴書（PDF）📝 レベルチェック🔊 発音トレーニング📖 和製英語🎙️ 英検 面接練習📖 和製英語 109語👄 発音練習📊 英語レベル診断✉️ 英語ビジネスメール🔗 リンク一覧
+🇨🇦 English page📄 講師用履歴書（PDF）📝 レベルチェック🔊 発音トレーニング📖 和製英語🎙️ 英検 面接練習📖 和製英語 109語👄 発音練習📊 英語レベル診断✉️ 英語ビジネスメール🎙️ IELTS Speaking 練習🔗 リンク一覧
 
 ---
 
@@ -1562,6 +1562,265 @@ Sincerely はカバーレターや正式な手紙など、とても改まった�
 📚 無料体験を予約📊 英語レベル診断（30問）📖 和製英語 一覧👄 発音練習
 アディール・ラーマン（Adeel Rahman） · 日本人のための英語講師 · ウォータールー大学 英文学士
 🇯🇵 英語レッスン（日本語）🇨🇦 English page📖 和製英語👄 発音練習🎙️ 英検 面接練習📊 英語レベル診断🔗 リンク一覧
+
+---
+
+# Free IELTS Speaking Practice Test, with Timer and Examiner Voice
+
+Source: https://crabbyai.github.io/mus/teacher/ielts/
+
+Free · No sign-up · Parts 1, 2 and 3
+## IELTS Speaking practice test
+Take a timed mock test with an examiner voice, one-minute preparation and a two-minute talk timer, just like the long turn in Part 2. Record yourself, listen back, then use the self-check to see what to work on. 8 cue cards and 72 original practice questions, from a native Canadian English teacher.
+🎙️ Start a mock test📇 See the cue cards
+Mock test
+### Practise with an examiner voice and timers
+Use headphones or speakers. Questions are read aloud, and the timer moves you on, so it feels like the real thing.
+🎙️ Record my answers 👂 Listening only (hide the question text)
+⚠️ This browser can't read the questions aloud, so they'll be shown as text. The timers still work.
+Part 1
+Listen
+Examiner
+Recording
+Keys: N or → next · R repeat
+#### Well done, that's the end of the test
+⬇ Download recording✅ Go to the self-check
+How it works
+### The IELTS Speaking test in 11 to 14 minutes
+It's a face-to-face conversation with an examiner, and it's the same for IELTS Academic and General Training.
+Part 1 · 4–5 minIntroduction and interview
+Short questions about you and familiar topics: work or study, home, hobbies, food. Answer in two or three sentences.
+Part 2 · 3–4 minThe long turn
+You get a cue card and one minute to prepare, then talk for up to two minutes. The examiner may ask one or two short follow-up questions.
+Part 3 · 4–5 minDiscussion
+Deeper questions linked to the Part 2 topic, about ideas and society. Give reasons, compare and speculate.
+Four criteria, each worth a quarter of your Speaking score:
+Fluency and coherenceLexical resourceGrammatical range and accuracyPronunciation
+Part 1
+### Part 1 practice questions: 8 everyday topics
+Answer each one with a direct answer, a reason and a short example. About 15 to 20 seconds is plenty.
+#### Work or studies
+- Do you work, or are you a student?
+- What do you like most about your job or your studies?
+- Is there anything you would like to change about it?
+- Do you think you will do the same kind of work in the future?
+#### Your hometown
+- Where is your hometown?
+- What do you like about living there?
+- Has your hometown changed much since you were a child?
+- Would you recommend it to a visitor? Why?
+#### Your home
+- Do you live in a house or an apartment?
+- Which room do you spend the most time in?
+- What would you change about your home if you could?
+- Do you plan to live there for a long time?
+#### Free time
+- What do you usually do in your free time?
+- Do you prefer spending free time alone or with other people?
+- Is there a hobby you would like to try?
+- Did you have the same hobbies when you were younger?
+#### Food
+- What kind of food do you enjoy?
+- Do you cook at home often?
+- Is there any food you didn't like as a child but like now?
+- Do people in your country often eat out?
+#### Weather
+- What's the weather like where you live?
+- Which season do you like best? Why?
+- Does the weather affect your mood?
+- Do you check the weather forecast often?
+#### Phones
+- How often do you use your phone?
+- What do you use it for most?
+- Do you think people spend too much time on their phones?
+- Could you live without a smartphone for a week?
+#### Reading
+- Do you like reading?
+- What kind of things do you read?
+- Do you prefer paper books or e-books?
+- Did you read a lot when you were a child?
+Part 2 and Part 3
+### 8 IELTS cue cards with Part 3 questions
+Press Practise this card to run Part 2 and Part 3 for that topic with the timers.
+Part 2 · Cue card
+#### Describe a person who has influenced you.
+You should say:
+- who this person is
+- how you know them
+- what they did or said
+and explain why they influenced you.
+Follow-up: Do you still keep in touch with this person?
+#### Part 3 discussion questions
+- What qualities make someone a good role model?
+- Do young people today have different role models from those in the past?
+- Can famous people be good role models? Why or why not?
+- Do parents or teachers have more influence on children?
+Part 2 · Cue card
+#### Describe a place you visited that you would like to go back to.
+You should say:
+- where it is
+- when you went there
+- what you did there
+and explain why you would like to return.
+Follow-up: Would you go there alone or with other people?
+#### Part 3 discussion questions
+- Why do people like to travel?
+- How has tourism changed your country?
+- Is it better to travel alone or in a group?
+- Do you think people will travel more or less in the future?
+Part 2 · Cue card
+#### Describe a skill you learned that you are proud of.
+You should say:
+- what the skill is
+- when and how you learned it
+- how difficult it was
+and explain why you are proud of it.
+Follow-up: Do you use this skill often?
+#### Part 3 discussion questions
+- What skills are most important for young people today?
+- Is it better to learn from a teacher or to teach yourself?
+- Why do some people give up learning new skills?
+- Should schools teach more practical skills?
+Part 2 · Cue card
+#### Describe a time you helped someone.
+You should say:
+- who you helped
+- what the situation was
+- how you helped
+and explain how you felt afterwards.
+Follow-up: Did that person thank you?
+#### Part 3 discussion questions
+- Why do some people enjoy helping others?
+- Should helping in the community be part of school education?
+- Do people help their neighbours less than they did in the past?
+- What can governments do to encourage volunteering?
+Part 2 · Cue card
+#### Describe a piece of technology you find useful.
+You should say:
+- what it is
+- when you started using it
+- how you use it
+and explain why it is useful to you.
+Follow-up: Do the people in your family use it too?
+#### Part 3 discussion questions
+- How has technology changed the way people communicate?
+- Are there any disadvantages to relying on technology?
+- Do older people find it hard to use new technology? Why?
+- What technology do you think will be important in the future?
+Part 2 · Cue card
+#### Describe a book, film or series that made an impression on you.
+You should say:
+- what it was
+- when you read or watched it
+- what it was about
+and explain why it made an impression on you.
+Follow-up: Would you recommend it to a friend?
+#### Part 3 discussion questions
+- Why do people enjoy stories?
+- Are films based on books usually as good as the original?
+- Should children be limited in how much TV they watch?
+- How has the way people watch films changed?
+Part 2 · Cue card
+#### Describe a goal you hope to achieve in the next few years.
+You should say:
+- what the goal is
+- why you chose it
+- what you are doing to achieve it
+and explain how you will feel when you achieve it.
+Follow-up: Have you told other people about this goal?
+#### Part 3 discussion questions
+- Is it important to set goals? Why?
+- Do people today have different goals from their parents?
+- Why do some people fail to reach their goals?
+- Should success be measured by money?
+Part 2 · Cue card
+#### Describe a celebration or festival you enjoyed.
+You should say:
+- what it was
+- when and where it took place
+- who you were with
+and explain why you enjoyed it.
+Follow-up: Do you celebrate it every year?
+#### Part 3 discussion questions
+- Why are festivals important to a society?
+- Have celebrations in your country changed over time?
+- Do you think festivals are becoming too commercial?
+- Should traditional festivals be protected?
+Sample answer
+### A strong Part 2 answer, and why it works
+Cue card: Describe a skill you learned that you are proud of. Read aloud, this takes about two minutes.
+I'd like to talk about learning to cook, which is something I'm genuinely proud of.
+Until about three years ago, I couldn't cook at all. I lived with my parents, and my mother did almost all the cooking, so I never really had to. But when I moved to another city for work, I suddenly had to feed myself, and I got tired of convenience-store meals pretty quickly.
+So I started with very simple things, like rice, soup and stir-fries, mostly by following videos online. Honestly, it was harder than I expected. My first attempts were either burnt or tasteless, and I remember once setting off the smoke alarm in my apartment, which was quite embarrassing.
+What helped was cooking the same dish again and again until I got it right, and asking my mother for advice over video calls. Little by little, I became more confident, and now I can make about twenty dishes without a recipe.
+The reason I'm proud of it is that nobody made me do it. I chose to learn, I kept going even when it went badly, and now it's something I really enjoy. It's also made me healthier and saved me quite a lot of money. And when friends come over, I can actually cook for them, which feels great.
+- Clear opening. The first sentence names the topic straight away, so the listener knows where the talk is going.
+- Covers every point. What, when and how, how difficult, and why: the talk follows the card in order, which keeps it organised.
+- A real detail. The smoke alarm story is specific and a little funny. Personal details make a talk easier to follow and remember.
+- Linking language. So, but, what helped was, little by little, the reason is that: the ideas are joined, not listed.
+- Natural range. Phrases like got tired of, set off, kept going and over video calls show vocabulary without sounding memorised.
+Useful phrases
+### Phrases that help in every part
+Learn a few that sound like you, rather than all of them. Natural beats fancy.
+#### Buying a moment to think
+- That's an interesting question. Let me think…
+- I've never really thought about that, but…
+- Off the top of my head, I'd say…
+#### Giving and supporting an opinion
+- I'd say that…, mainly because…
+- From my point of view, …
+- Personally, I think… For example, …
+#### Comparing past and present
+- Compared to ten years ago, …
+- These days people tend to…, whereas in the past…
+- It used to be…, but now…
+#### Talking about the future
+- I imagine that…
+- There's a good chance that…
+- It's hard to say, but probably…
+#### Seeing both sides
+- On the one hand…, but on the other hand…
+- It depends on…
+- That's true to some extent, but…
+#### Asking for help
+- Sorry, could you repeat the question?
+- Do you mean…?
+- Sorry, I didn't quite catch that.
+Tips
+### Six IELTS Speaking tips
+- Don't memorise answersMemorised answers tend to sound flat and don't show your real range. Practise ideas and phrases instead, then answer the actual question you're asked.
+- Part 1: answer, reason, exampleOne-word answers are too short, and one-minute answers are too long. Aim for two or three sentences: a direct answer, a reason, and a short example.
+- Part 2: use the whole two minutesIn the minute you have to prepare, write keywords, not sentences. If you finish early, add a story, a comparison or how you feel about it now.
+- Part 3: think biggerPart 3 is about ideas and society, not only your own life. Give reasons, compare past and present, and say what might happen in the future.
+- Correct yourself naturallyEveryone makes mistakes when they speak. A quick "sorry, I mean…" is natural and much better than stopping completely.
+- Clear, not perfect, pronunciationPronunciation is about how easy you are to understand, not about having a particular accent. Work on word stress, stressing the key words in a sentence, and speaking in natural chunks.
+Self-check
+### After you practise: check the four criteria
+Listen to your recording and tick what's true. This is a practice guide to show your weakest area, not a band score.
+Fluency and coherence 0/3 I kept talking without long silences I linked my ideas (because, so, however, for example) My Part 2 talk lasted close to two minutes Lexical resource 0/3 I used some less common words or phrases I explained it another way when I didn't know a word I didn't repeat the same words again and again Grammatical range and accuracy 0/3 I used both simple and longer sentences I used past, present and future forms correctly Most of my sentences had no mistakes Pronunciation 0/3 I was easy to understand I stressed the important words I spoke in natural groups of words, not word by word
+#### Your focus
+Tick the boxes that describe your answers, and your weakest area will show here with a tip.
+FAQ
+### IELTS Speaking questions
+#### How long is the IELTS Speaking test?
+Between 11 and 14 minutes. Part 1 (questions about you and familiar topics) takes 4 to 5 minutes, Part 2 (the long turn) takes 3 to 4 minutes including one minute to prepare and up to two minutes of talking, and Part 3 (a discussion) takes 4 to 5 minutes.
+#### Is the Speaking test the same for IELTS Academic and General Training?
+Yes. Both versions of IELTS use the same Speaking test. The differences between Academic and General Training are in the Reading and Writing tests.
+#### How is IELTS Speaking marked?
+On four criteria that count equally: fluency and coherence, lexical resource (vocabulary), grammatical range and accuracy, and pronunciation. You get a band score from 0 to 9. The self-check on this page uses the same four areas, but it is only a practice guide, not a band score.
+#### Can I ask the examiner to repeat a question?
+Yes. If you didn't hear or understand a question, it's fine to ask, for example "Sorry, could you repeat the question?" It's much better than guessing and answering a different question.
+#### Are these real IELTS questions?
+No. Every question on this page is an original practice question written in the style of the test. They cover the kinds of everyday topics that come up, so they are good practice, but you won't find these exact questions in your exam.
+#### How should I use this page to practise?
+Turn on recording and do a full mock test, then listen back and go through the self-check. Repeat the parts that felt weakest. If you want feedback from a teacher, book a free trial lesson and we can go through a recording together.
+Online lessons · Native Canadian teacher
+### Get feedback on your speaking from a teacher
+A recording tells you a lot, but a teacher can tell you exactly what to change. In a lesson we can run a mock test, go through your answers and work on the area holding you back. The first lesson is a free trial.
+📚 Book a free trial📝 Free level test🔊 Pronunciation trainer
+IELTS is a registered trademark of the British Council, IDP: IELTS Australia and Cambridge University Press & Assessment. This page is not affiliated with or endorsed by them. All questions here are original practice questions, not real test questions.
+Adeel Rahman · English teacher · BA English, University of Waterloo
+📚 English lessons📝 Level test🔊 L/R trainer🇯🇵 日本語ページ✉️ Business email templates📄 Teaching CV (PDF)🔗 All my links
 
 ---
 

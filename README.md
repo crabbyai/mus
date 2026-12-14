@@ -7,6 +7,7 @@
 Canadian-born native English speaker, BA English (University of Waterloo). Online lessons for Japanese learners: conversation (英会話), Eiken (英検, including the interview), TOEIC, TOEFL, IELTS, business English and pronunciation. Free trial lesson.
 
 - English: <https://crabbyai.github.io/mus/teacher/>
+- IELTS Speaking practice: <https://crabbyai.github.io/mus/teacher/ielts/> — free timed mock test of Parts 1–3 with an examiner voice, recording, 8 cue cards and a self-check
 - 日本語: <https://crabbyai.github.io/mus/teacher/ja/> — カナダ人ネイティブ講師のオンライン英会話
 - 英検 面接練習: <https://crabbyai.github.io/mus/teacher/ja/eiken/> — 3級〜1級の二次試験（面接）を、面接官の音声・タイマー・録音・模範解答つきで練習（無料）
 - 和製英語 一覧: <https://crabbyai.github.io/mus/teacher/ja/wasei/> — 英語で通じないカタカナ語109語と自然な英語（音声・クイズつき・無料）
