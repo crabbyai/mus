@@ -26,7 +26,6 @@ BASE = "https://crabbyai.github.io/mus"
 
 # (site key, file, public path)
 PAGES = [
-    ("coach", "index.html", "/"),
     ("coach", "course.html", "/course.html"),
     ("coach", "forum.html", "/forum.html"),
     ("coach", "library.html", "/library.html"),
@@ -68,7 +67,7 @@ PAGES = [
 ]
 
 SITES = {
-    "coach": {"name": "Adeel Ahmed Rahman, dhikr & dua coach", "u": "/"},
+    "coach": {"name": "Adeel Ahmed Rahman, dhikr & dua coach", "u": "/course.html"},
     "realtor": {"name": "Adeel Rahman, MBA, real estate in Islamabad & Lahore", "u": "/realtor/"},
     "actor": {"name": "Adeel Rahman, actor", "u": "/actor/"},
     "teacher": {"name": "Adeel Rahman, English teacher for Japanese students", "u": "/teacher/"},
