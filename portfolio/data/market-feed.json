@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T22:59:13.535Z",
+  "updated": "2026-12-23T05:53:23.012Z",
   "channels": {
     "msj": {
       "name": "MSJ Real Estate",
@@ -19,6 +19,76 @@
   },
   "items": [
     {
+      "channel": "zameen",
+      "channelName": "Zameen Properties",
+      "videoId": "_dLbD4wOGoM",
+      "title": "1.4 KANAL HOUSE FOR SALE IN DHA PHASE 5 LAHORE",
+      "published": "2026-12-23T04:53:18+00:00",
+      "views": 0,
+      "url": "https://www.youtube.com/watch?v=_dLbD4wOGoM",
+      "thumb": "https://i.ytimg.com/vi/_dLbD4wOGoM/hqdefault.jpg"
+    },
+    {
+      "channel": "zameen",
+      "channelName": "Zameen Properties",
+      "videoId": "UUX4TubTfjo",
+      "title": "15 MARLA HOUSE FOR RENT IN GULBERG 3 LAHORE",
+      "published": "2026-12-23T04:52:53+00:00",
+      "views": 0,
+      "url": "https://www.youtube.com/watch?v=UUX4TubTfjo",
+      "thumb": "https://i.ytimg.com/vi/UUX4TubTfjo/hqdefault.jpg"
+    },
+    {
+      "channel": "zameen",
+      "channelName": "Zameen Properties",
+      "videoId": "m-UVnPStbME",
+      "title": "5.4 MARLA FLAT FOR SALE IN GOLDCREST MALL & RESIDENCY  DHA PHASE 4  LAHORE",
+      "published": "2026-12-23T04:51:35+00:00",
+      "views": 0,
+      "url": "https://www.youtube.com/watch?v=m-UVnPStbME",
+      "thumb": "https://i.ytimg.com/vi/m-UVnPStbME/hqdefault.jpg"
+    },
+    {
+      "channel": "zameen",
+      "channelName": "Zameen Properties",
+      "videoId": "6mrxtyFCQhk",
+      "title": "2 MARLA HOUSE FOR SALE IN ZAMAN COLONY LAHORE",
+      "published": "2026-12-23T04:51:01+00:00",
+      "views": 0,
+      "url": "https://www.youtube.com/watch?v=6mrxtyFCQhk",
+      "thumb": "https://i.ytimg.com/vi/6mrxtyFCQhk/hqdefault.jpg"
+    },
+    {
+      "channel": "zameen",
+      "channelName": "Zameen Properties",
+      "videoId": "q2Xq842C-RU",
+      "title": "3 MARLA HOUSE FOR SALE IN  BLOCK N AL REHMAN GARDEN PHASE 2 LAHORE",
+      "published": "2026-12-23T04:49:20+00:00",
+      "views": 1,
+      "url": "https://www.youtube.com/watch?v=q2Xq842C-RU",
+      "thumb": "https://i.ytimg.com/vi/q2Xq842C-RU/hqdefault.jpg"
+    },
+    {
+      "channel": "zameen",
+      "channelName": "Zameen Properties",
+      "videoId": "w5RuI3ioJmo",
+      "title": "3 MARLA HOUSE FOR SALE IN  BLOCK N AL REHMAN GARDEN PHASE 2 LAHORE",
+      "published": "2026-12-23T04:44:57+00:00",
+      "views": 0,
+      "url": "https://www.youtube.com/watch?v=w5RuI3ioJmo",
+      "thumb": "https://i.ytimg.com/vi/w5RuI3ioJmo/hqdefault.jpg"
+    },
+    {
+      "channel": "zameen",
+      "channelName": "Zameen Properties",
+      "videoId": "lAAU0DmswDw",
+      "title": "5 MARLA RESIDENTIAL PLOT FOR SALE IN  BLOCK A1 CENTRAL PARK HOUSING SCHEME LAHORE",
+      "published": "2026-12-23T04:31:02+00:00",
+      "views": 0,
+      "url": "https://www.youtube.com/watch?v=lAAU0DmswDw",
+      "thumb": "https://i.ytimg.com/vi/lAAU0DmswDw/hqdefault.jpg"
+    },
+    {
       "channel": "oreal",
       "channelName": "OREAL Properties",
       "videoId": "OYIEZVXnHYk",
@@ -34,69 +104,9 @@
       "videoId": "spRgC0_s0qA",
       "title": "8 MARLA COMMERCIAL PLOT FOR SALE IN  BLOCK XX DHA PHASE 3 LAHORE",
       "published": "2026-12-22T13:22:30+00:00",
-      "views": 15,
+      "views": 19,
       "url": "https://www.youtube.com/watch?v=spRgC0_s0qA",
       "thumb": "https://i.ytimg.com/vi/spRgC0_s0qA/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "WisebBcDFSk",
-      "title": "3 MARLA HOUSE FOR SALE IN  BLOCK N AL REHMAN GARDEN PHASE 2 LAHORE",
-      "published": "2026-12-22T12:54:28+00:00",
-      "views": 35,
-      "url": "https://www.youtube.com/watch?v=WisebBcDFSk",
-      "thumb": "https://i.ytimg.com/vi/WisebBcDFSk/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "EyaU8v8GLPQ",
-      "title": "3 MARLA HOUSE FOR SALE IN  BLOCK N AL REHMAN GARDEN PHASE 2 LAHORE",
-      "published": "2026-12-22T12:54:01+00:00",
-      "views": 13,
-      "url": "https://www.youtube.com/watch?v=EyaU8v8GLPQ",
-      "thumb": "https://i.ytimg.com/vi/EyaU8v8GLPQ/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "F-WAbTbikB0",
-      "title": "2 MARLA HOUSE FOR SALE IN ZAMAN COLONY LAHORE",
-      "published": "2026-12-22T12:45:57+00:00",
-      "views": 19,
-      "url": "https://www.youtube.com/watch?v=F-WAbTbikB0",
-      "thumb": "https://i.ytimg.com/vi/F-WAbTbikB0/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "8HBf_mMA2SE",
-      "title": "1.4 KANAL HOUSE FOR SALE IN DHA PHASE 5 LAHORE",
-      "published": "2026-12-22T12:28:04+00:00",
-      "views": 59,
-      "url": "https://www.youtube.com/watch?v=8HBf_mMA2SE",
-      "thumb": "https://i.ytimg.com/vi/8HBf_mMA2SE/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "p9-0Kx6rZXI",
-      "title": "5.4 MARLA FLAT FOR SALE IN GOLDCREST MALL & RESIDENCY  DHA PHASE 4  LAHORE",
-      "published": "2026-12-22T11:59:11+00:00",
-      "views": 11,
-      "url": "https://www.youtube.com/watch?v=p9-0Kx6rZXI",
-      "thumb": "https://i.ytimg.com/vi/p9-0Kx6rZXI/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "TwexRFs7n3g",
-      "title": "15 MARLA HOUSE FOR RENT IN GULBERG 3 LAHORE",
-      "published": "2026-12-22T11:57:27+00:00",
-      "views": 18,
-      "url": "https://www.youtube.com/watch?v=TwexRFs7n3g",
-      "thumb": "https://i.ytimg.com/vi/TwexRFs7n3g/hqdefault.jpg"
     },
     {
       "channel": "zameen",
@@ -104,7 +114,7 @@
       "videoId": "2Ox7PKJ32Z4",
       "title": "7.8 MARLA FLAT FOR SALE IN GULBERG 2  LAHORE",
       "published": "2026-12-22T11:53:55+00:00",
-      "views": 4,
+      "views": 7,
       "url": "https://www.youtube.com/watch?v=2Ox7PKJ32Z4",
       "thumb": "https://i.ytimg.com/vi/2Ox7PKJ32Z4/hqdefault.jpg"
     },
@@ -124,7 +134,7 @@
       "videoId": "1IIiMpcFlrc",
       "title": "1 KANAL RESIDENTIAL PLOT FOR SALE IN  MARGALLA ORCHARD ISLAMABAD",
       "published": "2026-12-22T10:47:19+00:00",
-      "views": 24,
+      "views": 27,
       "url": "https://www.youtube.com/watch?v=1IIiMpcFlrc",
       "thumb": "https://i.ytimg.com/vi/1IIiMpcFlrc/hqdefault.jpg"
     },
@@ -134,49 +144,9 @@
       "videoId": "-pTgiXnz-DY",
       "title": "1 KANAL RESIDENTIAL PLOT FOR SALE IN  MARGALLA ORCHARD ISLAMABAD",
       "published": "2026-12-22T10:47:11+00:00",
-      "views": 9,
+      "views": 10,
       "url": "https://www.youtube.com/watch?v=-pTgiXnz-DY",
       "thumb": "https://i.ytimg.com/vi/-pTgiXnz-DY/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "WEMe04k0gmo",
-      "title": "5 MARLA HOUSE FOR SALE IN  ADIALA ROAD RAWALPINDI",
-      "published": "2026-12-22T10:46:57+00:00",
-      "views": 7,
-      "url": "https://www.youtube.com/watch?v=WEMe04k0gmo",
-      "thumb": "https://i.ytimg.com/vi/WEMe04k0gmo/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "be-gTnoJ-5s",
-      "title": "5 MARLA HOUSE FOR SALE IN  ADIALA ROAD RAWALPINDI",
-      "published": "2026-12-22T10:46:07+00:00",
-      "views": 14,
-      "url": "https://www.youtube.com/watch?v=be-gTnoJ-5s",
-      "thumb": "https://i.ytimg.com/vi/be-gTnoJ-5s/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "MkkqZkldOQo",
-      "title": "5 MARLA HOUSE FOR SALE IN  ADIALA ROAD RAWALPINDI",
-      "published": "2026-12-22T10:46:03+00:00",
-      "views": 4,
-      "url": "https://www.youtube.com/watch?v=MkkqZkldOQo",
-      "thumb": "https://i.ytimg.com/vi/MkkqZkldOQo/hqdefault.jpg"
-    },
-    {
-      "channel": "zameen",
-      "channelName": "Zameen Properties",
-      "videoId": "rH0SkGTu8bY",
-      "title": "5 MARLA RESIDENTIAL PLOT FOR SALE IN  I-15/2 ISLAMABAD",
-      "published": "2026-12-22T10:42:56+00:00",
-      "views": 2,
-      "url": "https://www.youtube.com/watch?v=rH0SkGTu8bY",
-      "thumb": "https://i.ytimg.com/vi/rH0SkGTu8bY/hqdefault.jpg"
     },
     {
       "channel": "oreal",
