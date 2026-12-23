@@ -46,7 +46,6 @@
     <p class="sug" id="sug" hidden></p>
     <a class="btn" href="/">← Back to the homepage</a>
     <ul class="sites" aria-label="My sites">
-      <li><a href="/">🕌 Coach</a></li>
       <li><a href="/realtor/">🏡 Real estate</a></li>
       <li><a href="/actor/">🎬 Actor</a></li>
       <li><a href="/teacher/">📚 Teacher</a></li>
@@ -66,7 +65,7 @@
     path = path.replace(/^\/mus/, "");
   } else if (/^\/mus(\/|$)/.test(path)) { location.replace(path.replace(/^\/mus/, "") + location.search + location.hash); return; }
   var pre = /(^|\.)github\.io$/.test(location.hostname) ? "/mus" : "";
-  var PAGES = [["/", "Coach"], ["/realtor/", "Real estate"], ["/actor/", "Actor"], ["/teacher/", "English teacher"], ["/mangoes/", "Multani mangoes"],
+  var PAGES = [["/realtor/", "Real estate"], ["/actor/", "Actor"], ["/teacher/", "English teacher"], ["/mangoes/", "Multani mangoes"],
     ["/saleem/", "Dr. Saleem Rahman"], ["/giveaway/", "iPhone giveaway"], ["/course.html", "The King's Table course"], ["/forum.html", "Forum"],
     ["/library.html", "Qur'an & Hadith library"], ["/tools.html", "Property tools"], ["/explore.html", "Explore the map"], ["/size.html", "Plot sizes"],
     ["/sun-study.html", "Sun study"], ["/payment-plan.html", "Instalment planner"], ["/transfer-costs.html", "Transfer costs"], ["/jobs/", "Work for me (jobs)"], ["/cv/", "CV"], ["/share/", "Share & refer"], ["/german-shepherd/", "German Shepherds"]];

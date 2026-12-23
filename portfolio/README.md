@@ -2,13 +2,13 @@
 
 | URL | What | Source |
 |---|---|---|
-| `/` | **Consciousness coach** (home) — dhikr & dua, 622, eight languages | `index.html`, `coach/` |
+| `/` | **Real estate** (home, for now) — a copy of `/realtor/` made by `scripts/build_home.py` on every deploy. The consciousness coach page is hidden; it is in git history (`git show f0f05b8:portfolio/index.html`) | `realtor/index.html` |
 | `/course.html` | Free course + The King's Table ($1,111 lifetime) sign-up | `course.html` |
 | `/forum.html` | Community forum: ask a question, answered Q&A, live posting | `forum.html` |
 | `/realtor/` | Luxury real estate | `realtor/index.html` (+ the tool pages, `css/`, `js/`, `data/` at the root) |
 | `/actor/` | Acting portfolio and drama watch | `actor/` |
 
-To make a different site the home page, swap which page sits at `index.html`.
+To make a different site the home page, swap which page sits at `index.html` (and drop the `build_home.py` step from `.github/workflows/pages.yml`).
 `realtor/index.html` carries `<base href="../">`, so it can live in a sub-folder
 without moving its assets. Skool link, WhatsApp, TikTok and forum posting are set in `coach/config.js`.
 The coach page's translations live in `coach/i18n.js`;

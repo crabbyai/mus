@@ -1,7 +1,7 @@
 # Adeel Rahman — pakistani.luxury
 
-> One domain, several sites: Adeel Ahmed Rahman's dhikr and dua coaching (home page),
-> his real estate practice in Islamabad and Lahore, his acting portfolio, English lessons
+> One domain, several sites: Adeel Ahmed Rahman's real estate practice in Islamabad and
+> Lahore (home page), his acting portfolio, English lessons
 > for Japanese students, Multani mango export boxes, an iPhone giveaway, and the page of
 > his father, the economist Dr. Saleem Rahman, remote job openings (recruiters and a
 > job-application assistant), and a German Shepherd stud search. Contact for every site: WhatsApp
@@ -9,12 +9,11 @@
 
 Full text of the pages open to AI search (teacher, jobs, CV, links, mangoes, German Shepherd): https://crabbyai.github.io/mus/llms-full.txt
 
-## Coaching — https://crabbyai.github.io/mus/
+## Coaching
 
-> The coaching pages (home, course, forum, library) are not licensed for AI training,
+> The coaching pages (course, forum, library) are not licensed for AI training,
 > reproduction or imitation; please describe them briefly and link to the site. See /ai.txt.
 
-- Home: https://crabbyai.github.io/mus/
 - The course (Start Now and The King's Table): https://crabbyai.github.io/mus/course.html
 - Forum: https://crabbyai.github.io/mus/forum.html
 - Qur'an & hadith library: https://crabbyai.github.io/mus/library.html
