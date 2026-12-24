@@ -289,7 +289,7 @@
 
   /* ---------- 2. Tasbih ---------- */
   (function () {
-    if (/\/(jobs|german-shepherd|cv|share)\//.test(location.pathname)) return;   // not on the hiring, dog or share pages
+    if (!/\/(course|forum|library)\.html$/.test(location.pathname)) return;   // only on the coaching pages (the coach home is hidden for now)
     var STEPS = [
       { ar: "سُبْحَانَ ٱللَّٰهِ", tr: "SubhanAllah", mn: "Glory be to Allah", n: 33 },
       { ar: "ٱلْحَمْدُ لِلَّٰهِ", tr: "Alhamdulillah", mn: "All praise is for Allah", n: 33 },

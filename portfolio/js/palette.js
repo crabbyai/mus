@@ -55,8 +55,6 @@
       k: "featured spotlight highlight pick of the month" },
     { t: "Sold portfolio", s: "120+ closed homes", u: "realtor/#portfolio",
       k: "sold portfolio closed past deals track record homes gallery" },
-    { t: "Build one like this", s: "Design studio", u: "realtor/#likethis",
-      k: "build design studio configure house custom architect elevation model 3d" },
     { t: "Neighbourhood guides", s: "DHA, Bahria, Gulberg…", u: "realtor/#areas",
       k: "areas guides neighbourhood dha bahria gulberg model town f-7 b-17 emerging" },
     { t: "Budget matcher", s: "What your money reaches", u: "realtor/#budget",

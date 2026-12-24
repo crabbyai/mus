@@ -195,7 +195,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <link rel="preload" href="assets/fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/manrope-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=76" />
+<link rel="stylesheet" href="css/style.css?v=77" />
 <link rel="stylesheet" href="css/enhance.css" />
 <link rel="stylesheet" href="css/upgrade.css?v=3" />
 <link rel="stylesheet" href="css/urdu.css?v=3" />
@@ -226,7 +226,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <!-- ======= NAV ======= -->
-<div class="sitebar"><nav class="sites sites--main" aria-label="My sites"><a href="actor/" class="s-actor" data-ic="🎬">Actor</a><a href="realtor/" data-ic="🏡" aria-current="page">Realtor</a><a href="teacher/" class="s-teach" data-ic="📚">Teacher</a><a href="mangoes/" class="s-mango" data-ic="🥭">Mangoes</a><a href="jobs/" class="s-jobs s-work" data-ic="💼"><span>Work<span class="s-work__x"> for me</span></span></a></nav></div>
+<div class="sitebar"><nav class="sites sites--main" aria-label="My sites"><a href="actor/" class="s-actor" data-ic="🎬">Actor</a><a href="realtor/" data-ic="🏡" aria-current="page">Realtor</a><a href="teacher/" class="s-teach" data-ic="📚">Teacher</a><a href="mangoes/" class="s-mango" data-ic="🥭">Mangoes</a></nav></div>
 <header class="nav" id="nav">
   <a href="#top" class="nav__logo" data-magnetic>
     <span class="nav__monogram">AR</span>
@@ -255,6 +255,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
   <button class="mobile-menu__search" type="button" data-quickjump>⌕ Search the site</button>
   <a href="#marketwatch">Live Listings</a>
   <a href="#about">About</a>
+  <a href="#meet">Meet Me</a>
   <a href="#credentials">Credentials</a>
   <a href="#services">Services</a>
   <a href="#tools">Finance Calculator</a>
@@ -268,7 +269,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
   <a href="#budget">Budget Matcher</a>
   <a href="#market">Market Data</a>
   <a href="#city3d">City in 3D</a>
-  <a href="#likethis">Build One Like This</a>
   <a href="#guides">Guides</a>
   <a href="#faq">FAQ</a>
   <a class="mobile-menu__head">Tools</a>
@@ -445,6 +445,30 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
       </ul>
       <a href="#contact" class="btn btn--gold" data-reveal data-magnetic>Let's Find Your Home <span class="btn__arrow">→</span></a>
     </div>
+  </section>
+
+  <!-- ======= MEET ME (photos) ======= -->
+  <section class="meet" id="meet" aria-labelledby="meet-h">
+    <div class="meet__head">
+      <p class="section-eyebrow" data-reveal>Meet Me in Person</p>
+      <h2 class="section-title" id="meet-h" data-reveal>The face behind <em class="gold-italic">every deal</em></h2>
+      <p class="meet__intro" data-reveal>You deal with me directly, not a call centre or a junior who hands you on. These are recent photos, so you know exactly who will meet you at the gate.</p>
+    </div>
+    <div class="meet__reel" id="meetReel">
+      <button class="meet__ph" type="button" data-full="coach/assets/lobby-2.jpg" aria-label="Enlarge photo 1 of 6"><picture><source srcset="assets/meet/lobby-2.webp" type="image/webp" /><img src="assets/meet/lobby-2.jpg" alt="Adeel Rahman in a navy blazer and sunglasses in a hotel lobby" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
+      <button class="meet__ph" type="button" data-full="coach/assets/lights-1.jpg" aria-label="Enlarge photo 2 of 6"><picture><source srcset="assets/meet/lights-1.webp" type="image/webp" /><img src="assets/meet/lights-1.jpg" alt="Adeel Rahman under the chandeliers of a hotel lobby" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
+      <button class="meet__ph" type="button" data-full="coach/assets/mirror.jpg" aria-label="Enlarge photo 3 of 6"><picture><source srcset="assets/meet/mirror.webp" type="image/webp" /><img src="assets/meet/mirror.jpg" alt="Adeel Rahman in a striped shirt, mirror photo" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
+      <button class="meet__ph" type="button" data-full="coach/assets/lobby-3.jpg" aria-label="Enlarge photo 4 of 6"><picture><source srcset="assets/meet/lobby-3.webp" type="image/webp" /><img src="assets/meet/lobby-3.jpg" alt="Adeel Rahman in a hotel lobby, navy blazer and striped shirt" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
+      <button class="meet__ph" type="button" data-full="coach/assets/take-3.jpg" aria-label="Enlarge photo 5 of 6"><picture><source srcset="assets/meet/take-3.webp" type="image/webp" /><img src="assets/meet/take-3.jpg" alt="Adeel Rahman, close-up mirror photo in a navy blazer" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
+      <button class="meet__ph" type="button" data-full="coach/assets/lobby-1.jpg" aria-label="Enlarge photo 6 of 6"><picture><source srcset="assets/meet/lobby-1.webp" type="image/webp" /><img src="assets/meet/lobby-1.jpg" alt="Adeel Rahman in sunglasses in a marble hotel lobby" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
+    </div>
+    <footer class="meet__cta" data-reveal><a class="btn btn--wa" href="https://wa.me/16134083945?text=Assalam%20o%20Alaikum%20Adeel%2C%20I%27d%20like%20to%20meet%20you%20for%20a%20viewing." target="_blank" rel="noopener">Meet me for a viewing <span class="btn__arrow">→</span></a></footer>
+    <dialog class="meet__dlg" id="meetDlg" aria-label="Photo of Adeel Rahman">
+      <img id="meetBig" src="" alt="" width="1100" height="1467" />
+      <button class="meet__x" type="button" id="meetX" aria-label="Close">✕</button>
+      <button class="meet__nav meet__nav--prev" type="button" id="meetPrev" aria-label="Previous photo">‹</button>
+      <button class="meet__nav meet__nav--next" type="button" id="meetNext" aria-label="Next photo">›</button>
+    </dialog>
   </section>
 
   <!-- ======= CREDENTIALS / MBA ======= -->
@@ -894,7 +918,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
         <p class="spotlight__specs" id="spotSpecs"></p>
         <div class="spotlight__price"><span>Demand</span><strong id="spotPrice"></strong></div>
         <div class="spotlight__actions">
-          <button class="btn btn--gold" id="spotTour" type="button" data-magnetic>⌂ Build One Like This <span class="btn__arrow">→</span></button>
           <a class="btn btn--wa" id="spotWa" href="#" target="_blank" rel="noopener">WhatsApp Now</a>
         </div>
         <div class="spotlight__dots" id="spotDots"></div>
@@ -933,66 +956,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 
 
     <div class="portfolio__grid" id="grid"><!-- cards injected by JS --></div>
-  </section>
-
-  <!-- ======= BUILD ME ONE LIKE THIS (design studio) ======= -->
-  <section class="likethis" id="likethis">
-    <div class="likethis__head">
-      <p class="section-eyebrow" data-reveal>Can't Find It? Build It.</p>
-      <h2 class="section-title" data-reveal>Build me <em class="gold-italic">one like this</em></h2>
-      <p class="likethis__intro" data-reveal>Every home below is one I've already sold. Pick the one closest to
-      what you want and it builds in 3D in front of you — change the plot, the storeys, the elevation, and
-      the model changes with it. Step inside it, walk through it, then send the finished spec straight to my
-      construction partners in Lahore and Islamabad as a costed request, not a vague enquiry.</p>
-    </div>
-
-    <div class="likethis__picker" data-reveal>
-      <p class="likethis__pickerlabel">Start from a home I've handed over</p>
-      <div class="likethis__reel" id="ltReel" role="tablist" aria-label="Reference homes to build from"><!-- injected by like-this.js --></div>
-    </div>
-
-    <div class="likethis__shell glass" data-reveal>
-      <div class="likethis__ref">
-        <div class="likethis__refmedia">
-          <!-- Static art is the no-WebGL fallback; the live model hides it. -->
-          <img id="ltRefImg" src="" alt="" />
-          <canvas id="builderCanvas" aria-label="Live 3D model of the house you're briefing" role="img"></canvas>
-          <div class="builder__loading" id="builderLoading"><span></span>Loading the studio…</div>
-          <span class="likethis__refbadge" id="ltBadge">Your build · live 3D</span>
-          <div class="likethis__stagetools" id="ltTools">
-            <button class="builder__tool" id="builderDayNight" type="button" aria-pressed="false" title="Toggle day / night">🌙</button>
-            <button class="builder__tool" id="builderSpin" type="button" aria-pressed="true" title="Toggle auto-rotate">⟳</button>
-            <button class="builder__tool" id="builderInside" type="button" aria-pressed="false" title="Step inside">⌂</button>
-            <button class="builder__tool" id="builderShare" type="button" title="Copy a link to this design">⇗</button>
-            <button class="builder__tool" id="builderShot" type="button" title="Download an image">⤓</button>
-          </div>
-          <p class="likethis__hint" id="ltHint">Drag to rotate · scroll to zoom</p>
-          <p class="likethis__stamp" id="ltStamp" aria-live="polite"></p>
-        </div>
-        <div class="likethis__refbody">
-          <p class="likethis__refloc" id="ltRefLoc"></p>
-          <h3 class="likethis__reftitle" id="ltRefTitle">Reference home</h3>
-          <p class="likethis__refdesc" id="ltRefDesc"></p>
-          <ul class="likethis__reflist" id="ltRefList"></ul>
-        </div>
-      </div>
-
-      <div class="likethis__form">
-        <p class="likethis__formlabel">Your brief — change anything you like</p>
-        <div class="likethis__controls" id="ltControls"><!-- injected by like-this.js --></div>
-
-        <div class="likethis__summary">
-          <div class="builder__stat"><span>Covered area</span><strong id="ltArea">—</strong></div>
-          <div class="builder__stat"><span>Indicative build cost</span><strong id="ltCost">—</strong></div>
-          <div class="builder__stat"><span>Typical build time</span><strong id="ltTime">—</strong></div>
-          <p class="builder__disclaimer">Construction only at today's material and labour rates — land not
-          included. My builders confirm the exact figure after seeing your plot.</p>
-          <button class="btn btn--wa likethis__cta" id="ltSend" type="button" data-magnetic>
-            Send this brief to my builders <span class="btn__arrow">→</span>
-          </button>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ======= AREA GUIDES ======= -->
@@ -1947,9 +1910,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
     <div class="lightbox__body">
       <p class="lightbox__loc" id="lbLoc"></p>
       <h3 id="lbTitle"></h3>
-      <button class="btn btn--gold lightbox__tour" id="lbTourBtn" type="button">
-        <span class="lightbox__tour-ico">⌂</span> Build Me One Like This
-      </button>
       <p class="lightbox__desc" id="lbDesc"></p>
       <div class="lightbox__specs" id="lbSpecs"></div>
       <ul class="lightbox__features" id="lbFeatures"></ul>
@@ -1966,44 +1926,33 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/lead-relay.js?v=3"></script>
-<script src="js/main.js?v=24"></script>
+<script src="js/main.js?v=25"></script>
 <script src="js/hero-search.js?v=2" defer></script>
-<script src="js/urdu.js?v=5" defer></script>
+<script src="js/urdu.js?v=6" defer></script>
 <script src="js/compare-homes.js?v=1" defer></script>
-<script src="js/palette.js?v=2" defer></script>
+<script src="js/palette.js?v=3" defer></script>
 <script type="importmap">
 { "imports": { "three": "./js/vendor/three.module.min.js" } }
 </script>
 <script>
-/* The 3D showcase, studio and city need three.js (about 650 KB) and sit far down the page.
+/* The 3D showcase and city need three.js (about 650 KB) and sit far down the page.
    They load once the page has finished and gone quiet, when you scroll near them, or the
    moment a button asks for them, so the top of the page opens faster on phones. */
 (function () {
-  var MODS = ["js/estate3d.js?v=27", "js/house-builder.js?v=24", "js/like-this.js?v=5", "js/city3d.js?v=35"];
+  var MODS = ["js/estate3d.js?v=27", "js/city3d.js?v=35"];
   var p = null;
   function load() {
     if (!p) p = Promise.all(MODS.map(function (m) { return import(new URL(m, document.baseURI).href).catch(function (e) { console.warn("3D failed to load:", m, e); }); }));
     return p;
   }
   window.load3D = load;
-  // stand-ins until the real modules arrive: "Build me one like this" waits for the studio, then opens it
-  // (a short pause after loading lets the 3D scenes finish starting up, which otherwise cancels the scroll)
-  function go() { var s = document.getElementById("likethis"); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); }   // head there straight away
-  function later(f) { load().then(function () { setTimeout(function () { if (window.LikeThis !== lt) f(window.LikeThis); }, 400); }); }
-  var lt = {
-    open: function (i) { go(); later(function (L) { L.open(i); }); },
-    openFromText: function (t, l) { go(); later(function (L) { L.openFromText(t, l); }); },
-    brief: function () { return {}; }
-  };
-  window.LikeThis = lt;
   // the sold-home viewer shows its illustration until the 3D model is ready (its built-in fallback)
   var e3 = {};
   ["openViewer", "openViewerByType", "openViewerForListing", "archetypeForListing"].forEach(function (k) { e3[k] = function () { load(); return false; }; });
   e3.closeViewer = function () {};
   window.Estate3D = e3;
 
-  if (/design=/.test(location.hash)) { load(); return; }
-  var ids = ["portfolio", "likethis", "city3d", "showcase3d"];
+  var ids = ["portfolio", "city3d", "showcase3d"];
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: "1500px 0px" });
     ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
@@ -2019,7 +1968,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <script src="js/feed.js?v=12" defer></script>
 <script src="js/forum.js?v=4" defer></script>
 <script src="js/social.js?v=1" defer></script>
-<script src="js/convert.js?v=3" defer></script>
+<script src="js/convert.js?v=4" defer></script>
 <script src="js/currency.js?v=4" defer></script>
 <script src="js/market.js?v=4" defer></script>
 <script src="js/budget.js?v=3" defer></script>
@@ -2037,6 +1986,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <!-- anonymous visit stats (same as the coach page) -->
 <script src="coach/config.js?v=10"></script>
 <script src="coach/live.js?v=37" defer></script>
-<script src="coach/extras.js?v=20" defer></script>
+<script src="coach/extras.js?v=21" defer></script>
 </body>
 </html>
