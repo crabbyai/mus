@@ -52,7 +52,8 @@
 
   /* The language furniture itself is never translated — the switch has to
      keep saying "English / اردو" in both directions, or you cannot get back. */
-  var EXEMPT = ".langswitch,.langorb,.langgate,.langveil,script,style,canvas,svg,code,pre";
+  // [data-ur-own]: a widget that renders its own Urdu (js/dealdesk.js).
+  var EXEMPT = ".langswitch,.langorb,.langgate,.langveil,[data-ur-own],script,style,canvas,svg,code,pre";
 
   var ATTRS = ["placeholder", "aria-label", "title", "alt"];
 
@@ -64,7 +65,7 @@
   function load() {
     if (DICT) return Promise.resolve(DICT);
     if (loading) return loading;
-    loading = fetch("data/ur.json?v=4", { cache: "force-cache" })
+    loading = fetch("data/ur.json?v=5", { cache: "force-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { DICT = j; return j; })
       .catch(function () { loading = null; return null; });
