@@ -185,10 +185,15 @@
         translateOwnText(el);
         continue;
       }
+      // Already showing this translation: leave it. Rewriting it would fire the
+      // observer, which would run the pass again, forever (and park the Urdu
+      // as if it were the English).
+      if (el.__urSet === ur && el.innerHTML === el.__urHtml) continue;
       // Re-stored every time, so a block a script has just re-rendered in
       // English can never restore to a stale copy of something older.
       el.__urEn = el.innerHTML;
       el.innerHTML = ur;
+      el.__urSet = ur; el.__urHtml = el.innerHTML;
       el.setAttribute("data-ur-t", "1");
     }
   }
@@ -243,7 +248,8 @@
         pending = 0;
         if (!on) return;
         busy = true;
-        try { pass(document.body); } finally { busy = false; }
+        // Drop the records our own rewrites just queued, or they come back as a new pass.
+        try { pass(document.body); } finally { observer.takeRecords(); busy = false; }
       });
     });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
@@ -273,7 +279,7 @@
         html.setAttribute("dir", "ltr");
         if (document.__urTitle) document.title = document.__urTitle;
       }
-    } finally { busy = false; }
+    } finally { if (observer) observer.takeRecords(); busy = false; }
     on = next;
     try { localStorage.setItem(KEY, next ? "ur" : "en"); } catch (e) {}
     syncControls();
