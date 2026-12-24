@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0a0f1e" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://i.ytimg.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+<meta name="referrer" content="no-referrer" />
+<title>Deal Room — Adeel Rahman</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="../css/fonts.css" />
+<link rel="stylesheet" href="deals.css?v=1" />
+</head>
+<body>
+<header class="top">
+  <a class="top__mark" href="../" aria-label="Back to the site">AR</a>
+  <div class="top__t"><strong>Deal Room</strong><span>Private · saved only on this device</span></div>
+  <nav class="tabs" role="tablist" aria-label="Deal Room">
+    <button type="button" role="tab" data-tab="find" class="is-on" aria-selected="true">🔎 <span>Find houses</span></button>
+    <button type="button" role="tab" data-tab="ad" aria-selected="false">📣 <span>Ad builder</span></button>
+    <button type="button" role="tab" data-tab="deals" aria-selected="false">🤝 <span>Deals</span> <b id="dueBadge" hidden></b></button>
+    <button type="button" role="tab" data-tab="money" aria-selected="false">🧮 <span>Commission</span></button>
+  </nav>
+</header>
+
+<main>
+<datalist id="areaList"></datalist>
+
+<!-- ================= FIND HOUSES ================= -->
+<section class="pane" id="pane-find" role="tabpanel">
+  <div class="card">
+    <h1>Find houses to market</h1>
+    <p class="sub">Set what you're hunting for, then open ready-made searches for owner listings, urgent sales and fresh posts. Everything opens in a new tab.</p>
+    <div class="grid g4">
+      <label>Area<input id="fArea" list="areaList" placeholder="DHA Phase 2" autocomplete="off" /></label>
+      <label>City<select id="fCity"><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option></select></label>
+      <label>Type<select id="fType"><option>House</option><option>Plot</option><option>Flat</option><option>Commercial</option></select></label>
+      <label>Size<span class="combo"><input id="fSize" type="number" inputmode="decimal" min="0" step="0.5" value="10" /><select id="fUnit"><option value="marla">Marla</option><option value="kanal">Kanal</option></select></span></label>
+      <label>Budget up to, crore <small>(optional)</small><input id="fBudget" type="number" inputmode="decimal" min="0" step="0.25" placeholder="6" /></label>
+      <label>Posted in the last<select id="fFresh"><option value="d">24 hours</option><option value="w" selected>week</option><option value="m">month</option></select></label>
+    </div>
+    <p class="hint" id="fRange"></p>
+  </div>
+
+  <div class="card">
+    <h2>Owner listings and fresh posts</h2>
+    <div class="links" id="fLinks"></div>
+  </div>
+
+  <div class="card">
+    <h2>"Wanted" post for groups</h2>
+    <p class="sub">Post this in Facebook and WhatsApp property groups. Owners and dealers with a match come to you.</p>
+    <div class="seg" id="wLang" role="group" aria-label="Language"><button type="button" data-v="en" class="is-on">English</button><button type="button" data-v="ru">Roman Urdu</button><button type="button" data-v="ur">اردو</button></div>
+    <textarea id="wText" rows="7" aria-label="Wanted post"></textarea>
+    <div class="row"><button class="btn" type="button" data-copy="wText">Copy</button><button class="btn btn--wa" type="button" id="wShare">Share on WhatsApp</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Message an owner</h2>
+    <p class="sub">Found a private listing or a "For Sale" sign? Put in the owner's number and send an opener.</p>
+    <div class="grid g3">
+      <label>Owner's WhatsApp number<input id="oPhone" type="tel" inputmode="tel" placeholder="0300 1234567" /></label>
+      <label>Owner's name <small>(optional)</small><input id="oName" placeholder="Name" /></label>
+      <label>Opener<select id="oKind">
+        <option value="listing">I saw your listing</option>
+        <option value="sign">I saw the For Sale sign</option>
+        <option value="buyer">I have a buyer for a house like yours</option>
+        <option value="follow">Follow-up</option>
+      </select></label>
+    </div>
+    <div class="seg" id="oLang" role="group" aria-label="Language"><button type="button" data-v="en" class="is-on">English</button><button type="button" data-v="ru">Roman Urdu</button><button type="button" data-v="ur">اردو</button></div>
+    <textarea id="oText" rows="6" aria-label="Message to owner"></textarea>
+    <div class="row"><button class="btn" type="button" data-copy="oText">Copy</button><button class="btn btn--wa" type="button" id="oSend">Open WhatsApp chat</button><button class="btn btn--ghost" type="button" id="oSave">+ Save as a listing lead</button></div>
+  </div>
+
+  <div class="card">
+    <h2>New videos from other agencies</h2>
+    <p class="sub">Recent listing videos from big YouTube channels, matched to your area where possible. Good for spotting stock to co-broke.</p>
+    <div class="vids" id="fVids"><p class="hint">Loading…</p></div>
+  </div>
+</section>
+
+<!-- ================= AD BUILDER ================= -->
+<section class="pane" id="pane-ad" role="tabpanel" hidden>
+  <div class="card">
+    <h1>Listing ad builder</h1>
+    <p class="sub">Fill in the house once and get the portal ad, the WhatsApp and Facebook post, the Instagram caption and an Urdu version.</p>
+    <div class="grid g4">
+      <label>For<select id="aPurpose"><option>Sale</option><option>Rent</option></select></label>
+      <label>Type<select id="aType"><option>House</option><option>Plot</option><option>Flat</option><option>Commercial</option></select></label>
+      <label>Area<input id="aArea" list="areaList" placeholder="DHA Phase 2" autocomplete="off" /></label>
+      <label>City<select id="aCity"><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option></select></label>
+      <label>Size<span class="combo"><input id="aSize" type="number" inputmode="decimal" min="0" step="0.5" value="10" /><select id="aUnit"><option value="marla">Marla</option><option value="kanal">Kanal</option></select></span></label>
+      <label class="hh">Bedrooms<input id="aBeds" type="number" inputmode="numeric" min="0" max="20" value="5" /></label>
+      <label class="hh">Bathrooms<input id="aBaths" type="number" inputmode="numeric" min="0" max="20" value="6" /></label>
+      <label>Price<span class="combo"><input id="aPrice" type="number" inputmode="decimal" min="0" step="0.05" placeholder="6.5" /><select id="aPUnit"><option value="cr">Crore</option><option value="lakh">Lakh</option><option value="k">Thousand</option></select></span></label>
+    </div>
+    <div class="chips" id="aFeats" role="group" aria-label="Features">
+      <button type="button">Corner</button><button type="button">Park-facing</button><button type="button">Main boulevard</button><button type="button">Brand new</button>
+      <button type="button">Basement</button><button type="button">Solar</button><button type="button">Furnished</button><button type="button">Gas connection</button>
+      <button type="button">Double kitchen</button><button type="button">Servant quarter</button><button type="button">Near mosque</button><button type="button">Near school</button>
+      <button type="button">Near market</button><button type="button">Possession ready</button><button type="button">Bank finance possible</button>
+    </div>
+    <label>Anything else worth saying <small>(one line)</small><input id="aNotes" placeholder="e.g. imported fittings, 40 ft road, Margalla view" /></label>
+    <p class="check" id="aCheck" hidden></p>
+  </div>
+  <div class="out" id="aOut"></div>
+  <div class="row"><button class="btn btn--gold" type="button" id="aSave">+ Save to my listings</button></div>
+</section>
+
+<!-- ================= DEALS ================= -->
+<section class="pane" id="pane-deals" role="tabpanel" hidden>
+  <div class="stats" id="dStats"></div>
+  <div class="card due" id="dDue" hidden></div>
+  <div class="subtabs" role="tablist" aria-label="Deals">
+    <button type="button" data-sub="listings" class="is-on">🏠 Listings <b id="nL">0</b></button>
+    <button type="button" data-sub="buyers">🙋 Buyers <b id="nB">0</b></button>
+  </div>
+
+  <div id="sub-listings">
+    <details class="card add" id="addL">
+      <summary>+ Add a listing</summary>
+      <form id="formL" class="grid g4" autocomplete="off">
+        <input type="hidden" name="id" />
+        <label>For<select name="purpose"><option>Sale</option><option>Rent</option></select></label>
+        <label>Type<select name="type"><option>House</option><option>Plot</option><option>Flat</option><option>Commercial</option></select></label>
+        <label>Area<input name="area" list="areaList" required placeholder="DHA Phase 2" /></label>
+        <label>Size, marla<input name="marla" type="number" inputmode="decimal" min="0" step="0.5" placeholder="10" /></label>
+        <label>Price, crore<input name="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="6.5" /></label>
+        <label>Owner name<input name="owner" /></label>
+        <label>Owner phone<input name="phone" type="tel" inputmode="tel" placeholder="0300 1234567" /></label>
+        <label>Status<select name="status"><option>New</option><option>Marketing</option><option>Viewing</option><option>Offer</option><option>Token</option><option>Transfer</option><option>Sold</option><option>Dropped</option></select></label>
+        <label>Next follow-up<input name="next" type="date" /></label>
+        <label class="wide">Notes<input name="notes" placeholder="Beds, condition, demand flexibility, key with guard…" /></label>
+        <div class="row wide"><button class="btn btn--gold" type="submit">Save listing</button><button class="btn btn--ghost" type="reset">Clear</button></div>
+      </form>
+    </details>
+    <input class="search" id="qL" type="search" placeholder="Search listings" aria-label="Search listings" />
+    <div class="list" id="listL"></div>
+  </div>
+
+  <div id="sub-buyers" hidden>
+    <details class="card add" id="addB">
+      <summary>+ Add a buyer or tenant</summary>
+      <form id="formB" class="grid g4" autocomplete="off">
+        <input type="hidden" name="id" />
+        <label>Wants to<select name="purpose"><option value="Sale">Buy</option><option value="Rent">Rent</option></select></label>
+        <label>Type<select name="type"><option>House</option><option>Plot</option><option>Flat</option><option>Commercial</option></select></label>
+        <label class="wide">Areas <small>(comma between, blank = any)</small><input name="areas" placeholder="DHA Phase 2, Bahria Enclave" /></label>
+        <label>Size from, marla<input name="min" type="number" inputmode="decimal" min="0" step="0.5" placeholder="8" /></label>
+        <label>Size to, marla<input name="max" type="number" inputmode="decimal" min="0" step="0.5" placeholder="20" /></label>
+        <label>Budget up to, crore<input name="budget" type="number" inputmode="decimal" min="0" step="0.05" placeholder="7" /></label>
+        <label>Name<input name="name" /></label>
+        <label>Phone<input name="phone" type="tel" inputmode="tel" placeholder="0300 1234567" /></label>
+        <label>Status<select name="status"><option>New</option><option>Searching</option><option>Viewing</option><option>Offer</option><option>Token</option><option>Done</option><option>Dropped</option></select></label>
+        <label>Next follow-up<input name="next" type="date" /></label>
+        <label class="wide">Notes<input name="notes" placeholder="Overseas, needs possession by June, prefers corner…" /></label>
+        <div class="row wide"><button class="btn btn--gold" type="submit">Save buyer</button><button class="btn btn--ghost" type="reset">Clear</button></div>
+      </form>
+    </details>
+    <input class="search" id="qB" type="search" placeholder="Search buyers" aria-label="Search buyers" />
+    <div class="list" id="listB"></div>
+  </div>
+
+  <div class="card backup">
+    <h2>Backup</h2>
+    <p class="sub">Everything here lives only in this browser. Download a backup now and then, and load it on a new phone.</p>
+    <div class="row">
+      <button class="btn" type="button" id="bJson">Download backup</button>
+      <button class="btn" type="button" id="bCsv">Download spreadsheet (CSV)</button>
+      <label class="btn btn--ghost file">Load a backup<input type="file" id="bLoad" accept="application/json,.json" /></label>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMISSION ================= -->
+<section class="pane" id="pane-money" role="tabpanel" hidden>
+  <div class="card">
+    <h1>Commission and token money</h1>
+    <div class="seg" id="mKind" role="group" aria-label="Deal type"><button type="button" data-v="sale" class="is-on">Sale</button><button type="button" data-v="rent">Rental</button></div>
+    <div class="grid g3" id="mSale">
+      <label>Sale price<span class="combo"><input id="mPrice" type="number" inputmode="decimal" min="0" step="0.05" value="6.5" /><select id="mPUnit"><option value="cr">Crore</option><option value="lakh">Lakh</option></select></span></label>
+      <label>Your rate, % per side<input id="mRate" type="number" inputmode="decimal" min="0" max="10" step="0.1" placeholder="your rate" /></label>
+      <label>Sides you're paid by<select id="mSides"><option value="2">Buyer and seller</option><option value="1">One side</option></select></label>
+      <label>Co-broker's share of your commission, %<input id="mCo" type="number" inputmode="decimal" min="0" max="100" step="5" value="0" /></label>
+      <label>Token (bayana), % of price<input id="mToken" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="e.g. 10" /></label>
+    </div>
+    <div class="grid g3" id="mRent" hidden>
+      <label>Monthly rent, PKR<input id="mRentPm" type="number" inputmode="numeric" min="0" step="5000" value="150000" /></label>
+      <label>Commission, months of rent per side<input id="mMonths" type="number" inputmode="decimal" min="0" max="12" step="0.5" placeholder="your terms" /></label>
+      <label>Sides you're paid by<select id="mRSides"><option value="2">Tenant and landlord</option><option value="1">One side</option></select></label>
+    </div>
+    <div class="res" id="mOut"></div>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="../js/market.js?v=4" defer></script>
+<script src="../js/pricemodel.js?v=1" defer></script>
+<script src="deals.js?v=1" defer></script>
+</body>
+</html>
