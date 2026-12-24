@@ -29,6 +29,10 @@ jobs:
         # The coaching page is hidden for now: / is a copy of realtor/index.html without its <base>.
         run: python3 scripts/build_home.py
 
+      - name: Build the area price pages from the market data
+        # js/market.js is the one source for area prices; area-*.html are generated from it.
+        run: python3 scripts/build_areas.py
+
       - name: Build AI knowledge base
         # Rebuilds portfolio/data/ai-kb.json (what the "Ask AI" assistant answers from)
         # from the pages being deployed. If it fails, the committed copy ships instead.

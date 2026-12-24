@@ -195,7 +195,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <link rel="preload" href="assets/fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/manrope-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=77" />
+<link rel="stylesheet" href="css/style.css?v=78" />
 <link rel="stylesheet" href="css/enhance.css" />
 <link rel="stylesheet" href="css/upgrade.css?v=3" />
 <link rel="stylesheet" href="css/urdu.css?v=3" />
@@ -241,7 +241,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
     <a href="#portfolio" data-magnetic>Sold</a>
     <a href="#guides" data-magnetic>Guides</a>
     <a href="#faq" data-magnetic>FAQ</a>
-    <a href="#contact" class="nav__cta" data-magnetic>Work With Me</a>
   </nav>
   <a href="#valuation" class="nav__val" data-magnetic>Free Valuation →</a>
   <button class="nav__fav" id="navFav" type="button" aria-label="View saved homes" data-magnetic>
@@ -268,6 +267,8 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
   <a href="#areas">Area Guides</a>
   <a href="#budget">Budget Matcher</a>
   <a href="#market">Market Data</a>
+  <a href="#dealdesk">Fair Price Check</a>
+  <a href="area-prices.html">House Prices by Area</a>
   <a href="#city3d">City in 3D</a>
   <a href="#guides">Guides</a>
   <a href="#faq">FAQ</a>
@@ -278,7 +279,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
   <a href="transfer-costs.html">Transfer Costs</a>
   <a href="marla-calculator.html">Marla Calculator</a>
   <a href="size.html">How Big Is It, Really?</a>
-  <a href="#contact">Work With Me</a>
 </nav>
 
 <main id="top">
@@ -1095,10 +1095,94 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
       <p class="market__label">Every area I cover, by price per marla — tap one to load it</p>
       <div class="market__bars" id="mktBars"><!-- injected --></div>
     </div>
+    <footer class="market__more" data-reveal><a class="chip" href="area-prices.html">Full price guide for every area →</a></footer>
 
     <p class="market__disc" data-reveal>Indicative figures compiled from my own closings and area comparables as of
     <span id="mktStamp">today</span> — not a live index. Plot-level pricing swings hard on block, road width and
     condition, so treat these as the starting point of a conversation, not a quote.</p>
+  </section>
+
+  <!-- ======= DEAL DESK: fair price check + rent or buy ======= -->
+  <section class="deal" id="dealdesk" aria-labelledby="deal-h">
+    <div class="deal__head">
+      <p class="section-eyebrow" data-reveal>Deal Desk</p>
+      <h2 class="section-title" id="deal-h" data-reveal>Is that price <em class="gold-italic">fair?</em></h2>
+      <p class="deal__lead" data-reveal>Saw a house on Zameen, Graana or a WhatsApp group? Put in the area, size and asking price and see how it compares with what that area typically goes for, what it would rent for, and whether renting or buying works out better for you.</p>
+    </div>
+
+    <div class="deal__panel glass" data-reveal>
+      <div class="deal__tabs" role="tablist" aria-label="Deal desk tools">
+        <button class="deal__tab is-active" type="button" role="tab" id="ddTabFair" aria-controls="ddFair" aria-selected="true" data-tab="fair">⚖️ Fair price check</button>
+        <button class="deal__tab" type="button" role="tab" id="ddTabRent" aria-controls="ddRent" aria-selected="false" data-tab="rent">🏠 Rent or buy?</button>
+      </div>
+
+      <div class="deal__inputs">
+        <label class="deal__field">Area
+          <select id="ddArea" aria-label="Area"></select>
+        </label>
+        <div class="deal__field">
+          <span class="deal__lab">Size</span>
+          <div class="deal__combo">
+            <input id="ddSize" type="number" inputmode="decimal" min="1" max="400" step="0.5" value="10" aria-label="Size" />
+            <div class="deal__seg" id="ddUnit" role="group" aria-label="Size unit">
+              <button type="button" data-u="marla" class="is-on" aria-pressed="true">Marla</button>
+              <button type="button" data-u="kanal" aria-pressed="false">Kanal</button>
+            </div>
+          </div>
+        </div>
+        <div class="deal__field">
+          <span class="deal__lab">Asking price</span>
+          <div class="deal__combo">
+            <input id="ddPrice" type="number" inputmode="decimal" min="0" step="0.05" placeholder="e.g. 7.5" aria-label="Asking price" />
+            <div class="deal__seg" id="ddPUnit" role="group" aria-label="Price unit">
+              <button type="button" data-u="cr" class="is-on" aria-pressed="true">Crore</button>
+              <button type="button" data-u="lakh" aria-pressed="false">Lakh</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="deal__hint" id="ddHint">Leave the price empty to see what a house this size typically costs there.</p>
+
+      <div class="deal__pane" id="ddFair" role="tabpanel" aria-labelledby="ddTabFair">
+        <div class="deal__out" id="ddFairOut" aria-live="polite" data-ur-own></div>
+        <label class="deal__field deal__field--link">Listing link <small>(optional, so I can look at it)</small>
+          <input id="ddLink" type="url" inputmode="url" placeholder="https://www.zameen.com/Property/…" aria-label="Listing link" />
+        </label>
+      </div>
+
+      <div class="deal__pane" id="ddRent" role="tabpanel" aria-labelledby="ddTabRent" hidden>
+        <div class="deal__out" id="ddRentOut" aria-live="polite" data-ur-own></div>
+        <div class="deal__assume" aria-label="Your assumptions">
+          <label class="deal__field">Years you plan to stay <b id="ddYearsOut">7</b>
+            <input id="ddYears" type="range" min="1" max="20" step="1" value="7" aria-label="Years you plan to stay" />
+          </label>
+          <label class="deal__field">Down payment <b id="ddDownOut">30%</b>
+            <input id="ddDown" type="range" min="0" max="100" step="5" value="30" aria-label="Down payment percentage" />
+          </label>
+          <label class="deal__field">Finance rate, % a year
+            <input id="ddRate" type="number" inputmode="decimal" min="0" max="40" step="0.25" value="14" aria-label="Finance rate per year" />
+          </label>
+          <label class="deal__field">Price growth, % a year
+            <input id="ddGrow" type="number" inputmode="decimal" min="-10" max="40" step="0.5" aria-label="Price growth per year" />
+          </label>
+          <label class="deal__field">Monthly rent, PKR
+            <input id="ddRentPm" type="number" inputmode="numeric" min="0" step="5000" aria-label="Monthly rent in rupees" />
+          </label>
+          <label class="deal__field">Your savings could earn, % a year
+            <input id="ddEarn" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="10" aria-label="Return on savings per year" />
+          </label>
+          <label class="deal__field">Taxes and fees to buy, then sell, % of price
+            <input id="ddCosts" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="6" aria-label="Taxes and fees to buy and later sell, percent of price" />
+          </label>
+        </div>
+      </div>
+
+      <div class="deal__actions">
+        <a class="btn btn--wa" id="ddWa" href="https://wa.me/16134083945" target="_blank" rel="noopener">Ask Adeel to check this deal <span class="btn__arrow">→</span></a>
+        <button class="btn btn--ghost btn--sm" id="ddShare" type="button" data-ur-own>🔗 Share this result</button>
+      </div>
+    </div>
+    <p class="deal__disc" data-reveal>Indicative figures for built houses, from the same area data as the market section above, not a live index. Corner and park-facing plots, new builds and grey structures can sit well above or below. Rent-or-buy figures use the assumptions you set and a 20-year finance term; banks' terms vary, and the <a href="transfer-costs.html">transfer cost calculator</a> shows the taxes in detail.</p>
   </section>
 
   <!-- ======= THE CITY IN 3D ======= -->
@@ -1928,7 +2012,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <script src="js/lead-relay.js?v=3"></script>
 <script src="js/main.js?v=25"></script>
 <script src="js/hero-search.js?v=2" defer></script>
-<script src="js/urdu.js?v=7" defer></script>
+<script src="js/urdu.js?v=8" defer></script>
 <script src="js/compare-homes.js?v=1" defer></script>
 <script src="js/palette.js?v=3" defer></script>
 <script type="importmap">
@@ -1972,6 +2056,7 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <script src="js/currency.js?v=4" defer></script>
 <script src="js/market.js?v=4" defer></script>
 <script src="js/budget.js?v=3" defer></script>
+<script src="js/dealdesk.js?v=1" defer></script>
 <script>
   /* Service worker: offline fallback + instant repeat visits.
      Relative scope so it works on both the Pages sub-path and pakistani.luxury. */
@@ -1986,6 +2071,6 @@ window.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0|
 <!-- anonymous visit stats (same as the coach page) -->
 <script src="coach/config.js?v=10"></script>
 <script src="coach/live.js?v=37" defer></script>
-<script src="coach/extras.js?v=21" defer></script>
+<script src="coach/extras.js?v=22" defer></script>
 </body>
 </html>

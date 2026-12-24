@@ -22,7 +22,7 @@
   PATH = PATH.replace(/index\.html$/, "");
   if (/^\/(stats|mystery|admin)\/|^\/jobs\/hq\/|ping\.html$/.test(PATH)) return;
 
-  var SITE = /^\/$|^\/realtor\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs|marla-calculator)\.html/.test(PATH) ? "realtor"
+  var SITE = /^\/$|^\/realtor\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs|marla-calculator|area-[a-z0-9-]+)\.html/.test(PATH) ? "realtor"
     : /^\/actor\//.test(PATH) ? "actor" : /^\/teacher\//.test(PATH) ? "teacher" : /^\/mangoes\//.test(PATH) ? "mangoes"
     : /^\/saleem\//.test(PATH) ? "saleem" : /^\/giveaway\//.test(PATH) ? "giveaway"
     : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : /^\/(cv|share)\//.test(PATH) ? "cv" : "coach";

@@ -236,7 +236,7 @@ document.getElementById("share").addEventListener("click", function () {{
 </script>
 <script src="../../coach/config.js?v=10"></script>
 <script src="../../coach/live.js?v=37" defer></script>
-<script src="../../coach/extras.js?v=21" defer></script>
+<script src="../../coach/extras.js?v=22" defer></script>
 </body>
 </html>
 """.format(

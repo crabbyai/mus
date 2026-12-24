@@ -3904,3 +3904,98 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 }
 html[dir="rtl"] .meet__reel { direction: rtl; }
 .meet__dlg { margin: auto; inset: 0; }
+
+/* ============ DEAL DESK (fair price + rent or buy) ============ */
+.deal {
+  padding: clamp(4.5rem, 9vw, 7rem) 6vw clamp(2.5rem, 5vw, 4rem);
+  background: radial-gradient(120% 80% at 50% 0%, rgba(201,164,92,0.08), transparent 60%), linear-gradient(180deg, #0c1226, var(--ink));
+}
+.deal__head { text-align: center; max-width: 50rem; margin: 0 auto 2.2rem; }
+.deal__lead { color: #c9cedb; }
+.deal__panel { max-width: 62rem; margin: 0 auto; padding: 1.4rem clamp(1rem, 3vw, 2rem) 1.6rem; }
+.deal__tabs { display: flex; gap: 0.4rem; padding: 0.3rem; border-radius: 99px; background: rgba(0,0,0,0.25); width: max-content; max-width: 100%; margin: 0 auto 1.4rem; }
+.deal__tab {
+  border: 0; background: transparent; color: var(--cream); font: 600 0.82rem var(--sans);
+  padding: 0.6rem 1.2rem; border-radius: 99px; cursor: pointer; transition: background .3s, color .3s; white-space: nowrap;
+}
+.deal__tab.is-active { background: var(--gold); color: var(--ink); }
+.deal__inputs { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; gap: 0.9rem; }
+.deal__field, .deal__lab { display: block; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.deal__field { display: flex; flex-direction: column; gap: 0.4rem; }
+.deal__field b { color: var(--gold-bright); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
+.deal__field small { text-transform: none; letter-spacing: 0; font-size: 0.72rem; }
+.deal__lab { margin-bottom: 0.4rem; }
+.deal select, .deal input[type=number], .deal input[type=url] {
+  width: 100%; min-width: 0; background: rgba(5,9,20,0.6); color: var(--cream);
+  border: 1px solid rgba(243,238,227,0.16); border-radius: 12px; padding: 0.75rem 0.9rem;
+  font: 500 1rem var(--sans); letter-spacing: 0; text-transform: none;
+}
+.deal select:focus, .deal input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,164,92,0.18); }
+.deal select optgroup, .deal select option { background: var(--ink-2); }
+.deal input[type=range] { width: 100%; accent-color: var(--gold); }
+.deal__combo { display: flex; gap: 0.4rem; }
+.deal__combo input { flex: 1 1 auto; }
+.deal__seg { display: flex; border: 1px solid rgba(243,238,227,0.16); border-radius: 12px; overflow: hidden; flex: 0 0 auto; }
+.deal__seg button { border: 0; background: transparent; color: var(--muted); font: 600 0.75rem var(--sans); padding: 0 0.7rem; cursor: pointer; }
+.deal__seg button.is-on { background: rgba(201,164,92,0.18); color: var(--gold-bright); }
+.deal__hint { font-size: 0.75rem; color: var(--muted); margin: 0.7rem 0 1.1rem; }
+.deal__field--link { margin-top: 1.2rem; }
+.deal__assume { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.9rem; margin-bottom: 1.3rem; }
+
+.deal__out { min-height: 6rem; }
+.deal__verdict { border-radius: 14px; padding: 1rem 1.2rem; border: 1px solid; display: flex; flex-direction: column; gap: 0.25rem; }
+.deal__verdict strong { font-family: var(--serif); font-weight: 500; font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.25; }
+.deal__verdict span { color: #d6dae4; font-size: 0.92rem; }
+.deal__verdict.is-gold { border-color: rgba(201,164,92,0.45); background: rgba(201,164,92,0.08); } .deal__verdict.is-gold strong { color: var(--gold-bright); }
+.deal__verdict.is-green { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.07); } .deal__verdict.is-green strong { color: #6ee7b7; }
+.deal__verdict.is-amber { border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.07); } .deal__verdict.is-amber strong { color: #fcd34d; }
+.deal__verdict.is-red { border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.08); } .deal__verdict.is-red strong { color: #fca5a5; }
+
+.deal__gauge { position: relative; height: 2.9rem; margin: 1.3rem 0 0.4rem; }
+.deal__gauge::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 8px; border-radius: 9px;
+  background: linear-gradient(90deg, rgba(248,113,113,0.55), rgba(52,211,153,0.5) 30%, rgba(201,164,92,0.6) 50%, rgba(251,191,36,0.55) 72%, rgba(248,113,113,0.6)); opacity: 0.55; }
+.deal__gband { position: absolute; top: 0.3rem; height: 14px; border-radius: 9px; border: 2px solid var(--gold-bright); background: rgba(232,200,126,0.18); }
+.deal__gmark { position: absolute; top: 0; transform: translateX(-50%); transition: left .5s cubic-bezier(.2,.8,.2,1); }
+.deal__gmark i { display: block; width: 4px; height: 1.4rem; border-radius: 3px; background: var(--cream); box-shadow: 0 0 0 3px rgba(10,15,30,0.8), 0 0 14px currentColor; }
+.deal__gmark.is-red { color: #f87171; } .deal__gmark.is-green { color: #34d399; } .deal__gmark.is-amber { color: #fbbf24; } .deal__gmark.is-gold { color: var(--gold-bright); }
+.deal__gl, .deal__gh { position: absolute; bottom: 0; font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
+.deal__gl { left: 0; } .deal__gh { right: 0; }
+[dir=rtl] .deal__gauge { direction: ltr; }
+[dir=rtl] .deal__gauge .deal__gl { left: 0; right: auto; } [dir=rtl] .deal__gauge .deal__gh { right: 0; left: auto; }
+
+.deal__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 1rem 0 0; }
+.deal__stats > div { background: rgba(0,0,0,0.22); border: 1px solid rgba(243,238,227,0.07); border-radius: 12px; padding: 0.75rem 0.9rem; }
+.deal__stats dt { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+.deal__stats dd { margin: 0; font-weight: 600; color: var(--cream); font-size: 0.95rem; line-height: 1.35; }
+.deal__stats dd small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; margin-top: 0.15rem; }
+.deal__note { margin-top: 1rem; color: #c9cedb; font-size: 0.88rem; line-height: 1.65; }
+.deal__src, .deal__empty { margin-top: 0.6rem; font-size: 0.72rem; color: var(--muted); }
+
+.deal__chart { margin: 1rem 0 0; }
+.deal__chart svg { width: 100%; height: 11rem; display: block; background: rgba(0,0,0,0.2); border-radius: 12px; }
+.deal__chart path { fill: none; stroke-width: 2.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.deal__lbuy { stroke: var(--gold-bright); } .deal__lrent { stroke: #6ee7b7; stroke-dasharray: 6 5; }
+.deal__zero { stroke: rgba(243,238,227,0.2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.deal__chart figcaption { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 0.5rem; font-size: 0.72rem; color: var(--muted); }
+.deal__chart figcaption span::before { content: ""; display: inline-block; width: 1.1rem; height: 3px; border-radius: 2px; vertical-align: middle; margin-inline-end: 0.4rem; }
+.deal__kbuy::before { background: var(--gold-bright); } .deal__krent::before { background: #6ee7b7; }
+.deal__chart .deal__kx { margin-inline-start: auto; } .deal__chart .deal__kx::before { display: none; }
+
+.deal__actions { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-top: 1.4rem; }
+.deal__disc { max-width: 52rem; margin: 1.4rem auto 0; text-align: center; font-size: 0.72rem; line-height: 1.7; color: var(--muted); }
+.deal__disc a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+
+#ddRent .deal__out { margin-bottom: 1.3rem; }
+.deal__combo input { min-width: 4.5rem; }
+@media (max-width: 760px) {
+  .deal__inputs { grid-template-columns: 1fr; gap: 0.8rem; }
+  .deal__assume { grid-template-columns: 1fr 1fr; gap: 0.8rem 0.7rem; }
+  .deal__assume > :nth-child(-n+2) { grid-column: 1 / -1; }
+  .deal__assume .deal__field { justify-content: space-between; }
+  .deal__seg button { padding: 0 0.95rem; }
+  .deal__stats { grid-template-columns: 1fr 1fr; }
+  .deal__actions .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (max-width: 380px) { .deal__tab { padding: 0.55rem 0.8rem; font-size: 0.76rem; } }
+.market__more { text-align: center; margin-top: 1.2rem; }
+.deal__guide { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
