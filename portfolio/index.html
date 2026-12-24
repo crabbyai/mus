@@ -187,7 +187,7 @@
 <link rel="preload" href="assets/fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/manrope-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/style.css?v=78" />
+<link rel="stylesheet" href="css/style.css?v=79" />
 <link rel="stylesheet" href="css/enhance.css" />
 <link rel="stylesheet" href="css/upgrade.css?v=3" />
 <link rel="stylesheet" href="css/urdu.css?v=3" />
@@ -246,11 +246,11 @@
   <button class="mobile-menu__search" type="button" data-quickjump>⌕ Search the site</button>
   <a href="#marketwatch">Live Listings</a>
   <a href="#about">About</a>
-  <a href="#meet">Meet Me</a>
   <a href="#credentials">Credentials</a>
   <a href="#services">Services</a>
   <a href="#tools">Finance Calculator</a>
   <a href="#valuation">Free Valuation</a>
+  <a href="#listwithme">List Your Property</a>
   <a href="#process">How I Work</a>
   <a href="#featured">Featured Listing</a>
   <a href="#forum">Community</a>
@@ -437,30 +437,6 @@
       </ul>
       <a href="#contact" class="btn btn--gold" data-reveal data-magnetic>Let's Find Your Home <span class="btn__arrow">→</span></a>
     </div>
-  </section>
-
-  <!-- ======= MEET ME (photos) ======= -->
-  <section class="meet" id="meet" aria-labelledby="meet-h">
-    <div class="meet__head">
-      <p class="section-eyebrow" data-reveal>Meet Me in Person</p>
-      <h2 class="section-title" id="meet-h" data-reveal>The face behind <em class="gold-italic">every deal</em></h2>
-      <p class="meet__intro" data-reveal>You deal with me directly, not a call centre or a junior who hands you on. These are recent photos, so you know exactly who will meet you at the gate.</p>
-    </div>
-    <div class="meet__reel" id="meetReel">
-      <button class="meet__ph" type="button" data-full="coach/assets/lobby-2.jpg" aria-label="Enlarge photo 1 of 6"><picture><source srcset="assets/meet/lobby-2.webp" type="image/webp" /><img src="assets/meet/lobby-2.jpg" alt="Adeel Rahman in a navy blazer and sunglasses in a hotel lobby" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
-      <button class="meet__ph" type="button" data-full="coach/assets/lights-1.jpg" aria-label="Enlarge photo 2 of 6"><picture><source srcset="assets/meet/lights-1.webp" type="image/webp" /><img src="assets/meet/lights-1.jpg" alt="Adeel Rahman under the chandeliers of a hotel lobby" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
-      <button class="meet__ph" type="button" data-full="coach/assets/mirror.jpg" aria-label="Enlarge photo 3 of 6"><picture><source srcset="assets/meet/mirror.webp" type="image/webp" /><img src="assets/meet/mirror.jpg" alt="Adeel Rahman in a striped shirt, mirror photo" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
-      <button class="meet__ph" type="button" data-full="coach/assets/lobby-3.jpg" aria-label="Enlarge photo 4 of 6"><picture><source srcset="assets/meet/lobby-3.webp" type="image/webp" /><img src="assets/meet/lobby-3.jpg" alt="Adeel Rahman in a hotel lobby, navy blazer and striped shirt" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
-      <button class="meet__ph" type="button" data-full="coach/assets/take-3.jpg" aria-label="Enlarge photo 5 of 6"><picture><source srcset="assets/meet/take-3.webp" type="image/webp" /><img src="assets/meet/take-3.jpg" alt="Adeel Rahman, close-up mirror photo in a navy blazer" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
-      <button class="meet__ph" type="button" data-full="coach/assets/lobby-1.jpg" aria-label="Enlarge photo 6 of 6"><picture><source srcset="assets/meet/lobby-1.webp" type="image/webp" /><img src="assets/meet/lobby-1.jpg" alt="Adeel Rahman in sunglasses in a marble hotel lobby" width="520" height="693" loading="lazy" decoding="async" /></picture></button>
-    </div>
-    <footer class="meet__cta" data-reveal><a class="btn btn--wa" href="https://wa.me/16134083945?text=Assalam%20o%20Alaikum%20Adeel%2C%20I%27d%20like%20to%20meet%20you%20for%20a%20viewing." target="_blank" rel="noopener">Meet me for a viewing <span class="btn__arrow">→</span></a></footer>
-    <dialog class="meet__dlg" id="meetDlg" aria-label="Photo of Adeel Rahman">
-      <img id="meetBig" src="" alt="" width="1100" height="1467" />
-      <button class="meet__x" type="button" id="meetX" aria-label="Close">✕</button>
-      <button class="meet__nav meet__nav--prev" type="button" id="meetPrev" aria-label="Previous photo">‹</button>
-      <button class="meet__nav meet__nav--next" type="button" id="meetNext" aria-label="Next photo">›</button>
-    </dialog>
   </section>
 
   <!-- ======= CREDENTIALS / MBA ======= -->
@@ -715,6 +691,105 @@
         <p class="tool-note">Ranges reflect current asking prices. Final value depends on plot facing, construction quality and market timing. I'll give you an exact figure in person — I take on a limited number of free valuations each week, so message early to reserve yours.</p>
       </div>
     </div>
+  </section>
+
+  <!-- ======= LIST YOUR PROPERTY (seller intake) ======= -->
+  <section class="lst" id="listwithme" aria-labelledby="lst-h">
+    <div class="lst__head">
+      <p class="section-eyebrow" data-reveal>Selling or Renting Out?</p>
+      <h2 class="section-title" id="lst-h" data-reveal>List your property <em class="gold-italic">with me</em></h2>
+      <p class="lst__lead" data-reveal>Tell me about your house, plot or flat in under a minute. It reaches me on WhatsApp with everything I need, so I can come back to you with a price and a plan instead of twenty questions.</p>
+    </div>
+    <form class="lst__form glass" id="lstForm" data-reveal novalidate>
+      <div class="lst__row">
+        <div class="lst__f"><span class="lst__lab">I want to</span>
+          <div class="lst__seg" data-name="purpose" role="group" aria-label="Sell or rent out">
+            <button type="button" data-v="Sell" class="is-on" aria-pressed="true">Sell</button>
+            <button type="button" data-v="Rent out" aria-pressed="false">Rent out</button>
+          </div>
+        </div>
+        <div class="lst__f"><span class="lst__lab">Property</span>
+          <div class="lst__seg" data-name="type" role="group" aria-label="Property type">
+            <button type="button" data-v="House" class="is-on" aria-pressed="true">House</button>
+            <button type="button" data-v="Plot" aria-pressed="false">Plot</button>
+            <button type="button" data-v="Flat" aria-pressed="false">Flat</button>
+            <button type="button" data-v="Commercial" aria-pressed="false">Commercial</button>
+          </div>
+        </div>
+      </div>
+      <div class="lst__row">
+        <label class="lst__f lst__f--grow">Area or society
+          <input name="area" list="lstAreas" autocomplete="off" required placeholder="e.g. DHA Phase 2, Islamabad" aria-label="Area or society" />
+        </label>
+        <div class="lst__f"><span class="lst__lab">Size</span>
+          <div class="lst__combo">
+            <input name="size" type="number" inputmode="decimal" min="0" step="0.5" placeholder="10" aria-label="Size" />
+            <div class="lst__seg" data-name="unit" role="group" aria-label="Size unit">
+              <button type="button" data-v="marla" class="is-on" aria-pressed="true">Marla</button>
+              <button type="button" data-v="kanal" aria-pressed="false">Kanal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <datalist id="lstAreas"></datalist>
+      <div class="lst__row lst__house">
+        <label class="lst__f">Bedrooms
+          <input name="beds" type="number" inputmode="numeric" min="0" max="20" placeholder="5" aria-label="Bedrooms" />
+        </label>
+        <div class="lst__f lst__f--grow"><span class="lst__lab">Condition</span>
+          <div class="lst__seg" data-name="condition" role="group" aria-label="Condition">
+            <button type="button" data-v="Brand new" aria-pressed="false">Brand new</button>
+            <button type="button" data-v="Good" class="is-on" aria-pressed="true">Good</button>
+            <button type="button" data-v="Needs work" aria-pressed="false">Needs work</button>
+          </div>
+        </div>
+      </div>
+      <div class="lst__f"><span class="lst__lab">What makes it stand out</span>
+        <div class="lst__chips" data-name="features" role="group" aria-label="Features">
+          <button type="button" data-v="Corner" aria-pressed="false">Corner</button>
+          <button type="button" data-v="Park-facing" aria-pressed="false">Park-facing</button>
+          <button type="button" data-v="Main road" aria-pressed="false">Main road</button>
+          <button type="button" data-v="Basement" aria-pressed="false">Basement</button>
+          <button type="button" data-v="Solar" aria-pressed="false">Solar</button>
+          <button type="button" data-v="Furnished" aria-pressed="false">Furnished</button>
+          <button type="button" data-v="Gas connection" aria-pressed="false">Gas connection</button>
+          <button type="button" data-v="Possession ready" aria-pressed="false">Possession ready</button>
+        </div>
+      </div>
+      <div class="lst__row">
+        <div class="lst__f"><span class="lst__lab">Price in mind <small>(optional)</small></span>
+          <div class="lst__combo">
+            <input name="price" type="number" inputmode="decimal" min="0" step="0.05" placeholder="e.g. 6.5" aria-label="Price in mind" />
+            <div class="lst__seg" data-name="punit" role="group" aria-label="Price unit">
+              <button type="button" data-v="Crore" class="is-on" aria-pressed="true">Crore</button>
+              <button type="button" data-v="Lakh" aria-pressed="false">Lakh</button>
+            </div>
+          </div>
+        </div>
+        <div class="lst__f lst__f--grow"><span class="lst__lab">When</span>
+          <div class="lst__seg" data-name="when" role="group" aria-label="Timeline">
+            <button type="button" data-v="As soon as possible" aria-pressed="false">ASAP</button>
+            <button type="button" data-v="In 1 to 3 months" class="is-on" aria-pressed="true">1–3 months</button>
+            <button type="button" data-v="Just checking the price" aria-pressed="false">Just checking</button>
+          </div>
+        </div>
+      </div>
+      <div class="lst__row">
+        <label class="lst__f lst__f--grow">Your name
+          <input name="name" autocomplete="name" placeholder="Name" aria-label="Your name" />
+        </label>
+        <label class="lst__f lst__f--grow"><span class="lst__lab">Anything else <small>(optional)</small></span>
+          <input name="notes" placeholder="e.g. tenant until March, two units" aria-label="Anything else" />
+        </label>
+      </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="lst__hp" aria-hidden="true" />
+      <div class="lst__est" id="lstEst" aria-live="polite" data-ur-own></div>
+      <div class="lst__go">
+        <button class="btn btn--wa" type="submit">Send my property to Adeel <span class="btn__arrow">→</span></button>
+        <p class="lst__small">Opens WhatsApp with your details filled in. Then send a few photos in the same chat.</p>
+      </div>
+      <p class="lst__err" id="lstErr" role="alert" hidden>Please add the area or society.</p>
+    </form>
   </section>
 
   <!-- ======= SERVICES ======= -->
@@ -2002,9 +2077,9 @@
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/lead-relay.js?v=3"></script>
-<script src="js/main.js?v=25"></script>
+<script src="js/main.js?v=26"></script>
 <script src="js/hero-search.js?v=2" defer></script>
-<script src="js/urdu.js?v=8" defer></script>
+<script src="js/urdu.js?v=9" defer></script>
 <script src="js/compare-homes.js?v=1" defer></script>
 <script src="js/palette.js?v=3" defer></script>
 <script type="importmap">
@@ -2049,6 +2124,8 @@
 <script src="js/market.js?v=4" defer></script>
 <script src="js/budget.js?v=3" defer></script>
 <script src="js/dealdesk.js?v=1" defer></script>
+<script src="js/pricemodel.js?v=1" defer></script>
+<script src="js/listwithme.js?v=1" defer></script>
 <script>
   /* Service worker: offline fallback + instant repeat visits.
      Relative scope so it works on both the Pages sub-path and pakistani.luxury. */

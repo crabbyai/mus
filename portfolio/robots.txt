@@ -14,6 +14,7 @@ User-agent: *
 Allow: /
 Disallow: /mystery/
 Disallow: /jobs/hq/
+Disallow: /deals/
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
