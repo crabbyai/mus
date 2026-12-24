@@ -210,13 +210,8 @@ if (grid) PROPERTIES.forEach((p, i) => {
         <span class="card__price"><em>Closed at</em>${p.price}</span>
         <span class="card__view">View Story →</span>
       </div>
-      <button class="card__tour-btn" type="button">⌂ Build Me One Like This</button>
     </div>`;
   card.addEventListener("click", () => openLightbox(i));
-  card.querySelector(".card__tour-btn").addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (window.LikeThis) window.LikeThis.open(i);
-  });
   guardImage(card.querySelector(".card__media img"), i, p.title);
   grid.appendChild(card);
 });
@@ -286,7 +281,8 @@ if (HAS_LENIS && HAS_GSAP) {
 /* ---------- HERO INTRO ---------- */
 function heroIntro() {
   const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-  tl.to(".hero__title .line > span", { y: 0, duration: 1.3, stagger: 0.12 })
+  // Switching language re-renders the title lines; "hero-in" keeps the new ones visible.
+  tl.to(".hero__title .line > span", { y: 0, duration: 1.3, stagger: 0.12, onComplete: () => document.documentElement.classList.add("hero-in") })
     .fromTo(".hero__portrait", { opacity: 0, y: 60, rotate: 2 }, { opacity: 1, y: 0, rotate: 0, duration: 1.4 }, 0.3)
     .to(".hero__eyebrow, .hero__sub, .hsearch, .hero__actions", { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.6)
     .to(".hero__stat", { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, onComplete: runCounters }, 0.9);
@@ -465,15 +461,6 @@ function openLightbox(i) {
     lbWa.href = `https://wa.me/16134083945?text=${encodeURIComponent(msg)}`;
   }
 
-  // this house is sold — the useful offer is another one exactly like it
-  const tourBtn = document.getElementById("lbTourBtn");
-  if (tourBtn) {
-    tourBtn.innerHTML = '<span class="lightbox__tour-ico">⌂</span> Build Me One Like This';
-    tourBtn.onclick = () => {
-      closeLightbox();
-      if (window.LikeThis) window.LikeThis.open(i);
-    };
-  }
 }
 function closeLightbox() {
   // The tool pages load this script but have no lightbox, and the Escape
@@ -675,14 +662,6 @@ function openDealLightbox(d, i) {
   const has3d = window.Estate3D && window.Estate3D.openViewerByType(DEAL_MODELS[i] || "modern", media);
   if (hint) hint.style.display = has3d ? "block" : "none";
 
-  const tourBtn = document.getElementById("lbTourBtn");
-  if (tourBtn) {
-    tourBtn.innerHTML = '<span class="lightbox__tour-ico">⌂</span> Build Me One Like This';
-    tourBtn.onclick = () => {
-      closeLightbox();
-      if (window.LikeThis) window.LikeThis.openFromText(d.title + " " + (d.specs || ""), d.loc || d.title);
-    };
-  }
 }
 
 const dealsGrid = document.getElementById("dealsGrid");
@@ -807,13 +786,9 @@ function renderStaticDeals() {
           <a class="btn btn--wa" href="${wa}" target="_blank" rel="noopener">WhatsApp Now</a>
           <a class="btn btn--ghost btn--sm" href="https://wa.me/16134083945?text=Assalam%20o%20Alaikum%20Adeel%2C%20I%27d%20like%20to%20call%20you%20on%20WhatsApp.%20When%20is%20a%20good%20time%3F" target="_blank" rel="noopener">WhatsApp call</a>
         </div>
-        <button class="card__tour-btn deal__tour-btn" type="button">⌂ Build Me One Like This</button>
       </div>`;
     dealsGrid.appendChild(el);
     el.querySelector(".deal__media").addEventListener("click", () => openDealLightbox(d, di));
-    el.querySelector(".deal__tour-btn").addEventListener("click", () => {
-      if (window.LikeThis) window.LikeThis.openFromText(d.title + " " + (d.specs || ""), d.loc || d.title);
-    });
     el.querySelector(".deal__media img").addEventListener("error", function () {
       this.style.display = "none";
     }, { once: true });
@@ -1346,7 +1321,7 @@ if (alertForm) {
   const el = (id) => document.getElementById(id);
   const badge = el("spotBadge"), loc = el("spotLoc"), title = el("spotTitle"),
     tags = el("spotTags"), specs = el("spotSpecs"), price = el("spotPrice"),
-    wa = el("spotWa"), tourBtn = el("spotTour"), threeBtn = el("spot3d"),
+    wa = el("spotWa"), threeBtn = el("spot3d"),
     dots = el("spotDots"), prev = el("spotPrev"), next = el("spotNext");
   let idx = 0;
 
@@ -1376,10 +1351,6 @@ if (alertForm) {
 
   prev.addEventListener("click", () => go(idx - 1));
   next.addEventListener("click", () => go(idx + 1));
-  tourBtn.addEventListener("click", () => {
-    const d = HOT_DEALS[idx];
-    if (window.LikeThis) window.LikeThis.openFromText(d.title + " " + (d.specs || ""), d.loc || d.title);
-  });
   threeBtn.addEventListener("click", () => openDealLightbox(HOT_DEALS[idx], idx));
 
   render();
@@ -1451,4 +1422,42 @@ if (alertForm) {
   valArea.addEventListener("change", updateResult);
   valSize.addEventListener("change", updateResult);
   syncAreaOptions();
+})();
+
+/* ============================================================
+   MEET ME — tap a photo to see it large (native <dialog>)
+   ============================================================ */
+(() => {
+  const reel = document.getElementById("meetReel"), dlg = document.getElementById("meetDlg");
+  if (!reel || !dlg || typeof dlg.showModal !== "function") return;
+  const big = document.getElementById("meetBig");
+  const items = [...reel.querySelectorAll(".meet__ph")];
+  let at = 0;
+  const show = (i) => {
+    at = (i + items.length) % items.length;
+    const b = items[at], img = b.querySelector("img");
+    big.src = b.getAttribute("data-full");
+    big.alt = img ? img.alt : "";
+  };
+  items.forEach((b, i) => b.addEventListener("click", () => {
+    show(i);
+    if (lenis) lenis.stop();
+    dlg.showModal();
+  }));
+  document.getElementById("meetPrev").addEventListener("click", () => show(at - 1));
+  document.getElementById("meetNext").addEventListener("click", () => show(at + 1));
+  document.getElementById("meetX").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });   // tap outside the photo
+  dlg.addEventListener("close", () => { if (lenis) lenis.start(); });
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show(at + (document.dir === "rtl" ? -1 : 1));
+    else if (e.key === "ArrowLeft") show(at + (document.dir === "rtl" ? 1 : -1));
+  });
+  let x0 = null;
+  dlg.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener("touchend", (e) => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+  });
 })();
