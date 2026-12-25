@@ -66,7 +66,7 @@ Languages: English, Urdu
 - Plot sizes compared to scale (Marla, Kanal): https://crabbyai.github.io/mus/size.html
 - Marla, kanal and square feet converter (225, 250 or 272.25 sq ft per marla): https://crabbyai.github.io/mus/marla-calculator.html
 - Transfer cost calculator: https://crabbyai.github.io/mus/transfer-costs.html
-- Somerset Towers, Karachi (twin seafront towers joined by a sky bridge, a concept design presented by Adeel Rahman: studio, 1, 2 and 3 bed floor plans with room sizes, 3D tour, the view from any floor, 60+ amenities, a payment planner and register-your-interest; prices not yet published): https://crabbyai.github.io/mus/somerset/
+- Somerset Towers, Karachi (twin seafront towers joined by a sky bridge, a concept design presented by Adeel Rahman: studio, 1, 2 and 3 bed floor plans with room sizes, 3D tour, views of the sea, coast and city from low, middle and high floors by day, sunset and night, 60+ amenities, a payment planner and register-your-interest; prices not yet published): https://crabbyai.github.io/mus/somerset/
 - House prices by area, Islamabad and Lahore (price per marla, 5 marla / 10 marla / 1 kanal ranges, rent, 12-month change, time to sell): https://crabbyai.github.io/mus/area-prices.html
 - Is an asking price fair? and rent-or-buy calculator: https://crabbyai.github.io/mus/realtor/#dealdesk
 - Instalment planner: https://crabbyai.github.io/mus/payment-plan.html

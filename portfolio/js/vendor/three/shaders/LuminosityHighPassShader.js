@@ -49,7 +49,9 @@ const LuminosityHighPassShader = {
 
 			vec4 texel = texture2D( tDiffuse, vUv );
 
-			float v = luminance( texel.xyz );
+			// Rec. 709 luminance, written out so the shader compiles on three r160
+			// (its shader library has no luminance() helper).
+			float v = dot( texel.xyz, vec3( 0.2126, 0.7152, 0.0722 ) );
 
 			vec4 outputColor = vec4( defaultColor.rgb, defaultOpacity );
 

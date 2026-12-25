@@ -1,12 +1,11 @@
 /* ============================================================
    SOMERSET TOWERS — the 3D
    ------------------------------------------------------------
-   Four scenes, each built only when it comes near the screen and
+   Three scenes, each built only when it comes near the screen and
    paused when it isn't:
      1. hero     — the towers on the seafront, day / sunset / night
      2. explore  — the same towers with a band for every zone
-     3. views    — the view from a chosen level: sea, coast or city
-     4. plan     — the selected residence, walls and furniture,
+     3. plan     — the selected residence, walls and furniture,
                    built from the same data as the 2D drawings
    All geometry is generated here; there are no model files.
    ============================================================ */
@@ -448,6 +447,8 @@ function makeRenderer(canvas, alpha) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: !LOW, alpha: !!alpha, powerPreference: "high-performance" });
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1;
+  // if the browser reclaims the GPU, say so rather than freezing on the last frame
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); glFailed(canvas); });
   return r;
 }
 /* Runs a scene only while its canvas is on screen and the tab is visible. */
@@ -486,7 +487,21 @@ function fit(renderer, camera, canvas, composer, share) {
 }
 function whenNear(el, fn) {
   let done = false;
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting && !done) { done = true; o.disconnect(); fn(); } }, { rootMargin: "300px" }).observe(el);
+  new IntersectionObserver((e, o) => {
+    if (!e[0].isIntersecting || done) return;
+    done = true; o.disconnect();
+    // A scene that can't start (old GPU, out of memory) must not leave a silent blank box.
+    try { fn(); } catch (err) { console.warn(err); glFailed(el); }
+  }, { rootMargin: "300px" }).observe(el);
+}
+function glFailed(canvas) {
+  if (canvas.id === "exploreGL") {
+    const l = document.getElementById("exploreLoad");
+    if (l) l.textContent = "3D couldn't start on this device. The list shows every zone.";
+  }
+  if (canvas.id === "heroGL") { const h = canvas.closest(".hero"); if (h) h.classList.toggle("is-gl", false); }
+  if (canvas.id === "planGL") { const b = document.querySelector('.res__view [data-view="2d"]'); if (b) b.click(); }
+  canvas.classList.add("gl-failed");
 }
 function bloom(renderer, scene, camera, canvas) {
   return Promise.all([
@@ -610,69 +625,16 @@ function explore() {
 }
 
 /* =========================================================
-   3. VIEWS — from a chosen level
-   ========================================================= */
-function views() {
-  const canvas = document.getElementById("viewGL");
-  if (!canvas) return;
-  whenNear(canvas, () => {
-    const renderer = makeRenderer(canvas);
-    const camera = new THREE.PerspectiveCamera(58, 1, 0.05, 4000);
-    const W = buildWorld(renderer, { time: "sunset" });
-    W.scene.add(camera);
-    // the balcony in front of you: slab edge, glass balustrade, handrail
-    const fg = new THREE.Group(); camera.add(fg);
-    const whiteM = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.5 });
-    const glassM = new THREE.MeshStandardMaterial({ color: 0xb9d4dc, transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.4, depthWrite: false });
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(8, 0.06, 1.2), whiteM); slab.position.set(0, -1.02, -1.35); fg.add(slab);
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(8, 0.5), glassM); pane.position.set(0, -0.82, -1.62); fg.add(pane);
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(8, 0.025, 0.04), new THREE.MeshStandardMaterial({ color: 0xd8d2c6, metalness: 0.7, roughness: 0.25 })); rail.position.set(0, -0.56, -1.62); fg.add(rail);
-    // where you stand, by direction: the tower, which way you face, how far down you look
-    const DIRS = {
-      sea: { tower: -1, dir: new THREE.Vector3(-0.3, 0, 1).normalize(), down: 0.12 },
-      coast: { tower: 1, dir: new THREE.Vector3(1, 0, 0.55).normalize(), down: 0.1 },
-      city: { tower: -1, dir: new THREE.Vector3(-0.3, 0, -1).normalize(), down: 0.1 }
-    };
-    let level = 25, lvCur = 25, dirName = "sea", snap = true;
-    const st = { yaw: 0, vy: 0, moved: 0, ymin: -0.7, ymax: 0.7 };
-    drag(canvas, st);
-    const pos = new THREE.Vector3(), look = new THREE.Vector3(), posCur = new THREE.Vector3(), lookCur = new THREE.Vector3();
-    function aim() {
-      const d = DIRS[dirName], y = lvCur * LH + 0.28, k = 1 - 0.12 * y / H, reach = SX * k * 1.12;
-      pos.set(d.tower * GAP + d.dir.x * reach, y, d.dir.z * reach);
-      const a = Math.atan2(d.dir.x, d.dir.z) + st.yaw;
-      look.set(pos.x + Math.sin(a) * 100, y - Math.tan(d.down) * 100, pos.z + Math.cos(a) * 100);
-    }
-    document.addEventListener("somerset:viewset", (e) => {
-      const o = e.detail || {};
-      if (o.level) level = o.level;
-      if (o.dir) { dirName = o.dir; st.yaw = 0; st.vy = 0; snap = true; }
-      if (o.time) W.setTime(o.time);
-      kick();
-    });
-    const resize = () => fit(renderer, camera, canvas, null, 0.8);
-    resize(); onResize(resize);
-    const { kick } = loop(canvas, (dt, t) => {
-      lvCur += (level - lvCur) * Math.min(1, dt * 2.5);
-      if (!REDUCED) { st.yaw += st.vy; st.vy *= 0.9; st.yaw = Math.max(st.ymin, Math.min(st.ymax, st.yaw)); }
-      aim();
-      if (snap) { posCur.copy(pos); lookCur.copy(look); snap = false; }
-      posCur.lerp(pos, Math.min(1, dt * 4)); lookCur.lerp(look, Math.min(1, dt * 4));
-      camera.position.copy(posCur); camera.lookAt(lookCur);
-      W.update(dt, t);
-      renderer.render(W.scene, camera);
-    });
-  });
-}
-
-/* =========================================================
-   4. PLAN — the selected residence in 3D
+   3. PLAN — the selected residence in 3D
    ========================================================= */
 function plan() {
   const canvas = document.getElementById("planGL");
   if (!canvas || !P) return;
   let ctx = null;
-  document.addEventListener("somerset:view", (e) => { if (e.detail === "3d") { if (!ctx) ctx = build(); ctx.show(S.current && S.current()); } });
+  document.addEventListener("somerset:view", (e) => {
+    if (e.detail !== "3d" || canvas.classList.contains("gl-failed")) return;
+    try { if (!ctx) ctx = build(); ctx.show(S.current && S.current()); } catch (err) { console.warn(err); ctx = null; glFailed(canvas); }
+  });
   document.addEventListener("somerset:plan", () => { if (ctx && !canvas.hidden) ctx.show(S.current()); });
   document.addEventListener("somerset:room", (e) => { if (ctx) ctx.highlight(e.detail); });
 
@@ -878,7 +840,6 @@ function plan() {
 if (B.tier === "none") {
   const l = document.getElementById("exploreLoad");
   if (l) l.textContent = "3D isn't available on this device. The list shows every zone.";
-  const vz = document.getElementById("viewZone"); if (vz) vz.textContent = "3D isn't available on this device";
 } else {
-  [hero, explore, views, plan].forEach((fn) => { try { fn(); } catch (e) { console.warn(e); } });
+  [hero, explore, plan].forEach((fn) => { try { fn(); } catch (e) { console.warn(e); } });
 }
