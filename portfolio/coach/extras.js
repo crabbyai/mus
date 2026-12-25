@@ -7,6 +7,20 @@
    3. "Someone from Karachi just arrived" notices, from the same live
       visitor data (no names, no IP), at most 4 per visit.
    ============================================================ */
+/* After a deploy the new service worker takes over open pages. A page that
+   opened in the last few seconds may have come from the old worker (a version
+   behind), so it refreshes once, but never after the visitor has typed. */
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  var hadWorker = !!navigator.serviceWorker.controller, typed = false;
+  addEventListener("input", function () { typed = true; }, true);
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!hadWorker || typed || performance.now() > 30000) return;
+    try { if (sessionStorage.getItem("sw-refreshed") === location.pathname) return; sessionStorage.setItem("sw-refreshed", location.pathname); } catch (e) { return; }
+    location.reload();
+  });
+})();
+
 (function () {
   "use strict";
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }

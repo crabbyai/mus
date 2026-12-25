@@ -328,20 +328,87 @@
   var LOC = [["Do Darya restaurants", "5 min"], ["DHA Creek Club", "10–15 min"], ["Sea View & Clifton Beach", "10–15 min"], ["Dolmen Mall Clifton", "15–20 min"], ["I.I. Chundrigar Road (business district)", "30–40 min"], ["Jinnah International Airport", "35–45 min"]];
   $("locList").innerHTML = LOC.map(function (l) { return "<li><span>" + esc(l[0]) + "</span><b>" + l[1] + "</b></li>"; }).join("");
 
-  /* ---------------- views HUD ---------------- */
-  var vr = $("viewRange");
-  function zoneFor(l) { var z = ZONES.filter(function (x) { return l >= x.from && l <= x.to; })[0]; return z ? z.name : l > 30 ? "Sky bridge" : "Residences"; }
-  function viewSet() { $("viewLvl").textContent = vr.value; $("viewZone").textContent = "Level " + vr.value + " · " + zoneFor(+vr.value); emit("somerset:viewset", { level: +vr.value }); }
-  vr.addEventListener("input", viewSet);
+  /* ---------------- views: pre-rendered panoramas ----------------
+     27 images (3 levels × 3 directions × 3 times) rendered from the same
+     model as the 3D scenes, so the view works on any phone, with or without
+     WebGL. Two stacked images crossfade; dragging slides the panorama. */
+  var vA = $("viewA"), vB = $("viewB"), stage = $("viewStage"), hint = $("viewHint");
+  var VIEW = { lvl: 24, dir: "sea", time: "sunset" };
+  var START = { sea: 62, coast: 30, city: 50 };      // where each panorama opens, % across
+  var DIRWORD = { sea: "the Arabian Sea", coast: "the coastline", city: "the city" };
+  var TIMEWORD = { day: "by day", sunset: "at sunset", night: "at night" };
+  var pan = START.sea, front = vA, back = vB, want = "";
+  function viewSrc(o) { return "views/" + o.dir + "-" + o.time + "-" + o.lvl + ".webp"; }
+  function zoneFor(l) { var z = ZONES.filter(function (x) { return l >= x.from && l <= x.to; })[0]; return z ? z.name : "Residences"; }
+  function setPan(p) { pan = Math.max(0, Math.min(100, p)); vA.style.objectPosition = vB.style.objectPosition = pan + "% 50%"; }
+  function preload(o) { var i = new Image(); i.decoding = "async"; i.src = viewSrc(o); }
+  function showView(o, keepPan) {
+    var src = viewSrc(o);
+    want = src;
+    $("viewZone").textContent = "Level " + o.lvl + " · " + zoneFor(o.lvl);
+    if (!keepPan) setPan(START[o.dir]);
+    stage.classList.add("is-loading");
+    back.onload = function () {
+      if (back.getAttribute("src") !== want) return;
+      back.alt = "View of " + DIRWORD[o.dir] + " " + TIMEWORD[o.time] + " from level " + o.lvl + " of Somerset Towers";
+      back.setAttribute("aria-hidden", "false"); front.setAttribute("aria-hidden", "true"); front.alt = "";
+      back.classList.add("is-on"); front.classList.toggle("is-on", false);
+      var t = front; front = back; back = t;
+      stage.classList.toggle("is-loading", false);
+      // warm the cache with the other times of day for this spot
+      ["day", "sunset", "night"].forEach(function (tm) { if (tm !== o.time) preload({ lvl: o.lvl, dir: o.dir, time: tm }); });
+    };
+    back.onerror = function () { stage.classList.toggle("is-loading", false); };
+    back.src = src;
+  }
   $$(".views__seg").forEach(function (g) {
     g.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      $$("button", g).forEach(function (x) { x.classList.toggle("is-on", x === b); });
-      if (b.hasAttribute("data-dir")) emit("somerset:viewset", { dir: b.getAttribute("data-dir") });
-      if (b.hasAttribute("data-vtime")) emit("somerset:viewset", { time: b.getAttribute("data-vtime") });
+      $$("button", g).forEach(function (x) { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      var dirChange = b.hasAttribute("data-dir");
+      if (b.hasAttribute("data-vlvl")) VIEW.lvl = +b.getAttribute("data-vlvl");
+      if (dirChange) VIEW.dir = b.getAttribute("data-dir");
+      if (b.hasAttribute("data-vtime")) VIEW.time = b.getAttribute("data-vtime");
+      showView(VIEW, !dirChange);
+    });
+    // fetch on hover/focus so the swap feels instant
+    ["pointerover", "focusin"].forEach(function (ev) {
+      g.addEventListener(ev, function (e) {
+        var b = e.target.closest && e.target.closest("button"); if (!b) return;
+        var o = { lvl: VIEW.lvl, dir: VIEW.dir, time: VIEW.time };
+        if (b.hasAttribute("data-vlvl")) o.lvl = +b.getAttribute("data-vlvl");
+        if (b.hasAttribute("data-dir")) o.dir = b.getAttribute("data-dir");
+        if (b.hasAttribute("data-vtime")) o.time = b.getAttribute("data-vtime");
+        preload(o);
+      });
     });
   });
-  viewSet();
+  $$(".views__seg button").forEach(function (x) { x.setAttribute("aria-pressed", x.classList.contains("is-on") ? "true" : "false"); });
+  // drag (mouse or touch) and arrow keys slide the panorama
+  (function () {
+    var down = false, sx = 0, sp = 0, moved = false;
+    function hidden() { return Math.max(1, vA.clientHeight * 2.4 - vA.clientWidth); }  // px of panorama off-screen
+    function gone() { hint.classList.add("is-gone"); }
+    stage.addEventListener("pointerdown", function (e) {
+      if (!e.target.closest(".views__pano")) return;
+      down = true; moved = false; sx = e.clientX; sp = pan;
+      stage.classList.add("is-drag");
+    });
+    addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (Math.abs(dx) > 3 && !moved) { moved = true; gone(); }
+      setPan(sp - dx / hidden() * 100);
+    }, { passive: true });
+    function up() { down = false; stage.classList.toggle("is-drag", false); }
+    addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    stage.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault(); gone();
+      setPan(pan + (e.key === "ArrowLeft" ? -6 : 6));
+    });
+  })();
+  setPan(pan);
 
   /* ---------------- nav highlight ---------------- */
   var links = $$(".stnav__links a[href^='#']");

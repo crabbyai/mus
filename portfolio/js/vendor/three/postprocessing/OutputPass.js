@@ -7,9 +7,13 @@ import {
 	CineonToneMapping,
 	AgXToneMapping,
 	ACESFilmicToneMapping,
-	NeutralToneMapping,
 	SRGBTransfer
 } from 'three';
+import * as THREE_NS from 'three';
+
+// NeutralToneMapping only exists in newer three.js releases; the site ships r160.
+// Reading it off the namespace keeps this pass loadable on either version.
+const NeutralToneMapping = THREE_NS.NeutralToneMapping !== undefined ? THREE_NS.NeutralToneMapping : - 1;
 import { Pass, FullScreenQuad } from './Pass.js';
 import { OutputShader } from '../shaders/OutputShader.js';
 

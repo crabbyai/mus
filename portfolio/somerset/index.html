@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://crabbyai.github.io/mus/assets/share/somerset.jpg" />
 <link rel="stylesheet" href="../css/fonts.css" />
 <link rel="stylesheet" href="../css/sites.css?v=13">
-<link rel="stylesheet" href="somerset.css?v=2" />
+<link rel="stylesheet" href="somerset.css?v=3" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://crabbyai.github.io/mus/somerset/","url":"https://crabbyai.github.io/mus/somerset/","name":"Somerset Towers, Karachi waterfront","description":"A concept design by Adeel Rahman for twin residential towers on Karachi's seafront: studio, 1, 2 and 3 bedroom residences, with registration of interest ahead of launch.","inLanguage":"en","author":{"@type":"Person","name":"Adeel Rahman","url":"https://crabbyai.github.io/mus/realtor/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Real estate","item":"https://crabbyai.github.io/mus/"},{"@type":"ListItem","position":2,"name":"Somerset Towers","item":"https://crabbyai.github.io/mus/somerset/"}]}]}</script>
 <script type="importmap">{ "imports": { "three": "../js/vendor/three.module.min.js" } }</script>
 </head>
@@ -143,17 +143,22 @@
     <div class="sec__head">
       <p class="eyebrow eyebrow--light">Your view</p>
       <h2 id="views-h">See the view from your floor</h2>
-      <p class="lead">Pick a level and a direction to look out from the towers, at any time of day.</p>
+      <p class="lead">Pick a level and a direction to look out from the towers, at any time of day, then drag to look around.</p>
     </div>
-    <div class="views__stage">
-      <canvas id="viewGL" aria-label="The view from a chosen level of the towers" role="img"></canvas>
+    <div class="views__stage" id="viewStage" tabindex="0" aria-label="View from the towers. Drag, or use the arrow keys, to look around.">
+      <div class="views__pano">
+        <img id="viewA" class="is-on" src="views/sea-sunset-24.webp" loading="lazy" width="2400" height="1000" alt="Sunset over the Arabian Sea from level 24 of Somerset Towers" decoding="async" draggable="false" />
+        <img id="viewB" alt="" aria-hidden="true" width="2400" height="1000" decoding="async" draggable="false" />
+      </div>
+      <p class="views__hint" id="viewHint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 12H3m0 0 3-3m-3 3 3 3M16 12h5m0 0-3-3m3 3-3 3"/></svg>Drag to look around</p>
       <div class="views__hud">
-        <label class="views__level">Level <b id="viewLvl">25</b><input type="range" id="viewRange" min="5" max="45" value="25" step="1" aria-label="Level" /></label>
+        <div class="views__seg" role="group" aria-label="Level"><button type="button" data-vlvl="10">Level 10</button><button type="button" data-vlvl="24" class="is-on">Level 24</button><button type="button" data-vlvl="38">Level 38</button></div>
         <div class="views__seg" role="group" aria-label="Direction"><button type="button" data-dir="sea" class="is-on">Sea</button><button type="button" data-dir="coast">Coast</button><button type="button" data-dir="city">City</button></div>
         <div class="views__seg" role="group" aria-label="Time of day"><button type="button" data-vtime="day">Day</button><button type="button" data-vtime="sunset" class="is-on">Sunset</button><button type="button" data-vtime="night">Night</button></div>
       </div>
-      <p class="views__zone" id="viewZone">Panorama residences</p>
+      <p class="views__zone" id="viewZone" aria-live="polite">Level 24 · Panorama residences</p>
     </div>
+    <p class="views__note">Views are rendered from the concept model of the towers and their surroundings.</p>
   </section>
 
   <!-- ================= AMENITIES ================= -->
@@ -300,15 +305,15 @@
 
 <script src="../js/lead-relay.js?v=3"></script>
 <script src="../shared/inbox.js?v=3" defer></script>
-<script src="plans.js?v=1" defer></script>
-<script src="ui.js?v=2" defer></script>
-<script src="register.js?v=1" defer></script>
-<script type="module" src="scene.js?v=2"></script>
+<script src="plans.js?v=2" defer></script>
+<script src="ui.js?v=3" defer></script>
+<script src="register.js?v=2" defer></script>
+<script type="module" src="scene.js?v=3"></script>
 <script>
   if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("../sw.js"); });
 </script>
 <script src="../coach/config.js?v=10"></script>
 <script src="../coach/live.js?v=37" defer></script>
-<script src="../coach/extras.js?v=23" defer></script>
+<script src="../coach/extras.js?v=24" defer></script>
 </body>
 </html>

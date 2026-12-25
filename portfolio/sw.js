@@ -13,7 +13,7 @@
 
    Bump VERSION to invalidate every cache after a deploy.
    ============================================================ */
-const VERSION = "v249";
+const VERSION = "v250";
 const SHELL_CACHE = `ar-shell-${VERSION}`;
 const ASSET_CACHE = `ar-assets-${VERSION}`;
 const DATA_CACHE = `ar-data-${VERSION}`;
@@ -68,10 +68,26 @@ const isCode = (p) => /\.(css|js)$/i.test(p);
 const isMedia = (p) => /\.(webp|jpg|jpeg|png|svg|woff2?|ico)$/i.test(p);
 const isData = (p) => p.includes("/data/") && p.endsWith(".json");
 
+/* "Network-first" used to mean fetch(request), which still lets the browser's
+   own HTTP cache answer: GitHub Pages marks pages fresh for 10 minutes, so a
+   visitor who had seen a page shortly before a deploy got the old copy back,
+   and a site shown inside another site's frame keeps a separate cache, which
+   made that worse. cache: "no-cache" always asks the server, which replies
+   with a tiny 304 when nothing changed, so pages and code are current. */
+function fromNetwork(request) {
+  if (request.mode === "navigate") {
+    // A navigation can't be copied with new options, so fetch its URL. A
+    // redirect (e.g. /somerset → /somerset/) comes back opaque and the
+    // browser follows it itself.
+    return fetch(request.url, { cache: "no-cache", credentials: "same-origin", redirect: "manual" });
+  }
+  return fetch(request, { cache: "no-cache" });
+}
+
 async function networkFirst(request, cacheName, fallback) {
   const cache = await caches.open(cacheName);
   try {
-    const fresh = await fetch(request);
+    const fresh = await fromNetwork(request);
     if (fresh && fresh.ok) cache.put(request, fresh.clone());
     return fresh;
   } catch (err) {
