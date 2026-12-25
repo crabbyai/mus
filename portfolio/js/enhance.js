@@ -209,11 +209,16 @@
     if (exitX)   exitX.addEventListener("click", closeExit);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeExit(); });
 
-    if (canHover) {
-      document.addEventListener("mouseleave", (e) => { if (e.clientY < 8) openExit(); });
-    } else {
-      setTimeout(openExit, 40000);
-    }
+    /* No exit-intent trigger: it fired when the mouse overshot the top edge on its
+       way to the site bar, so the popup covered the tabs and ate the first click.
+       Only offer it to someone who has read most of the page for a while. */
+    let readDeep = false;
+    addEventListener("scroll", () => {
+      if (readDeep) return;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (max > 0 && scrollY / max > 0.7) readDeep = true;
+    }, { passive: true });
+    setTimeout(function check() { if (readDeep && !document.hidden) openExit(); else setTimeout(check, 15000); }, 60000);
 
     if (exitFrm) {
       exitFrm.addEventListener("submit", (e) => {

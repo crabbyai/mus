@@ -231,8 +231,9 @@ function dismissPreloader() {
   if (preloaderDone) return;
   preloaderDone = true;
   if (HAS_GSAP) {
+    preloader.style.pointerEvents = "none";
     gsap.to(preloader, {
-      yPercent: -100, duration: 1, ease: "power4.inOut", delay: 0.2,
+      yPercent: -100, duration: 0.7, ease: "power4.inOut",
       onComplete: () => { preloader.style.display = "none"; }
     });
     heroIntro();
@@ -253,7 +254,7 @@ function startPreloader() {
   }
   const progress = { v: 0 };
   gsap.to(progress, {
-    v: 100, duration: 1.6, ease: "power2.inOut",
+    v: 100, duration: 0.7, ease: "power2.inOut",
     onUpdate() {
       preloaderBar.style.width = progress.v + "%";
       preloaderCount.textContent = Math.round(progress.v);
@@ -262,8 +263,9 @@ function startPreloader() {
   });
 }
 
-if (document.readyState === "complete") startPreloader();
-else window.addEventListener("load", startPreloader);
+// Start as soon as the page can be read, not after every image has arrived.
+if (document.readyState !== "loading") startPreloader();
+else document.addEventListener("DOMContentLoaded", startPreloader);
 // Safety net: never trap the user behind the preloader, even if a CDN stalls.
 setTimeout(() => { if (!preloaderDone) { startPreloader(); setTimeout(dismissPreloader, 800); } }, 2500);
 

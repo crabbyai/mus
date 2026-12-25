@@ -57,7 +57,7 @@
     gsd: { hi: "Ask about the German Shepherd stud search, your female's details, or the puppy waitlist.",
       q: ["What kind of stud are you looking for?", "Tell me about your female", "What terms do you offer?", "How do I join the puppy waitlist?", "How long is a German Shepherd pregnant?"],
       wa: "Hi Adeel, I have a question about your German Shepherd: " },
-    umrah: { hi: "Assalamu alaikum! Ask me about Umrah step by step, the road from Makkah to Madinah, the places of the Hijra, or why 622 matters to Adeel.",
+    umrah: { hi: "Assalamu alaikum! Ask me about the Umrah packages (Essential, Family, Ramadan, Custom), what's included, Umrah step by step in Makkah, the ziyarah in Madinah, or why 622 matters to Adeel.",
       q: ["What does 622 mean?", "How do I perform Umrah?", "How long is the train to Madinah?", "How do I book the Rawdah?", "Can you guide my parents?"],
       wa: "Assalamu alaikum Adeel, I have a question about Umrah: " },
     cv: { hi: "Ask about Adeel's background: his degrees, teaching, acting and business work, languages and how to reach him.",

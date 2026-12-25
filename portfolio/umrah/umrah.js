@@ -63,7 +63,7 @@
 
   /* ---------- reveal on scroll + section highlight ---------- */
   (function () {
-    var els = $$(".sec__head, .ccard, .calling__story, .hijra__steps li, .step, .place, .guide__grid article, .pack, .road__grid, .gifts__in, .planner__grid, .faq details");
+    var els = $$(".sec__head, .pk__city, .pkc, .pk__box, .pk__how li, .ccard, .calling__story, .hijra__steps li, .step, .place, .guide__grid article, .pack, .road__grid, .gifts__in, .planner__grid, .faq details");
     if (!("IntersectionObserver" in window) || REDUCED) return;
     els.forEach(function (e) { e.classList.add("reveal"); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
@@ -321,10 +321,23 @@
   (function () {
     var w = document.querySelector(".gifts__watch"); if (!w) return;
     var tk = w.querySelector(".gifts__ticks"), NS = "http://www.w3.org/2000/svg";
+    for (var m = 0; m < 60; m++) {
+      if (m % 5 === 0) continue;
+      var am = m / 60 * Math.PI * 2, t = document.createElementNS(NS, "line");
+      t.setAttribute("x1", Math.sin(am) * 43); t.setAttribute("y1", -Math.cos(am) * 43); t.setAttribute("x2", Math.sin(am) * 45); t.setAttribute("y2", -Math.cos(am) * 45);
+      t.setAttribute("stroke-width", "0.6"); tk.appendChild(t);
+    }
     for (var i = 0; i < 12; i++) {
-      var a = i / 12 * Math.PI * 2, l = document.createElementNS(NS, "line"), r1 = i % 3 ? 40 : 36;
-      l.setAttribute("x1", Math.sin(a) * r1); l.setAttribute("y1", -Math.cos(a) * r1); l.setAttribute("x2", Math.sin(a) * 44); l.setAttribute("y2", -Math.cos(a) * 44);
-      tk.appendChild(l);
+      if (i === 3) continue; // the date window sits at three
+      var deg = i * 30, g = document.createElementNS(NS, "g"), big = i % 3 === 0;
+      g.setAttribute("transform", "rotate(" + deg + ")");
+      var r = document.createElementNS(NS, "rect");
+      if (i === 0) { r = document.createElementNS(NS, "path"); r.setAttribute("d", "M-4.5 -43L4.5 -43L0 -34Z"); }
+      else { r.setAttribute("x", big ? -2.2 : -1.6); r.setAttribute("y", -43); r.setAttribute("width", big ? 4.4 : 3.2); r.setAttribute("height", big ? 9 : 7); r.setAttribute("rx", 0.8); }
+      r.setAttribute("fill", "url(#goldG)"); r.setAttribute("stroke", "#6d5022"); r.setAttribute("stroke-width", "0.5");
+      g.appendChild(r);
+      var lume = document.createElementNS(NS, "circle"); lume.setAttribute("cy", i === 0 ? -39.5 : -40); lume.setAttribute("r", 1.1); lume.setAttribute("fill", "#eafff4"); g.appendChild(lume);
+      tk.appendChild(g);
     }
     var svg = w.ownerSVGElement;
     [[96, 120], [320, 160], [130, 330], [362, 240], [70, 230]].forEach(function (p, i) {
@@ -342,50 +355,92 @@
   })();
 
   /* =========================================================
-     PLANNER
+     MADINAH — time of day (the 3D scene listens; the stills follow the attribute)
      ========================================================= */
-  var plan = { mk: 5, md: 4, order: "makkah", travel: "train", pace: "standard", text: "" };
+  (function () {
+    var sec = $("madinah"); if (!sec) return;
+    $$("[data-mtime]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = b.getAttribute("data-mtime");
+        $$("[data-mtime]").forEach(function (x) { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        sec.setAttribute("data-t", t);
+        document.dispatchEvent(new CustomEvent("um:mtime", { detail: t }));
+      });
+    });
+    function near() { sec.classList.add("is-near"); }
+    if (!("IntersectionObserver" in window)) return near();
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { near(); o.disconnect(); } }, { rootMargin: "600px" }).observe(sec);
+  })();
+
+  /* =========================================================
+     PACKAGE BUILDER (was the day-by-day planner)
+     ========================================================= */
+  var PKG = {
+    essential: { name: "Essential Umrah", mk: 4, md: 3, pace: "standard", guide: "rites", room: "double", ziy: ["mk", "md", "rawdah"] },
+    family:    { name: "Family Umrah", mk: 5, md: 5, pace: "gentle", guide: "full", room: "quad", ziy: ["mk", "md", "rawdah", "gifts"] },
+    ramadan:   { name: "Ramadan Umrah", mk: 10, md: 4, pace: "standard", guide: "full", room: "double", ziy: ["mk", "md", "rawdah"] },
+    custom:    { name: "Custom & group", mk: 5, md: 4, pace: "standard", guide: "full", room: "triple", travel: "car", ziy: ["mk", "md", "rawdah", "badr", "taif"] }
+  };
+  var LBL = {
+    travel: { train: "Haramain train", road: "Coach", car: "Private car" },
+    hotel: { front: "0–5 min walk to the Haram", near: "5–10 min walk to the Haram", value: "Value hotel with a shuttle" },
+    room: { double: "Double room", triple: "Triple room", quad: "Quad room" },
+    guide: { full: "Guided all trip", rites: "Guided Umrah & ziyarat", remote: "Guided on WhatsApp" },
+    ziy: { mk: "Makkah ziyarat", md: "Madinah ziyarat", rawdah: "Rawdah visit", badr: "Badr on the road", taif: "Taif day trip", gifts: "Gift market" }
+  };
+  var plan = { pkg: "essential", mk: 4, md: 3, order: "makkah", travel: "train", pace: "standard", hotel: "near", room: "double", guide: "rites", ziy: ["mk", "md", "rawdah"], text: "" };
+  var setPkg = function () {};
   (function () {
     var out = $("pDays"); if (!out) return;
-    var saved = load("um_plan", null); if (saved) for (var k in saved) if (k in plan) plan[k] = saved[k];
-    $("pMk").value = plan.mk; $("pMd").value = plan.md;
-    $$(".seg", $("planForm")).forEach(function (s) { var n = s.getAttribute("data-name"); $$("button", s).forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-v") === plan[n]); b.setAttribute("aria-pressed", b.getAttribute("data-v") === plan[n] ? "true" : "false"); }); });
+    var saved = load("um_plan", null); if (saved) for (var k in saved) if (k in plan && k !== "text") plan[k] = saved[k];
+    if (!Array.isArray(plan.ziy)) plan.ziy = ["mk", "md", "rawdah"];
+    if (!PKG[plan.pkg]) plan.pkg = "essential";
+    function has(z) { return plan.ziy.indexOf(z) > -1; }
+    function paintSegs() {
+      $("pMk").value = plan.mk; $("pMd").value = plan.md;
+      $$(".seg", $("planForm")).forEach(function (sg) {
+        var n = sg.getAttribute("data-name"), multi = sg.hasAttribute("data-multi");
+        $$("button", sg).forEach(function (b) { var v = b.getAttribute("data-v"), on = multi ? plan[n].indexOf(v) > -1 : v === plan[n]; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      });
+      $$(".pkc", $("pkGrid")).forEach(function (c) { c.classList.toggle("is-picked", c.getAttribute("data-pkg") === plan.pkg); });
+    }
     function day(n, cls, h, p) { return { n: n, c: cls, h: h, p: p }; }
     function build() {
-      var D = [], n = 1, g = plan.pace === "gentle", train = plan.travel === "train";
-      var mkDays = [], mdDays = [];
-      // Makkah
+      var D = [], n = 1, g = plan.pace === "gentle", train = plan.travel === "train", ram = plan.pkg === "ramadan";
+      var roadT = plan.travel === "car" ? "Private car" : "Coach";
       function makkah(arrive, fromMadinah) {
-        var nights = plan.mk;
         if (arrive) D.push(day(n++, "mk", fromMadinah ? "Ihram at Dhul Hulayfah → Makkah" : "Fly in · ihram before the miqat → Makkah",
-          (fromMadinah ? "Put on ihram in Madinah or at Dhul Hulayfah and make your intention before you pass the miqat. " + (train ? "Train to Makkah (~2½ h)." : "Road to Makkah (~4½–5 h).") : "Put on ihram before the plane crosses the miqat, land in Jeddah and travel to Makkah.") +
-          (g ? " Check in, eat and rest; perform Umrah after you've slept." : " Check in, then perform your Umrah: Tawaf, two rak'ahs, Zamzam, Sa'i, halq or taqsir.")));
+          (fromMadinah ? "Put on ihram in Madinah or at Dhul Hulayfah and make your intention before you pass the miqat. " + (train ? "Haramain train to Makkah (~2½ h)." : roadT + " to Makkah (~4½–5 h).") : "Put on ihram before the plane crosses the miqat, land in Jeddah and travel to Makkah.") +
+          (g ? " Check in, eat and rest; perform Umrah after you've slept." : ram ? " Check in and break your fast in the Haram; perform Umrah after Taraweeh, when it's cooler." : " Check in, then perform your Umrah: Tawaf, two rak'ahs, Zamzam, Sa'i, halq or taqsir.")));
         if (g) D.push(day(n++, "mk", "Umrah, at your pace", "After Fajr and a good rest, perform Umrah with wheelchairs or breaks as needed: Tawaf, two rak'ahs, Zamzam, Sa'i, then halq or taqsir."));
-        var left = nights - (g ? 1 : 0);
-        var mk = [
-          ["Prayers in the Haram", "Fajr in the Haram, rest through the heat, and back for Maghrib and Isha. Extra Tawaf if your feet allow."],
-          ["Ziyarat: Hira, Thawr, Mina & Arafat", "An early start to see where the Qur'an began, the cave of the Hijra, and the plains of Hajj. Home by Dhuhr."],
-          ["Quran & dua day", "A quiet day: recite, make your long dua list, and drink Zamzam with an intention for each person."],
-          ["A night Tawaf", "The Haram at its most beautiful: Tawaf after Isha, when the marble is cool."],
-          ["Free day in Makkah", "Pray, rest, and spend time with your family in the Haram."]
-        ];
+        var mk = [];
+        if (ram) mk.push(["Suhoor, Fajr & rest", "Suhoor near the hotel, Fajr in the Haram, then sleep through the heat. Qur'an after Dhuhr."], ["Iftar in the Haram", "Dates and Zamzam on the mats with thousands of strangers, then Maghrib, Isha and Taraweeh."], ["An odd night of the last ten", "Qiyam in the last third of the night, and the dua the Prophet ﷺ taught Aisha: Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni."]);
+        if (has("mk")) mk.push(["Ziyarat: Hira, Thawr, Mina & Arafat", "An early start to see where the Qur'an began, the cave of the Hijra, and the plains of Hajj. Home by Dhuhr."]);
+        if (has("taif")) mk.push(["Taif day trip", "Up the mountain road to the city the Prophet ﷺ visited in 619 and made his famous dua: the mosque of Ibn Abbas, the old town, and the rose farms in spring."]);
+        mk.push(["Prayers in the Haram", "Fajr in the Haram, rest through the heat, and back for Maghrib and Isha. Extra Tawaf if your feet allow."], ["Qur'an & dua day", "A quiet day: recite, make your long dua list, and drink Zamzam with an intention for each person."], ["A night Tawaf", "The Haram at its most beautiful: Tawaf after Isha, when the marble is cool."]);
+        if (ram) mk.push(["Another odd night", "Rest by day, worship by night. If you're making i'tikaf, this is your corner of the Haram."]);
+        mk.push(["Free day in Makkah", "Pray, rest, and spend time with your family in the Haram."]);
+        var left = plan.mk - (g ? 1 : 0);
         for (var i = 1; i < left; i++) { var x = mk[Math.min(i - 1, mk.length - 1)]; D.push(day(n++, "mk", x[0], x[1] + (g && i % 2 ? " Afternoon rest built in." : ""))); }
       }
       function madinah(arrive, fromMakkah, last) {
-        var nights = plan.md;
-        if (arrive) D.push(day(n++, fromMakkah ? "tr" : "md", fromMakkah ? (train ? "Train to Madinah · the Hijra road" : "By road to Madinah, via Badr") : "Fly in to Madinah",
-          fromMakkah ? (train ? "Farewell Tawaf if you're leaving Makkah, then the Haramain train (~2½ h). On the way, the story of the Hijra stop by stop." : "Farewell Tawaf, then the road north (~4½–5 h) with a stop at Badr.") + " Check in and give salam at the Prophet's Mosque ﷺ."
+        if (arrive) D.push(day(n++, fromMakkah ? "tr" : "md", fromMakkah ? (train ? "Haramain train to Madinah · the Hijra road" : roadT + " to Madinah" + (has("badr") ? ", via Badr" : "")) : "Fly in to Madinah",
+          fromMakkah ? (train ? "Farewell Tawaf, then the Haramain train (~2½ h). On the way, the story of the Hijra stop by stop." : "Farewell Tawaf, then the road north (~4½–5 h)" + (has("badr") ? " with a stop at Badr, where the first great battle was won in 2 AH." : ", with the story of the Hijra on the way.")) + " Check in and give salam at the Prophet's Mosque ﷺ."
             : "Land at Madinah's airport, check in, and give salam at the Prophet's Mosque ﷺ."));
-        var md = [
-          ["The Rawdah", "Your Nusuk-booked visit to the Rawdah, then the five prayers in the Prophet's Mosque ﷺ."],
-          ["Quba, Qiblatayn & Uhud", "Pray two rak'ahs in Quba (ideally on a Saturday), see the mosque of the two qiblahs, and give salam to the martyrs of Uhud."],
-          ["Baqi' & the old city", "After Fajr, visit Baqi' and pray for its people. Learn the story of the Hijra where it ended."],
-          ["Gifts for home", "Ajwa dates, attar, prayer mats, and the green bag from the Rolex boutique on King Fahd Road for those who want one."],
-          ["Free day in Madinah", "Pray, send salawat, and rest before the journey."]
-        ];
-        var left = nights - 1;
-        for (var i = 0; i < left; i++) { var x = md[Math.min(i, md.length - 1)]; if (i === left - 1 && left > 1 && i < 3) x = md[3]; D.push(day(n++, "md", x[0], x[1] + (g && i % 2 ? " Afternoon rest built in." : ""))); }
-        if (last) D.push(day(n++, "md", "Fly home", "A last salam at the Prophet's Mosque ﷺ, then the airport. Your 40-day Hijra plan starts tomorrow."));
+        var md = [];
+        if (has("rawdah")) md.push(["The Rawdah", "Your Nusuk-booked visit to the Rawdah, then the five prayers in the Prophet's Mosque ﷺ."]);
+        if (has("md")) md.push(["Quba, Qiblatayn & Uhud", "Pray two rak'ahs in Quba (ideally on a Saturday), see the mosque of the two qiblahs, and give salam to the martyrs of Uhud."], ["Baqi' & the old city", "After Fajr, visit Baqi' and pray for its people. Learn the story of the Hijra where it ended."]);
+        md.push(["Prayers in the Prophet's Mosque ﷺ", "All five prayers under the umbrellas, salawat in between, and a quiet hour with the Qur'an."]);
+        if (ram) md.push(["Iftar in the Prophet's Mosque ﷺ", "The courtyard laid with dates, yoghurt and bread by Madinah's families, who invite every stranger."]);
+        var gift = ["Gifts for home", "Ajwa dates, attar, prayer mats, and the green bag from the Rolex boutique on King Fahd Road for those who want one."];
+        var left = plan.md - 1;
+        for (var i = 0; i < left; i++) {
+          var x = md[Math.min(i, md.length - 1)];
+          if (has("gifts") && i === left - 1 && left > 1) x = gift;
+          else if (i >= md.length) x = ["Free day in Madinah", "Pray, send salawat, and rest before the journey."];
+          D.push(day(n++, "md", x[0], x[1] + (g && i % 2 ? " Afternoon rest built in." : "")));
+        }
+        if (last) D.push(day(n++, "md", ram ? "Eid, then home" : "Fly home", (ram ? "Eid prayer with the city, " : "") + "A last salam at the Prophet's Mosque ﷺ, then the airport. Your 40-day Hijra plan starts tomorrow."));
       }
       if (plan.order === "makkah") { makkah(true, false); madinah(true, true, true); }
       else {
@@ -395,32 +450,65 @@
       }
       return D;
     }
+    function summary() {
+      return PKG[plan.pkg].name + " · " + (plan.mk + plan.md + 1) + " days · " + plan.mk + " nights in Makkah, " + plan.md + " in Madinah";
+    }
+    function lines() {
+      return [
+        ["Package", PKG[plan.pkg].name],
+        ["Nights", plan.mk + " Makkah + " + plan.md + " Madinah"],
+        ["Order", plan.order === "madinah" ? "Madinah first, Umrah after" : "Umrah in Makkah first"],
+        ["Hotel", LBL.hotel[plan.hotel]],
+        ["Room", LBL.room[plan.room]],
+        ["Between the cities", LBL.travel[plan.travel]],
+        ["Guiding", LBL.guide[plan.guide]],
+        ["Pace", plan.pace === "gentle" ? "Gentle, rest built in" : "Standard"],
+        ["Ziyarat & extras", plan.ziy.map(function (z) { return LBL.ziy[z]; }).join(", ") || "None"]
+      ];
+    }
     function render() {
       var D = build();
-      var nights = plan.mk + plan.md;
       $("pMkV").textContent = plan.mk; $("pMdV").textContent = plan.md;
-      $("pSum").textContent = (nights + 1) + " days · " + plan.mk + " nights in Makkah, " + plan.md + " in Madinah · " + (plan.travel === "train" ? "by train" : "by road") + (plan.pace === "gentle" ? " · gentle pace" : "");
+      $("pSum").textContent = summary() + (plan.pace === "gentle" ? " · gentle pace" : "");
+      var hint = $("pHint"), badrTrain = has("badr") && plan.travel === "train";
+      hint.hidden = !badrTrain; if (badrTrain) hint.textContent = "Badr is on the road, not the train line, so choose a coach or a private car to stop there.";
+      $("pCard").innerHTML = '<div class="pkcard__top"><span class="pkcard__ic" aria-hidden="true">' + (plan.pkg === "ramadan" ? "☾" : plan.pkg === "family" ? "👪" : plan.pkg === "custom" ? "✦" : "🕋") + '</span><div><p class="pkcard__k">Your Umrah package</p><h3>' + esc(PKG[plan.pkg].name) + '</h3><p class="pkcard__d">' + (plan.mk + plan.md + 1) + " days · " + (plan.mk + plan.md) + " nights</p></div></div>" +
+        '<div class="pkcard__bar" aria-hidden="true"><span class="mk" style="flex:' + plan.mk + '">Makkah · ' + plan.mk + '</span><span class="md" style="flex:' + plan.md + '">Madinah · ' + plan.md + "</span></div>" +
+        '<dl class="pkcard__dl">' + lines().slice(2).map(function (l) { return "<div><dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd></div>"; }).join("") + "</dl>" +
+        '<p class="pkcard__note">Quoted personally on WhatsApp. Visa, flights and hotels are booked through Nusuk or a licensed Umrah provider.</p>';
       out.innerHTML = D.map(function (d) { return '<li class="pday pday--' + d.c + '"><b>Day<span>' + d.n + "</span></b><div><h4>" + esc(d.h) + "</h4><p>" + esc(d.p) + "</p></div></li>"; }).join("");
-      plan.text = "MY UMRAH PLAN · " + $("pSum").textContent + "\n" + D.map(function (d) { return "Day " + d.n + ": " + d.h; }).join("\n");
-      save("um_plan", { mk: plan.mk, md: plan.md, order: plan.order, travel: plan.travel, pace: plan.pace });
+      plan.text = "MY UMRAH PACKAGE\n" + lines().map(function (l) { return l[0] + ": " + l[1]; }).join("\n") + "\n\nDAY BY DAY\n" + D.map(function (d) { return "Day " + d.n + ": " + d.h; }).join("\n");
+      save("um_plan", { pkg: plan.pkg, mk: plan.mk, md: plan.md, order: plan.order, travel: plan.travel, pace: plan.pace, hotel: plan.hotel, room: plan.room, guide: plan.guide, ziy: plan.ziy });
     }
+    setPkg = function (k, scroll) {
+      var P = PKG[k]; if (!P) return;
+      plan.pkg = k; plan.mk = P.mk; plan.md = P.md; plan.pace = P.pace; plan.guide = P.guide; plan.room = P.room; plan.ziy = P.ziy.slice();
+      if (P.travel) plan.travel = P.travel; else if (plan.travel === "car" && k !== "custom") plan.travel = "train";
+      paintSegs(); render();
+      if (scroll) $("planner").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+    };
     $("pMk").addEventListener("input", function () { plan.mk = +this.value; render(); });
     $("pMd").addEventListener("input", function () { plan.md = +this.value; render(); });
     $("planForm").addEventListener("click", function (e) {
       var b = e.target.closest(".seg button"); if (!b) return;
-      var s = b.parentNode, n = s.getAttribute("data-name");
-      $$("button", s).forEach(function (x) { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      plan[n] = b.getAttribute("data-v"); render();
+      var sg = b.parentNode, n = sg.getAttribute("data-name"), v = b.getAttribute("data-v");
+      if (n === "pkg") return setPkg(v);
+      if (sg.hasAttribute("data-multi")) { var i = plan[n].indexOf(v); if (i > -1) plan[n].splice(i, 1); else plan[n].push(v); }
+      else plan[n] = v;
+      paintSegs(); render();
     });
+    var grid = $("pkGrid");
+    if (grid) grid.addEventListener("click", function (e) { var b = e.target.closest("[data-build]"); if (b) { setPkg(b.getAttribute("data-build"), true); toast(PKG[b.getAttribute("data-build")].name + " loaded into the builder"); } });
     $("pCopy").addEventListener("click", function () { copy(plan.text, this); });
-    $("pWa").addEventListener("click", function () { wa("Assalamu alaikum Adeel, here's the Umrah plan I made on your site:\n\n" + plan.text + "\n\n" + location.href.split("#")[0]); });
+    $("pWa").addEventListener("click", function () { wa("Assalamu alaikum Adeel, here's the Umrah package I built on your site. Could you send me a quote?\n\n" + plan.text + "\n\n" + location.href.split("#")[0]); });
     $("pUse").addEventListener("click", function () {
       var f = $("umForm"); f.elements.itinerary.value = plan.text;
-      var p = $("umPlanned"); p.hidden = false; p.textContent = "✓ Your plan is attached: " + $("pSum").textContent;
+      document.dispatchEvent(new CustomEvent("um:package", { detail: PKG[plan.pkg].name }));
+      var p = $("umPlanned"); p.hidden = false; p.textContent = "✓ Your package is attached: " + summary();
       $("plan").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
-      toast("Plan added to your request");
+      toast("Package added to your quote request");
     });
-    render();
+    paintSegs(); render();
   })();
 
   /* =========================================================
@@ -464,7 +552,7 @@
   (function () {
     var form = $("umForm"); if (!form) return;
     var KEY = "um_req_v1", saved = load(KEY, null), pendingRef = "";
-    var CHIPS = ["when", "who", "first", "help", "lang"];
+    var CHIPS = ["pkg", "when", "who", "first", "help", "lang"];
     function chips(n) { return form.querySelector('.chips[data-name="' + n + '"]'); }
     function chipVal(n) { return $$("button.is-on", chips(n)).map(function (b) { return b.getAttribute("data-v"); }).join(", "); }
     function setChips(n, v) { var vals = String(v).split(", "); $$("button", chips(n)).forEach(function (b) { b.classList.toggle("is-on", vals.indexOf(b.getAttribute("data-v")) > -1); b.setAttribute("aria-pressed", b.classList.contains("is-on") ? "true" : "false"); }); }
@@ -502,14 +590,14 @@
       if (err.length) { e.hidden = false; e.textContent = "Please add " + err.join(", ") + "."; (bad[0] || f.consent).focus(); return false; }
       e.hidden = true; return true;
     }
-    var ROWS = [["when", "When"], ["who", "Travelling"], ["people", "People"], ["first", "First Umrah"], ["help", "Help with"], ["lang", "Language"], ["name", "Name"], ["phone", "WhatsApp"], ["email", "Email"], ["city", "From"], ["notes", "Notes"], ["itinerary", "Plan"]];
+    var ROWS = [["pkg", "Package"], ["when", "When"], ["who", "Travelling"], ["people", "People"], ["first", "First Umrah"], ["help", "Help with"], ["lang", "Language"], ["name", "Name"], ["phone", "WhatsApp"], ["email", "Email"], ["city", "From"], ["notes", "Notes"], ["itinerary", "Package details"]];
     function collect(ref) {
       var f = form.elements, d = { ref: ref, at: new Date().toISOString() };
       ROWS.forEach(function (r) { d[r[0]] = (f[r[0]].value || "").trim(); });
       return d;
     }
     function text(d) {
-      var t = "UMRAH REQUEST · 622\nReference: " + d.ref + "\nAssalamu alaikum Adeel, I'd like your help with my Umrah.\n";
+      var t = "UMRAH PACKAGE REQUEST · 622\nReference: " + d.ref + "\nAssalamu alaikum Adeel, I'd like a quote for an Umrah package.\n";
       ROWS.forEach(function (r) { if (d[r[0]]) t += "\n" + r[1] + ": " + d[r[0]]; });
       return t + "\n\nSent from " + location.href.split("#")[0];
     }
@@ -517,7 +605,7 @@
       var first = esc((d.name || "").split(" ")[0]);
       var box = $("umDone");
       box.innerHTML = '<span class="plan__ref">REFERENCE ' + esc(d.ref) + "</span><h3>JazakAllahu khayran" + (first ? ", " + first : "") + ".</h3>" +
-        "<p>I'll message you on WhatsApp" + (d.lang === "Urdu" ? " in Urdu" : "") + " to plan your Umrah together, in sha Allah. Keep your reference handy.</p>" +
+        "<p>I'll message you on WhatsApp" + (d.lang === "Urdu" ? " in Urdu" : "") + " with your package quote and plan, in sha Allah. Keep your reference handy.</p>" +
         '<p class="plan__status" id="umStatus">Sending to my inbox…</p>' +
         '<table class="plan__sum">' + ROWS.filter(function (r) { return d[r[0]]; }).map(function (r) { return "<tr><th>" + r[1] + "</th><td>" + esc(d[r[0]]) + "</td></tr>"; }).join("") + "</table>" +
         '<div class="plan__acts"><button type="button" class="ubtn ubtn--gold" data-act="wa">Send on WhatsApp</button><button type="button" class="ubtn ubtn--ghost" data-act="copy">Copy</button>' +
@@ -530,7 +618,7 @@
       var act = b.getAttribute("data-act"), t = text(saved);
       if (act === "wa") wa(t);
       if (act === "copy") copy(t, b);
-      if (act === "share") navigator.share({ title: "Umrah with Adeel · 622", text: "Planning my Umrah from Makkah to Madinah. Have a look:", url: location.href.split("#")[0] }).catch(function () {});
+      if (act === "share") navigator.share({ title: "Umrah Package · Makkah & Madinah · 622", text: "Planning my Umrah package, Makkah and Madinah. Have a look:", url: location.href.split("#")[0] }).catch(function () {});
       if (act === "edit") { fill(saved); form.hidden = false; $("umDone").hidden = true; form.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); }
     });
     function fill(d) {
@@ -538,7 +626,7 @@
       ["name", "phone", "email", "city", "notes", "people", "itinerary"].forEach(function (k) { if (d[k] != null && d[k] !== "") f[k].value = d[k]; });
       CHIPS.forEach(function (n) { if (d[n]) setChips(n, d[n]); });
       f.consent.checked = true;
-      if (d.itinerary) { var p = $("umPlanned"); p.hidden = false; p.textContent = "✓ Your plan is attached."; }
+      if (d.itinerary) { var p = $("umPlanned"); p.hidden = false; p.textContent = "✓ Your package details are attached."; }
     }
     // window capture runs before shared/inbox.js (document capture): bad requests never reach the inbox
     window.addEventListener("submit", function (e) {
@@ -561,10 +649,11 @@
       if (e.detail && e.detail.ok) { s.textContent = "✓ Saved to my inbox. WhatsApp is there too for a quicker reply."; s.className = "plan__status ok"; }
       else s.textContent = "Couldn't reach my inbox just now, so please tap \"Send on WhatsApp\" to make sure I get it.";
     });
+    document.addEventListener("um:package", function (e) { setChips("pkg", e.detail); sync(); });
     form.addEventListener("input", function (e) { if (e.target.classList.contains("is-bad")) e.target.classList.toggle("is-bad", false); });
     if (saved && saved.ref) {
       var back = $("planBack");
-      back.innerHTML = "<p>Welcome back" + (saved.name ? ", " + esc(saved.name.split(" ")[0]) : "") + ". You sent your Umrah request on " + new Date(saved.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · reference <strong>" + esc(saved.ref) + "</strong>.</p>" +
+      back.innerHTML = "<p>Welcome back" + (saved.name ? ", " + esc(saved.name.split(" ")[0]) : "") + ". You sent your package request on " + new Date(saved.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · reference <strong>" + esc(saved.ref) + "</strong>.</p>" +
         '<button type="button" class="ubtn ubtn--gold" data-back="view">View</button><button type="button" class="ubtn ubtn--ghost" data-back="edit">Update</button>';
       back.hidden = false;
       back.addEventListener("click", function (e) {

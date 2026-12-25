@@ -27,9 +27,7 @@ body {
   font-weight: 300;
   line-height: 1.7;
   overflow-x: hidden;
-  cursor: none;
 }
-@media (hover: none) { body { cursor: auto; } }
 
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -47,8 +45,9 @@ body::before {
 }
 
 /* ============ PRELOADER ============ */
+/* Sits under the site bar (z 950) so the tabs work while it plays. */
 .preloader {
-  position: fixed; inset: 0; z-index: 1000;
+  position: fixed; inset: 0; z-index: 940;
   background: var(--ink);
   display: flex; align-items: center; justify-content: center;
 }
@@ -74,7 +73,9 @@ body::before {
 }
 
 /* ============ CURSOR ============ */
-.cursor, .cursor-dot { position: fixed; top: 0; left: 0; pointer-events: none; border-radius: 50%; z-index: 999; }
+/* The native pointer stays: a drawn cursor that trails the real one makes
+   people miss small targets like the site tabs. */
+.cursor, .cursor-dot { display: none !important; position: fixed; top: 0; left: 0; pointer-events: none; border-radius: 50%; z-index: 999; }
 .cursor {
   width: 38px; height: 38px; border: 1px solid rgba(201,164,92,0.65);
   transform: translate(-50%, -50%);
@@ -2169,7 +2170,7 @@ h3.likethis__reftitle:focus-visible {   /* beats the global [tabindex] ring belo
 
 /* ---------- Exit Intent Popup ---------- */
 .exit-popup {
-  position: fixed; inset: 0; z-index: 960;
+  position: fixed; inset: 0; z-index: 940;
   display: flex; align-items: center; justify-content: center; padding: 1rem;
   pointer-events: none; opacity: 0;
   transition: opacity 0.35s var(--ease);

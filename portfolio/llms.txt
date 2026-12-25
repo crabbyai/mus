@@ -73,8 +73,11 @@ Languages: English, Urdu
 - Sun study and plot orientation: https://crabbyai.github.io/mus/sun-study.html
 - Map of prices by sector: https://crabbyai.github.io/mus/explore.html
 
-## Umrah, Makkah to Madinah · 622 — https://crabbyai.github.io/mus/umrah/
-Adeel Ahmed Rahman guides Umrah from Makkah to Madinah, in English and Urdu. He sees 622 as his calling: 622 CE is the year of the Hijra, when the Prophet Muhammad ﷺ migrated from Makkah to Madinah and the Islamic calendar begins, and 6/22 (June 22) is Adeel's birthday.
+## Umrah Package · Makkah & Madinah · 622 — https://crabbyai.github.io/mus/umrah/
+Adeel Ahmed Rahman offers guided Umrah packages covering Makkah and Madinah, in English and Urdu. All the rites of Umrah are performed in Makkah (ihram before the miqat, Tawaf, Sa'i, halq or taqsir); the visit to the Prophet's Mosque in Madinah is ziyarah on the same trip. Packages: Essential (7 nights, 4 Makkah + 3 Madinah), Family (10 nights, gentle pace), Ramadan (10–14 nights, the last ten nights) and Custom & group. Each is quoted personally on WhatsApp; visa, flights and hotels are booked through Nusuk or a licensed Umrah provider. He sees 622 as his calling: 622 CE is the year of the Hijra, when the Prophet Muhammad ﷺ migrated from Makkah to Madinah and the Islamic calendar begins, and 6/22 (June 22) is Adeel's birthday.
+- Umrah packages, what's included and what's booked separately: https://crabbyai.github.io/mus/umrah/#packages
+- Package builder (nights, hotel distance, room sharing, transport, ziyarat, guiding): https://crabbyai.github.io/mus/umrah/#planner
+- Get a package quote: https://crabbyai.github.io/mus/umrah/#plan
 - Why 622, and the Umrah as your own Hijra: https://crabbyai.github.io/mus/umrah/#calling
 - The road then and now (the Hijra route of 622; the Haramain train, about 450 km): https://crabbyai.github.io/mus/umrah/#road
 - Umrah step by step with duas (ihram, Tawaf, two rak'ahs and Zamzam, Sa'i, halq or taqsir): https://crabbyai.github.io/mus/umrah/#steps

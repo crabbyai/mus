@@ -12,12 +12,48 @@
    behind), so it refreshes once, but never after the visitor has typed. */
 (function () {
   if (!("serviceWorker" in navigator)) return;
-  var hadWorker = !!navigator.serviceWorker.controller, typed = false;
+  var hadWorker = !!navigator.serviceWorker.controller, typed = false, leaving = false;
   addEventListener("input", function () { typed = true; }, true);
+  // A click on a link (a site tab, say) must never be cancelled by this refresh.
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a[href]")) leaving = true; }, true);
+  addEventListener("pointerdown", function () { leaving = true; }, true);
+  addEventListener("pagehide", function () { leaving = true; });
   navigator.serviceWorker.addEventListener("controllerchange", function () {
-    if (!hadWorker || typed || performance.now() > 30000) return;
+    if (!hadWorker || typed || leaving || performance.now() > 30000) return;
     try { if (sessionStorage.getItem("sw-refreshed") === location.pathname) return; sessionStorage.setItem("sw-refreshed", location.pathname); } catch (e) { return; }
     location.reload();
+  });
+})();
+
+/* Tabs that open instantly: a page starts loading as soon as the pointer rests
+   on its link, and a pressed tab lights up straight away so nobody clicks twice. */
+(function () {
+  var warmed = {};
+  function warm(a) {
+    if (!a || !a.href || a.target === "_blank" || a.hasAttribute("download") || a.origin !== location.origin) return;
+    var u = a.href.split("#")[0];
+    if (u === location.href.split("#")[0] || warmed[u]) return;
+    warmed[u] = 1;
+    var l = document.createElement("link"); l.rel = "prefetch"; l.href = u; document.head.appendChild(l);
+  }
+  var SEL = ".sites--main a, .nav a, .unav__links a, .topbar a, a.btn, a.ubtn, a.sbtn";
+  document.addEventListener("pointerover", function (e) { var a = e.target.closest && e.target.closest(SEL); if (a) warm(a); }, { passive: true });
+  document.addEventListener("focusin", function (e) { var a = e.target.closest && e.target.closest(".sites--main a"); if (a) warm(a); });
+  try {
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+      var sr = document.createElement("script"); sr.type = "speculationrules";
+      sr.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { selector_matches: "[target=_blank], [download], [href*='admin'], [href*='stats']" } }] }, eagerness: "moderate" }] });
+      document.head.appendChild(sr);
+    }
+  } catch (e) { /* not supported */ }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".sites--main a");
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    a.classList.add("is-going");
+  });
+  addEventListener("pageshow", function () {
+    var on = document.querySelectorAll(".sites--main a.is-going");
+    for (var i = 0; i < on.length; i++) on[i].classList.toggle("is-going", false);
   });
 })();
 
@@ -434,7 +470,7 @@
   (function () {
     var me = document.querySelector('script[src*="coach/extras.js"]');
     if (!me || document.querySelector('script[src*="coach/ai.js"]')) return;
-    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=9"); s.defer = true; document.head.appendChild(s); };
+    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=10"); s.defer = true; document.head.appendChild(s); };
     var idle = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
     if (document.readyState === "complete") idle(go, { timeout: 2500 }); else addEventListener("load", function () { idle(go, { timeout: 2500 }); });
   })();
