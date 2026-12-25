@@ -31,9 +31,9 @@
   .sites--main a[data-ic]::before{font-size:1.35rem}
 }
 /* Somerset Towers: night-sky violet with a gold edge */
-.sites--main .s-tower{border-color:#c9a7ff;background:linear-gradient(180deg,rgba(108,60,255,.45),rgba(14,6,40,.8));text-shadow:0 0 10px rgba(200,170,255,.9);animation:towerGlow 2.4s ease-in-out infinite alternate}
-.sites--main .s-tower[aria-current]{background:linear-gradient(135deg,#fff0c2,#e8c87e 45%,#9b6cff)!important;color:#140a2e!important;border-color:#fff3d6!important}
-@keyframes towerGlow{from{box-shadow:0 0 10px rgba(160,120,255,.45)}to{box-shadow:0 0 22px rgba(160,120,255,.85),0 0 4px rgba(255,220,140,.6)}}
+.sites--main .s-tower{border-color:#d9c7a6;background:linear-gradient(180deg,rgba(217,199,166,.32),rgba(20,24,30,.78));text-shadow:0 0 8px rgba(255,236,200,.55);animation:towerGlow 2.6s ease-in-out infinite alternate}
+.sites--main .s-tower[aria-current]{background:linear-gradient(135deg,#fbf6ec,#e3d2b1 55%,#b4976a)!important;color:#1f1e1b!important;border-color:#fff8ea!important}
+@keyframes towerGlow{from{box-shadow:0 0 8px rgba(217,199,166,.35)}to{box-shadow:0 0 18px rgba(217,199,166,.75),0 0 3px rgba(255,240,210,.6)}}
 @media(prefers-reduced-motion:reduce){.sites--main a{animation:none!important}}
 /* brighter gold headlines on the actor and realtor pages */
 .gold-italic{background:linear-gradient(100deg,#f2d38c 15%,#ffe9b3 40%,#fffaf0 50%,#ffe9b3 60%,#f2d38c 85%)!important;background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
