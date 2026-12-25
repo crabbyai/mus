@@ -420,7 +420,7 @@
   (function () {
     var me = document.querySelector('script[src*="coach/extras.js"]');
     if (!me || document.querySelector('script[src*="coach/ai.js"]')) return;
-    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=7"); s.defer = true; document.head.appendChild(s); };
+    var go = function () { var s = document.createElement("script"); s.src = me.src.replace(/extras\.js.*$/, "ai.js?v=8"); s.defer = true; document.head.appendChild(s); };
     var idle = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
     if (document.readyState === "complete") idle(go, { timeout: 2500 }); else addEventListener("load", function () { idle(go, { timeout: 2500 }); });
   })();

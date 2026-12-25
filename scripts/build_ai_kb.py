@@ -38,6 +38,7 @@ PAGES = [
     ("realtor", "transfer-costs.html", "/transfer-costs.html"),
     ("realtor", "marla-calculator.html", "/marla-calculator.html"),
     ("realtor", "area-prices.html", "/area-prices.html"),
+    ("realtor", "somerset/index.html", "/somerset/"),
     ("realtor", "area-b-17-islamabad.html", "/area-b-17-islamabad.html"),
     ("realtor", "area-bahria-enclave-islamabad.html", "/area-bahria-enclave-islamabad.html"),
     ("realtor", "area-bahria-town-lahore.html", "/area-bahria-town-lahore.html"),
