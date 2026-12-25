@@ -91,7 +91,7 @@ SITES = {
     "jobs": {"name": "Hiring: recruiters & a job-application assistant (apply to the jobs I choose, for me)", "u": "/jobs/"},
     "gsd": {"name": "German Shepherd stud wanted & puppy waitlist", "u": "/german-shepherd/"},
     "cv": {"name": "Adeel Ahmed Rahman, CV", "u": "/cv/"},
-    "umrah": {"name": "Umrah with Adeel, Makkah to Madinah · 622", "u": "/umrah/"},
+    "umrah": {"name": "Umrah Package · Makkah & Madinah · 622", "u": "/umrah/"},
 }
 
 SKIP_TAGS = {"script", "style", "svg", "noscript", "template", "nav", "button", "select",
@@ -411,7 +411,10 @@ def main():
         docs.append({"s": "umrah", "u": "/umrah/#steps", "t": "Umrah step: " + st["t"], "x": x, "k": "Umrah step by step"})
     for st in node_eval("", js_array(us, "STOPS")):
         x = st["text"] + (" " + st["tr"] if st.get("tr") else "")
-        docs.append({"s": "umrah", "u": "/umrah/#road", "t": st["name"] + (": the Hijra, 622" if st["m"] == "hijra" else ": Makkah to Madinah today"), "x": x, "k": "The road"})
+        docs.append({"s": "umrah", "u": "/umrah/#road", "t": st["name"] + (": the Hijra, 622" if st["m"] == "hijra" else ": on the package route to Madinah today"), "x": x, "k": "The road"})
+    for k, pk in node_eval("", "(" + re.search(r"var PKG = (\{.*?\n  \});", us, re.S).group(1) + ")").items():
+        docs.append({"s": "umrah", "u": "/umrah/#packages", "t": "Umrah package: " + pk["name"],
+                     "x": pk["name"] + ": " + str(pk["mk"]) + " nights in Makkah and " + str(pk["md"]) + " in Madinah to start with, adjustable in the package builder. Quoted personally on WhatsApp; visa, flights and hotels are booked through Nusuk or a licensed Umrah provider.", "k": "Packages"})
     for pl in node_eval("", js_array(us, "PLACES")):
         docs.append({"s": "umrah", "u": "/umrah/#places", "t": pl["n"], "x": pl["t"] + " (" + pl["s"] + ")", "k": "Places"})
 
