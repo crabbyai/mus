@@ -73,6 +73,18 @@ Languages: English, Urdu
 - Sun study and plot orientation: https://crabbyai.github.io/mus/sun-study.html
 - Map of prices by sector: https://crabbyai.github.io/mus/explore.html
 
+## Umrah, Makkah to Madinah · 622 — https://crabbyai.github.io/mus/umrah/
+Adeel Ahmed Rahman guides Umrah from Makkah to Madinah, in English and Urdu. He sees 622 as his calling: 622 CE is the year of the Hijra, when the Prophet Muhammad ﷺ migrated from Makkah to Madinah and the Islamic calendar begins, and 6/22 (June 22) is Adeel's birthday.
+- Why 622, and the Umrah as your own Hijra: https://crabbyai.github.io/mus/umrah/#calling
+- The road then and now (the Hijra route of 622; the Haramain train, about 450 km): https://crabbyai.github.io/mus/umrah/#road
+- Umrah step by step with duas (ihram, Tawaf, two rak'ahs and Zamzam, Sa'i, halq or taqsir): https://crabbyai.github.io/mus/umrah/#steps
+- Tawaf and Sa'i lap counter: https://crabbyai.github.io/mus/umrah/#counter
+- Places in Makkah, on the road and in Madinah: https://crabbyai.github.io/mus/umrah/#places
+- Day-by-day Umrah planner: https://crabbyai.github.io/mus/umrah/#planner
+- Packing and preparation checklist: https://crabbyai.github.io/mus/umrah/#prepare
+- Plan my Umrah (WhatsApp): https://crabbyai.github.io/mus/umrah/#plan
+Visas, flights and hotels are booked through the official Nusuk platform or a licensed Umrah provider.
+
 ## Actor — https://crabbyai.github.io/mus/actor/
 
 > The official site of Adeel Rahman, a Canadian-born actor available for drama serials,

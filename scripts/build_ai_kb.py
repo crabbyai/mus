@@ -39,6 +39,7 @@ PAGES = [
     ("realtor", "marla-calculator.html", "/marla-calculator.html"),
     ("realtor", "area-prices.html", "/area-prices.html"),
     ("realtor", "somerset/index.html", "/somerset/"),
+    ("umrah", "umrah/index.html", "/umrah/"),
     ("realtor", "area-b-17-islamabad.html", "/area-b-17-islamabad.html"),
     ("realtor", "area-bahria-enclave-islamabad.html", "/area-bahria-enclave-islamabad.html"),
     ("realtor", "area-bahria-town-lahore.html", "/area-bahria-town-lahore.html"),
@@ -90,6 +91,7 @@ SITES = {
     "jobs": {"name": "Hiring: recruiters & a job-application assistant (apply to the jobs I choose, for me)", "u": "/jobs/"},
     "gsd": {"name": "German Shepherd stud wanted & puppy waitlist", "u": "/german-shepherd/"},
     "cv": {"name": "Adeel Ahmed Rahman, CV", "u": "/cv/"},
+    "umrah": {"name": "Umrah with Adeel, Makkah to Madinah · 622", "u": "/umrah/"},
 }
 
 SKIP_TAGS = {"script", "style", "svg", "noscript", "template", "nav", "button", "select",
@@ -398,6 +400,20 @@ def main():
         if t and d:
             docs.append({"s": "actor", "u": "/actor/watch/" + f, "t": clean_title(t.group(1).split("|")[0]),
                          "x": html.unescape(d.group(1))})
+
+    # Umrah: the rites, the road and the places (rendered by umrah.js)
+    us = open(os.path.join(ROOT, "umrah", "umrah.js"), encoding="utf-8").read()
+    strip = lambda t: re.sub(r"<[^>]+>", "", t or "")
+    for st in node_eval("", js_array(us, "STEPS")):
+        x = strip(st["p"]) + " " + " ".join(strip(l) for l in st.get("li", []))
+        if st.get("en"):
+            x += " Dua: " + st.get("tr", "") + " (" + st["en"] + ")"
+        docs.append({"s": "umrah", "u": "/umrah/#steps", "t": "Umrah step: " + st["t"], "x": x, "k": "Umrah step by step"})
+    for st in node_eval("", js_array(us, "STOPS")):
+        x = st["text"] + (" " + st["tr"] if st.get("tr") else "")
+        docs.append({"s": "umrah", "u": "/umrah/#road", "t": st["name"] + (": the Hijra, 622" if st["m"] == "hijra" else ": Makkah to Madinah today"), "x": x, "k": "The road"})
+    for pl in node_eval("", js_array(us, "PLACES")):
+        docs.append({"s": "umrah", "u": "/umrah/#places", "t": pl["n"], "x": pl["t"] + " (" + pl["s"] + ")", "k": "Places"})
 
     # tidy + dedupe
     seen = set()

@@ -49,3 +49,10 @@
 @media(prefers-reduced-motion:reduce){.sites--main .s-jobs{animation:none}}
 @media(max-width:420px){.sites--main{gap:.18rem!important}.sites--main a{flex:1 1 auto!important;padding:.38rem .1rem!important;font-size:.63rem!important;letter-spacing:-.01em}.sites--main a[data-ic]::before{font-size:1.25rem}}
 .sites--main .s-work{white-space:nowrap}
+/* Umrah: Haram green with a gold edge */
+.sites--main .s-umrah{border-color:#e2bd6b;background:linear-gradient(180deg,rgba(31,138,90,.5),rgba(4,24,16,.82));text-shadow:0 0 10px rgba(246,217,143,.75);animation:umrahGlow 2.4s ease-in-out infinite alternate}
+.sites--main .s-umrah[aria-current]{background:linear-gradient(135deg,#fff0c2,#e2bd6b 45%,#1f8a5a)!important;color:#06140e!important;border-color:#fff3d6!important}
+@keyframes umrahGlow{from{box-shadow:0 0 10px rgba(63,191,131,.45)}to{box-shadow:0 0 24px rgba(63,191,131,.85),0 0 42px rgba(226,189,107,.35)}}
+@media(prefers-reduced-motion:reduce){.sites--main .s-umrah{animation:none}}
+/* six tabs: a little tighter between phone and desktop widths */
+@media(min-width:701px) and (max-width:1060px){.sites--main{gap:.4rem!important}.sites--main a{padding:.6rem .8rem!important;font-size:.95rem!important}}
