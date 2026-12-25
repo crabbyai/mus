@@ -25,9 +25,9 @@
   var SITE = /^\/$|^\/(realtor|somerset|deals)\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs|marla-calculator|area-[a-z0-9-]+)\.html/.test(PATH) ? "realtor"
     : /^\/actor\//.test(PATH) ? "actor" : /^\/teacher\//.test(PATH) ? "teacher" : /^\/mangoes\//.test(PATH) ? "mangoes"
     : /^\/saleem\//.test(PATH) ? "saleem" : /^\/giveaway\//.test(PATH) ? "giveaway"
-    : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : /^\/(cv|share)\//.test(PATH) ? "cv" : "coach";
+    : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : /^\/(cv|share)\//.test(PATH) ? "cv" : /^\/umrah\//.test(PATH) ? "umrah" : "coach";
   var WA = (window.COACH && COACH.whatsapp) || "16134083945";
-  var SITE_NAMES = { coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", cv: "CV", "*": "Contact" };
+  var SITE_NAMES = { umrah: "Umrah", coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", cv: "CV", "*": "Contact" };
 
   var T = {
     coach: { hi: "Assalamu alaikum! Ask me anything about Adeel's coaching, the course, dua and dhikr, or the Qur'an & hadith library.",
@@ -57,6 +57,9 @@
     gsd: { hi: "Ask about the German Shepherd stud search, your female's details, or the puppy waitlist.",
       q: ["What kind of stud are you looking for?", "Tell me about your female", "What terms do you offer?", "How do I join the puppy waitlist?", "How long is a German Shepherd pregnant?"],
       wa: "Hi Adeel, I have a question about your German Shepherd: " },
+    umrah: { hi: "Assalamu alaikum! Ask me about Umrah step by step, the road from Makkah to Madinah, the places of the Hijra, or why 622 matters to Adeel.",
+      q: ["What does 622 mean?", "How do I perform Umrah?", "How long is the train to Madinah?", "How do I book the Rawdah?", "Can you guide my parents?"],
+      wa: "Assalamu alaikum Adeel, I have a question about Umrah: " },
     cv: { hi: "Ask about Adeel's background: his degrees, teaching, acting and business work, languages and how to reach him.",
       q: ["What did Adeel study?", "Does Adeel teach English to Japanese learners?", "What languages does he speak?", "How do I contact Adeel?"],
       wa: "Hi Adeel, I saw your CV on your website: " }
@@ -510,8 +513,8 @@
 
   function answer(q, b) {
     var plain = q.trim();
-    if (GREET.test(plain)) { b.textContent = (SITE === "coach" ? "Wa alaikum assalam! " : "Hello! ") + "What would you like to know?"; chips(T.q.map(function (x) { return { t: x }; })); return; }
-    if (THANKS.test(plain)) { b.textContent = SITE === "coach" ? "Wa iyyak! May Allah make it easy for you. Anything else?" : "You're welcome! Anything else?"; return; }
+    if (GREET.test(plain)) { b.textContent = ((SITE === "coach" || SITE === "umrah") ? "Wa alaikum assalam! " : "Hello! ") + "What would you like to know?"; chips(T.q.map(function (x) { return { t: x }; })); return; }
+    if (THANKS.test(plain)) { b.textContent = (SITE === "coach" || SITE === "umrah") ? "Wa iyyak! May Allah make it easy for you. Anything else?" : "You're welcome! Anything else?"; return; }
     if (BOT.test(plain)) {
       b.textContent = "I'm the AI assistant for Adeel's websites. I answer only from what these pages say, and I run inside your browser: " +
         (mode === "nano" ? "right now your browser's built-in AI model is writing the answers." : "right now I'm using instant on-device search; on desktop Chrome with built-in AI turned on, an on-device model writes fuller answers.") +

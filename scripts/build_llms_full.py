@@ -17,6 +17,7 @@ PAGES = [
     "jobs/mango-outreach/index.html", "jobs/coaching-outreach/index.html", "jobs/safe/index.html", "jobs/online-jobs-pakistan/index.html",
     "cv/index.html", "links/index.html", "mangoes/index.html",
     "german-shepherd/index.html", "german-shepherd/calculator/index.html",
+    "umrah/index.html",
 ]
 SKIP = {"script", "style", "svg", "noscript", "template", "select", "button", "form", "textarea", "nav"}
 BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "dt", "dd", "tr", "summary", "blockquote", "figcaption", "small"}
