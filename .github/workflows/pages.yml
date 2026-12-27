@@ -25,8 +25,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build the home page from the realtor page
-        # The coaching page is hidden for now: / is a copy of realtor/index.html without its <base>.
+      - name: Fill the food reviews page from its data
+        # Adds the JSON-LD, the crawlable list of all 300 restaurants and each city's No. 1
+        # to food/index.html from data/food-*.json.
+        run: python3 scripts/build_food.py
+
+      - name: Build the home page from the food reviews page
+        # / is MoonLikeReviews: a copy of food/index.html without its <base>.
         run: python3 scripts/build_home.py
 
       - name: Build the area price pages from the market data

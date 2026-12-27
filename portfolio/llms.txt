@@ -1,13 +1,30 @@
 # Adeel Rahman — pakistani.luxury
 
-> One domain, several sites: Adeel Ahmed Rahman's real estate practice in Islamabad and
-> Lahore (home page), his acting portfolio, English lessons
+> One domain, several sites: MoonLikeReviews, Pakistani luxury food reviews (home page),
+> Adeel Ahmed Rahman's real estate practice in Islamabad and Lahore, his acting portfolio, English lessons
 > for Japanese students, Multani mango export boxes, an iPhone giveaway, and the page of
 > his father, the economist Dr. Saleem Rahman, remote job openings (recruiters and a
 > job-application assistant), and a German Shepherd stud search. Contact for every site: WhatsApp
 > +1 613 408 3945. Every page has an "Ask AI" assistant that answers from the site itself.
 
-Full text of the pages open to AI search (teacher, jobs, CV, links, mangoes, German Shepherd): https://crabbyai.github.io/mus/llms-full.txt
+Full text of the pages open to AI search (food reviews, teacher, jobs, CV, links, mangoes, German Shepherd, Umrah, training): https://crabbyai.github.io/mus/llms-full.txt
+
+## MoonLikeReviews · Pakistani Luxury Food Reviews — https://crabbyai.github.io/mus/
+
+> The 100 most-loved restaurants in each of Islamabad, Lahore and Karachi (300 in all),
+> picked from the best-rated, most-loved places on Google and in food guides. Each has a
+> funny, mouth-watering review in English and Urdu, written from what diners say in their
+> public reviews, and a Moon Score out of 10: 0 is "bilkul bakwas" (a dark new moon),
+> 10 is "chand jaisa" (a full moon). Score = taste 45% + vibe 25% + service 15% + glow 15%.
+> Moon Scores are our own opinion, not Google ratings; every restaurant links to its live
+> Google rating, reviews and directions. No prices are listed and nothing is sponsored.
+> MoonLikeReviews on TikTok (@moonlikereviews), YouTube (@MoonLikeReviews) and Instagram (@moonlikereviews).
+
+- No. 1 in Islamabad, Lahore and Karachi, then the full ranked Top 100 for each city, with filters by cuisine (desi, BBQ, nihari, biryani, steak, Italian, Chinese, Japanese, desserts, cafés and more) and vibe (rooftop, view, date night, late night, family)
+- Moon Roulette: picks a restaurant for tonight by city and mood
+- Food passport: stamp the places you've eaten at and earn moon badges
+- Suggest a restaurant, or invite MoonLikeReviews to visit yours
+- Deep links: https://crabbyai.github.io/mus/#islamabad, #lahore, #karachi; a single restaurant opens at #isb-<name>, #lhr-<name> or #khi-<name>
 
 ## Coaching
 
