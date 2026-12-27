@@ -2,7 +2,7 @@
 
 | URL | What | Source |
 |---|---|---|
-| `/` | **Real estate** (home, for now) — a copy of `/realtor/` made by `scripts/build_home.py` on every deploy. The consciousness coach page is hidden; it is in git history (`git show f0f05b8:portfolio/index.html`) | `realtor/index.html` |
+| `/` | **MoonLikeReviews · Pakistani luxury food reviews** (home): the top 100 restaurants in Islamabad, Lahore and Karachi with EN + Urdu reviews and Moon Scores. A copy of `/food/` made by `scripts/build_home.py` on every deploy; `scripts/build_food.py` first fills its JSON-LD and crawlable list from `data/food-*.json`. The consciousness coach page is hidden; it is in git history (`git show f0f05b8:portfolio/index.html`) | `food/index.html` (+ `food/food.css`, `food/food.js`, `food/moon3d.js`, `data/food-*.json`) |
 | `/course.html` | Free course + The King's Table ($1,111 lifetime) sign-up | `course.html` |
 | `/forum.html` | Community forum: ask a question, answered Q&A, live posting | `forum.html` |
 | `/realtor/` | Luxury real estate | `realtor/index.html` (+ the tool pages, `css/`, `js/`, `data/` at the root) |

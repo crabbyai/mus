@@ -15,6 +15,7 @@ import html
 import json
 import os
 import re
+import unicodedata
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -29,6 +30,7 @@ PAGES = [
     ("coach", "course.html", "/course.html"),
     ("coach", "forum.html", "/forum.html"),
     ("coach", "library.html", "/library.html"),
+    ("food", "food/index.html", "/"),
     ("realtor", "realtor/index.html", "/realtor/"),
     ("realtor", "tools.html", "/tools.html"),
     ("realtor", "size.html", "/size.html"),
@@ -83,6 +85,7 @@ PAGES = [
 
 SITES = {
     "coach": {"name": "Adeel Ahmed Rahman, dhikr & dua coach", "u": "/course.html"},
+    "food": {"name": "MoonLikeReviews · Pakistani luxury food reviews", "u": "/"},
     "realtor": {"name": "Adeel Rahman, MBA, real estate in Islamabad & Lahore", "u": "/realtor/"},
     "actor": {"name": "Adeel Rahman, actor", "u": "/actor/"},
     "teacher": {"name": "Adeel Rahman, English teacher for Japanese students", "u": "/teacher/"},
@@ -419,6 +422,24 @@ def main():
                      "x": pk["name"] + ": " + str(pk["mk"]) + " nights in Makkah and " + str(pk["md"]) + " in Madinah to start with, adjustable in the package builder. Quoted personally on WhatsApp; visa, flights and hotels are booked through Nusuk or a licensed Umrah provider.", "k": "Packages"})
     for pl in node_eval("", js_array(us, "PLACES")):
         docs.append({"s": "umrah", "u": "/umrah/#places", "t": pl["n"], "x": pl["t"] + " (" + pl["s"] + ")", "k": "Places"})
+
+    # MoonLikeReviews: one passage per restaurant (the cards are rendered from data/food-*.json)
+    cui = {"desi": "desi & karahi", "bbq": "BBQ & tikka", "nashta": "nashta & nihari", "biryani": "biryani", "fine": "fine dining",
+           "steak": "steakhouse", "italian": "Italian & pizza", "chinese": "Chinese", "japanese": "Japanese & sushi", "asian": "Thai & pan-Asian",
+           "arabic": "Arabic, Afghan & Uzbek", "seafood": "seafood", "buffet": "buffet", "burger": "burgers & fried chicken", "cafe": "café & brunch", "dessert": "desserts & bakery"}
+    vibe = {"rooftop": "rooftop", "view": "great view", "fine": "fine dining", "hotel": "five-star hotel", "legend": "a legend",
+            "family": "family-friendly", "date": "date night", "late": "open late", "new": "a newer spot"}
+    for c, city in (("isb", "Islamabad"), ("lhr", "Lahore"), ("khi", "Karachi")):
+        fd = json.load(open(os.path.join(ROOT, "data", "food-%s.json" % c), encoding="utf-8"))
+        for it in fd["items"]:
+            sl = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", it["n"]).encode("ascii", "ignore").decode().lower().replace("&", " and ")).strip("-")
+            x = ("%s (%s, %s) is No. %d in the MoonLikeReviews Top 100 for %s: %s. Moon Score %.1f out of 10 "
+                 "(taste %.1f, vibe %.1f, service %.1f, glow %.1f). \u201c%s\u201d %s Must order: %s. Good for: %s. "
+                 "Tap the restaurant for its live Google rating, reviews and directions."
+                 % (it["n"], it["a"], city, it["r"], city, cui.get(it["k"], it["k"]), it["ms"], it["s"][0], it["s"][1], it["s"][2], it["s"][3],
+                    it["h"], it["en"], ", ".join(it["m"]), ", ".join(vibe.get(v, v) for v in it["v"])))
+            docs.append({"s": "food", "u": "/#%s-%s" % (c, sl), "t": "%s, %s · %.1f/10" % (it["n"], city, it["ms"]), "x": x,
+                         "k": "Top 100 in " + city})
 
     # Personal training: every exercise in the library (from ex-data.js)
     ts = open(os.path.join(ROOT, "training", "ex-data.js"), encoding="utf-8").read()

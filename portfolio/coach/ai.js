@@ -22,14 +22,17 @@
   PATH = PATH.replace(/index\.html$/, "");
   if (/^\/(stats|mystery|admin)\/|^\/jobs\/hq\/|ping\.html$/.test(PATH)) return;
 
-  var SITE = /^\/$|^\/(realtor|somerset|deals)\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs|marla-calculator|area-[a-z0-9-]+)\.html/.test(PATH) ? "realtor"
+  var SITE = /^\/$|^\/food\//.test(PATH) ? "food" : /^\/(realtor|somerset|deals)\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs|marla-calculator|area-[a-z0-9-]+)\.html/.test(PATH) ? "realtor"
     : /^\/actor\//.test(PATH) ? "actor" : /^\/teacher\//.test(PATH) ? "teacher" : /^\/mangoes\//.test(PATH) ? "mangoes"
     : /^\/saleem\//.test(PATH) ? "saleem" : /^\/giveaway\//.test(PATH) ? "giveaway"
     : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : /^\/(cv|share)\//.test(PATH) ? "cv" : /^\/umrah\//.test(PATH) ? "umrah" : /^\/training\//.test(PATH) ? "training" : "coach";
   var WA = (window.COACH && COACH.whatsapp) || "16134083945";
-  var SITE_NAMES = { umrah: "Umrah", training: "Personal training", coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", cv: "CV", "*": "Contact" };
+  var SITE_NAMES = { food: "Food reviews", umrah: "Umrah", training: "Personal training", coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", cv: "CV", "*": "Contact" };
 
   var T = {
+    food: { hi: "Salaam foodie! Ask me about MoonLikeReviews: the best biryani, nihari or karahi, rooftops with a view, date-night spots, or the No. 1 in Islamabad, Lahore or Karachi.",
+      q: ["Best nihari in Lahore?", "Rooftop with a view in Islamabad", "Best biryani in Karachi", "What does a Moon Score of 0 mean?", "Is any of this sponsored?"],
+      wa: "Hi MoonLikeReviews, I have a question about your food reviews: " },
     coach: { hi: "Assalamu alaikum! Ask me anything about Adeel's coaching, the course, dua and dhikr, or the Qur'an & hadith library.",
       q: ["What is The King's Table?", "How do I protect myself from the evil eye?", "What does 622 mean?", "Best times to make dua", "How much is a 1:1 session?"],
       wa: "Assalamu alaikum Adeel, I have a question from your website: " },

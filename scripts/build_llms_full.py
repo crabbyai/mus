@@ -11,6 +11,7 @@ import html.parser, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "portfolio")
 BASE = "https://crabbyai.github.io/mus/"
 PAGES = [
+    "food/index.html",
     "teacher/index.html", "teacher/ja/index.html", "teacher/ja/eiken/index.html", "teacher/ja/wasei/index.html", "teacher/ja/hatsuon/index.html", "teacher/ja/level/index.html", "teacher/ja/email/index.html", "teacher/ielts/index.html",
     "jobs/index.html", "jobs/job-application-assistant/index.html", "jobs/recruiter/index.html",
     "jobs/social-media-assistant/index.html", "jobs/casting-outreach/index.html",
@@ -80,6 +81,8 @@ def page_text(rel):
     p.feed(open(os.path.join(ROOT, rel), encoding="utf-8").read())
     p.flush()
     url = BASE + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+    if rel == "food/index.html":
+        url = BASE   # the food reviews page is the home page
     return "# %s\n\nSource: %s\n\n%s\n" % (re.sub(r"\s+", " ", p.title).strip(), url, "\n".join(p.out))
 
 
@@ -87,7 +90,7 @@ def main():
     parts = ["# Adeel Ahmed Rahman — full text of the pages open to AI search\n",
              "> Generated from the live pages on every deploy. Summary and links: %sllms.txt\n"
              "> Contact for every site: WhatsApp +1 613 408 3945 · LinkedIn https://www.linkedin.com/in/employer\n"
-             "> The coaching pages (home, course, forum, library) are not included and are not licensed for AI training.\n" % BASE]
+             "> The coaching pages (course, forum, library) are not included and are not licensed for AI training.\n" % BASE]
     for rel in PAGES:
         if os.path.exists(os.path.join(ROOT, rel)):
             parts.append(page_text(rel))

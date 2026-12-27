@@ -79,3 +79,12 @@
 }
 .sites--main a.is-going{filter:brightness(1.25);box-shadow:0 0 0 3px rgba(255,243,214,.55),0 0 26px rgba(255,220,140,.6)!important}
 @media(prefers-reduced-motion:reduce){.sites--main .s-actor[data-ic]::before{animation:none}}
+/* MoonLikeReviews food reviews: a moonlit tab that glows like the full moon */
+.sites--main .s-food{border-color:#ffe6a6;background:radial-gradient(120% 140% at 30% 0,rgba(255,240,200,.42),rgba(20,28,77,.92) 70%);color:#fff8e4!important;text-shadow:0 0 10px rgba(255,236,190,.9);animation:moonGlow 2.4s ease-in-out infinite alternate}
+.sites--main .s-food[aria-current]{background:linear-gradient(135deg,#fffaf0,#ffe6a6 45%,#f2c96b)!important;color:#1a1204!important;border-color:#fff8e4!important;text-shadow:none}
+@keyframes moonGlow{from{box-shadow:0 0 10px rgba(255,236,190,.45)}to{box-shadow:0 0 26px rgba(255,236,190,.9),0 0 52px rgba(150,170,255,.35)}}
+@media(prefers-reduced-motion:reduce){.sites--main .s-food{animation:none}}
+/* eight tabs: a touch tighter again on mid-size screens */
+@media(min-width:1061px) and (max-width:1220px){.sites--main{gap:.4rem!important}.sites--main a{padding:.62rem .8rem!important;font-size:.96rem!important}}
+@media(min-width:901px) and (max-width:1060px){.sites--main{gap:.3rem!important}.sites--main a{padding:.55rem .6rem!important;font-size:.84rem!important}}
+@media(min-width:701px) and (max-width:900px){.sites--main{gap:.2rem!important}.sites--main a{gap:.22rem;padding:.5rem .42rem!important;font-size:.74rem!important}}

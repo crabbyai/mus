@@ -40,8 +40,9 @@ Recruiters with a job for me: <https://crabbyai.github.io/mus/jobs/#recruiters> 
 
 | Site | What |
 |---|---|
+| [MoonLikeReviews](https://crabbyai.github.io/mus/) (home page) | Pakistani luxury food reviews: the top 100 restaurants in Islamabad, Lahore and Karachi, funny reviews in English and Urdu, a Moon Score from 0 (bilkul bakwas) to 10, Moon Roulette and a food passport |
 | [Actor](https://crabbyai.github.io/mus/actor/) | Canadian-born actor for Pakistani dramas, film and ads in Karachi and Lahore |
-| [Real estate](https://crabbyai.github.io/mus/realtor/) (home page) | Homes in Islamabad and Lahore, with price-per-marla tools, a [marla / kanal / sq ft converter](https://crabbyai.github.io/mus/marla-calculator.html), payment plans and transfer costs |
+| [Real estate](https://crabbyai.github.io/mus/realtor/) | Homes in Islamabad and Lahore, with price-per-marla tools, a [marla / kanal / sq ft converter](https://crabbyai.github.io/mus/marla-calculator.html), payment plans and transfer costs |
 | [Multani mangoes](https://crabbyai.github.io/mus/mangoes/) | Chaunsa, Anwar Ratol and Sindhri mangoes from Multan, pre-order for summer 2027 |
 | [German Shepherds](https://crabbyai.github.io/mus/german-shepherd/) | Stud search and farm plan, with a [breeding calculator](https://crabbyai.github.io/mus/german-shepherd/calculator/) |
 | [Dr. Saleem Rahman](https://crabbyai.github.io/mus/saleem/) | Economist, Ottawa (PhD, McMaster) |
