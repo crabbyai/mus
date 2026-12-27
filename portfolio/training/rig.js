@@ -297,20 +297,23 @@
   function draw2D(g, res, o) {
     var W = o.w, H = o.h, s = o.scale, cx = o.cx, fy = o.fy;
     var X = function (p) { return cx + (p[0] + p[2] * 0.18) * s; }, Y = function (p) { return fy - p[1] * s; };
-    var P = res.P, hot = o.hot || {}, accent = o.accent || "#c8ff3d";
+    var P = res.P, hot = o.hot || {}, accent = o.accent || "#f0b54e";
+    // a woman in a sports hijab: emerald top, charcoal joggers, cream hijab
+    var TOP = "#16755d", TOPF = "#0d4639", LEG = "#4a4c58", LEGF = "#2a2b33", SCARF = "#e3d5bd", SKIN = "#b07650";
     g.lineCap = "round"; g.lineJoin = "round";
     function bone(a, b, w, col) { g.strokeStyle = col; g.lineWidth = w * s; g.beginPath(); g.moveTo(X(a), Y(a)); g.lineTo(X(b), Y(b)); g.stroke(); }
     function limb(S, far) {
-      var c = far ? "#3a3f47" : "#8b929c";
+      var c = far ? LEGF : LEG;
       bone(P["hip" + S], P["knee" + S], 0.11, hot.quads && !far ? mix(c, accent, hot.quads) : c);
-      bone(P["knee" + S], P["ankle" + S], 0.085, hot.calves && !far ? mix(c, accent, hot.calves) : c);
-      bone(P["heel" + S], P["toe" + S], 0.05, c);
-      bone(P["ankle" + S], P["heel" + S], 0.05, c);
+      bone(P["knee" + S], P["ankle" + S], 0.09, hot.calves && !far ? mix(c, accent, hot.calves) : c);
+      bone(P["heel" + S], P["toe" + S], 0.05, far ? "#9c978f" : "#efe9df");
+      bone(P["ankle" + S], P["heel" + S], 0.05, far ? "#9c978f" : "#efe9df");
     }
     function arm(S, far) {
-      var c = far ? "#3a3f47" : "#9aa1ab";
+      var c = far ? TOPF : TOP;
       bone(P["shoulder" + S], P["elbow" + S], 0.075, hot.delts && !far ? mix(c, accent, hot.delts) : c);
       bone(P["elbow" + S], P["hand" + S], 0.06, c);
+      var h = P["hand" + S]; g.fillStyle = far ? "#7a5238" : SKIN; g.beginPath(); g.arc(X(h), Y(h), 0.03 * s, 0, Math.PI * 2); g.fill();
     }
     function mix(a, b, t) {
       var pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
@@ -319,17 +322,26 @@
     }
     g.clearRect(0, 0, W, H);
     // floor
-    g.strokeStyle = "rgba(255,255,255,.12)"; g.lineWidth = 2; g.beginPath(); g.moveTo(0, fy); g.lineTo(W, fy); g.stroke();
+    g.strokeStyle = "rgba(240,200,120,.18)"; g.lineWidth = 2; g.beginPath(); g.moveTo(0, fy); g.lineTo(W, fy); g.stroke();
     limb("R", true); arm("R", true);
-    var torsoC = hot.abs ? mix("#a3aab4", accent, hot.abs) : "#a3aab4";
+    var torsoC = hot.abs ? mix(TOP, accent, hot.abs) : TOP;
     bone(res.F.pelvis.o, res.F.chest.o, 0.2, torsoC);
+    bone(res.F.pelvis.o, res.F.abd.o, 0.22, hot.glutes ? mix(LEG, accent, hot.glutes) : LEG);
     var top = [res.F.neck.o[0], res.F.neck.o[1], res.F.neck.o[2]];
-    bone(res.F.chest.o, top, 0.24, hot.chest ? mix("#a3aab4", accent, hot.chest) : "#a3aab4");
-    bone(top, P.head, 0.06, "#a3aab4");
-    g.fillStyle = "#b6bcc5"; g.beginPath(); g.arc(X(P.head), Y(P.head), DIM.headR * s, 0, Math.PI * 2); g.fill();
+    bone(res.F.chest.o, top, 0.24, hot.chest ? mix(TOP, accent, hot.chest) : TOP);
+    // the hijab: over the neck and shoulders, round over the head, the face showing on the side she faces
+    bone(top, P.head, 0.12, SCARF);
+    var hr = DIM.headR * s;
+    g.fillStyle = SCARF; g.beginPath(); g.arc(X(P.head), Y(P.head), hr * 1.08, 0, Math.PI * 2); g.fill();
+    var R = res.F.neck.R, fx = R[0], fyv = R[3], fz = R[6];
+    var dx = (fx + fz * 0.18), dy = -fyv, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+    if (dl > 0.35) {
+      dx /= dl; dy /= dl;
+      g.fillStyle = SKIN; g.beginPath(); g.ellipse(X(P.head) + dx * hr * 0.42, Y(P.head) + dy * hr * 0.42, hr * 0.52, hr * 0.72, Math.atan2(dy, dx), 0, Math.PI * 2); g.fill();
+    }
     limb("L", false); arm("L", false);
     var pr = res.props;
-    g.fillStyle = "#1c1f24"; g.strokeStyle = "#d9dde3"; g.lineWidth = 2;
+    g.fillStyle = "#1c1a20"; g.strokeStyle = "#e2b65a"; g.lineWidth = 2;
     if (pr && pr.kind === "barbell") { g.beginPath(); g.arc(X(pr.c), Y(pr.c), 0.225 * s, 0, Math.PI * 2); g.fill(); g.stroke(); }
     if (pr && pr.kind === "dumbbells") ["L", "R"].forEach(function (S) { var p = pr[S]; g.beginPath(); g.arc(X(p), Y(p), 0.07 * s, 0, Math.PI * 2); g.fill(); g.stroke(); });
     if (pr && pr.kind === "kettlebell") { var kc = add(pr.c, scl(pr.dir, 0.13)); g.beginPath(); g.arc(X(kc), Y(kc), 0.1 * s, 0, Math.PI * 2); g.fill(); g.stroke(); }
