@@ -40,6 +40,7 @@ PAGES = [
     ("realtor", "area-prices.html", "/area-prices.html"),
     ("realtor", "somerset/index.html", "/somerset/"),
     ("umrah", "umrah/index.html", "/umrah/"),
+    ("training", "training/index.html", "/training/"),
     ("realtor", "area-b-17-islamabad.html", "/area-b-17-islamabad.html"),
     ("realtor", "area-bahria-enclave-islamabad.html", "/area-bahria-enclave-islamabad.html"),
     ("realtor", "area-bahria-town-lahore.html", "/area-bahria-town-lahore.html"),
@@ -92,6 +93,7 @@ SITES = {
     "gsd": {"name": "German Shepherd stud wanted & puppy waitlist", "u": "/german-shepherd/"},
     "cv": {"name": "Adeel Ahmed Rahman, CV", "u": "/cv/"},
     "umrah": {"name": "Umrah Package · Makkah & Madinah · 622", "u": "/umrah/"},
+    "training": {"name": "Personal training, online & in person", "u": "/training/"},
 }
 
 SKIP_TAGS = {"script", "style", "svg", "noscript", "template", "nav", "button", "select",
@@ -417,6 +419,14 @@ def main():
                      "x": pk["name"] + ": " + str(pk["mk"]) + " nights in Makkah and " + str(pk["md"]) + " in Madinah to start with, adjustable in the package builder. Quoted personally on WhatsApp; visa, flights and hotels are booked through Nusuk or a licensed Umrah provider.", "k": "Packages"})
     for pl in node_eval("", js_array(us, "PLACES")):
         docs.append({"s": "umrah", "u": "/umrah/#places", "t": pl["n"], "x": pl["t"] + " (" + pl["s"] + ")", "k": "Places"})
+
+    # Personal training: every exercise in the library (from ex-data.js)
+    ts = open(os.path.join(ROOT, "training", "ex-data.js"), encoding="utf-8").read()
+    names = node_eval(ts, "window.PT_MUSCLES")
+    for e in node_eval(ts, "window.PT_EX.map(function(e){return {id:e.id,name:e.name,m:e.m,cues:e.cues,avoid:e.avoid,easier:e.easier,harder:e.harder,lvl:e.lvl}})"):
+        mus = ", ".join(names.get(k, k) for k in e["m"]["p"])
+        x = e["name"] + " works the " + mus + ". How to do it: " + ". ".join(e["cues"]) + ". Avoid: " + ", ".join(e.get("avoid") or []).lower() + ". Easier: " + e["easier"] + ". Harder: " + e["harder"] + "."
+        docs.append({"s": "training", "u": "/training/#ex-" + e["id"], "t": "Exercise: " + e["name"], "x": x, "k": "Exercise library"})
 
     # tidy + dedupe
     seen = set()

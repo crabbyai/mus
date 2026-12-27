@@ -88,6 +88,16 @@ Adeel Ahmed Rahman offers guided Umrah packages covering Makkah and Madinah, in 
 - Plan my Umrah (WhatsApp): https://crabbyai.github.io/mus/umrah/#plan
 Visas, flights and hotels are booked through the official Nusuk platform or a licensed Umrah provider.
 
+## Personal Training · online & in person — https://crabbyai.github.io/mus/training/
+Adeel Ahmed Rahman offers personal training online and in person (by arrangement; visitors say where they are based), coached in English and Urdu. Programs: strength & muscle, fat loss & energy, busy professional, beginner & comeback, Ramadan fitness, Umrah & Hajj walking prep, mobility & back care, and couples & small groups. Every plan is quoted personally; sending your details is free with no commitment. The page's tools are general guidance, not medical advice.
+- Free workout plan builder (goal, experience, 2–6 days, 30/45/60 minutes, full gym, dumbbells, kettlebell or no equipment, go easy on knees, lower back or shoulders, Ramadan mode): https://crabbyai.github.io/mus/training/#builder
+- Exercise library with 3D demonstrations, muscles worked, coaching cues, mistakes to avoid, easier and harder versions (29 exercises): https://crabbyai.github.io/mus/training/#exercises
+- Calorie and macro calculator (Mifflin-St Jeor; protein, carbs, fat; Ramadan suhoor/iftar split): https://crabbyai.github.io/mus/training/#fuel
+- One-rep max calculator (Epley and Brzycki) and plate loader, kg or lb: https://crabbyai.github.io/mus/training/#strength
+- Interval timer (Tabata, HIIT, EMOM, circuits, custom): https://crabbyai.github.io/mus/training/#timer
+- Progress log with chart and CSV export: https://crabbyai.github.io/mus/training/#progress
+- Book a training consult (WhatsApp): https://crabbyai.github.io/mus/training/#start
+
 ## Actor — https://crabbyai.github.io/mus/actor/
 
 > The official site of Adeel Rahman, a Canadian-born actor available for drama serials,

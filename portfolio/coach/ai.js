@@ -25,9 +25,9 @@
   var SITE = /^\/$|^\/(realtor|somerset|deals)\/|^\/(tools|size|explore|sun-study|payment-plan|transfer-costs|marla-calculator|area-[a-z0-9-]+)\.html/.test(PATH) ? "realtor"
     : /^\/actor\//.test(PATH) ? "actor" : /^\/teacher\//.test(PATH) ? "teacher" : /^\/mangoes\//.test(PATH) ? "mangoes"
     : /^\/saleem\//.test(PATH) ? "saleem" : /^\/giveaway\//.test(PATH) ? "giveaway"
-    : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : /^\/(cv|share)\//.test(PATH) ? "cv" : /^\/umrah\//.test(PATH) ? "umrah" : "coach";
+    : /^\/jobs\//.test(PATH) ? "jobs" : /^\/german-shepherd\//.test(PATH) ? "gsd" : /^\/(cv|share)\//.test(PATH) ? "cv" : /^\/umrah\//.test(PATH) ? "umrah" : /^\/training\//.test(PATH) ? "training" : "coach";
   var WA = (window.COACH && COACH.whatsapp) || "16134083945";
-  var SITE_NAMES = { umrah: "Umrah", coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", cv: "CV", "*": "Contact" };
+  var SITE_NAMES = { umrah: "Umrah", training: "Personal training", coach: "Coaching", realtor: "Real estate", actor: "Actor", teacher: "English lessons", mangoes: "Mangoes", saleem: "Dr. Saleem Rahman", giveaway: "Giveaway", jobs: "Jobs", gsd: "German Shepherds", cv: "CV", "*": "Contact" };
 
   var T = {
     coach: { hi: "Assalamu alaikum! Ask me anything about Adeel's coaching, the course, dua and dhikr, or the Qur'an & hadith library.",
@@ -60,6 +60,9 @@
     umrah: { hi: "Assalamu alaikum! Ask me about the Umrah packages (Essential, Family, Ramadan, Custom), what's included, Umrah step by step in Makkah, the ziyarah in Madinah, or why 622 matters to Adeel.",
       q: ["What does 622 mean?", "How do I perform Umrah?", "How long is the train to Madinah?", "How do I book the Rawdah?", "Can you guide my parents?"],
       wa: "Assalamu alaikum Adeel, I have a question about Umrah: " },
+    training: { hi: "Ask me about personal training with Adeel: online or in person, the programs, Ramadan or Umrah walking prep, the free plan builder, calories and protein, or any exercise.",
+      q: ["How does online training work?", "Do I need a gym?", "Can I train while fasting?", "How much protein do I need?", "How do I book a consult?"],
+      wa: "Hi Adeel, I have a question about personal training: " },
     cv: { hi: "Ask about Adeel's background: his degrees, teaching, acting and business work, languages and how to reach him.",
       q: ["What did Adeel study?", "Does Adeel teach English to Japanese learners?", "What languages does he speak?", "How do I contact Adeel?"],
       wa: "Hi Adeel, I saw your CV on your website: " }

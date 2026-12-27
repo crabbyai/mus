@@ -1,4 +1,4 @@
-/* One site switcher for every page: Coach · Actor · Realtor · Mangoes · Play.
+/* One site switcher for every page: Actor · Realtor · Towers · Umrah · Teacher · Trainer · Mangoes.
    Big glowing buttons; the Actor one glows purple and bounces with excitement. */
 .sitebar{position:fixed;top:0;left:0;right:0;z-index:950;height:76px;padding:0 12px;display:flex;align-items:center;justify-content:center;background:rgba(8,12,26,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,164,92,.28)}
 .nav{top:76px!important}
@@ -58,8 +58,15 @@
 .sites--main .s-umrah[aria-current]{background:linear-gradient(135deg,#fff0c2,#e2bd6b 45%,#1f8a5a)!important;color:#06140e!important;border-color:#fff3d6!important}
 @keyframes umrahGlow{from{box-shadow:0 0 10px rgba(63,191,131,.45)}to{box-shadow:0 0 24px rgba(63,191,131,.85),0 0 42px rgba(226,189,107,.35)}}
 @media(prefers-reduced-motion:reduce){.sites--main .s-umrah{animation:none}}
-/* six tabs: a little tighter between phone and desktop widths */
-@media(min-width:701px) and (max-width:1060px){.sites--main{gap:.4rem!important}.sites--main a{padding:.6rem .8rem!important;font-size:.95rem!important}}
+/* seven tabs: tighter as the screen narrows, so all of them always fit */
+@media(min-width:1061px) and (max-width:1220px){.sites--main{gap:.5rem!important}.sites--main a{padding:.66rem .95rem!important;font-size:1.02rem!important}}
+@media(min-width:901px) and (max-width:1060px){.sites--main{gap:.38rem!important}.sites--main a{padding:.58rem .72rem!important;font-size:.9rem!important}}
+@media(min-width:701px) and (max-width:900px){.sites--main{gap:.26rem!important}.sites--main a{gap:.3rem;padding:.52rem .55rem!important;font-size:.8rem!important;letter-spacing:0}}
+/* Personal Trainer: graphite with a volt-lime edge */
+.sites--main .s-train{border-color:#c8ff3d;background:linear-gradient(180deg,rgba(200,255,61,.22),rgba(10,12,8,.85));color:#f4ffd9!important;text-shadow:0 0 9px rgba(200,255,61,.7);animation:trainGlow 1.9s ease-in-out infinite alternate}
+.sites--main .s-train[aria-current]{background:linear-gradient(135deg,#f2ffc9,#c8ff3d 50%,#7fbf00)!important;color:#0b1200!important;border-color:#f4ffd9!important;text-shadow:none}
+@keyframes trainGlow{from{box-shadow:0 0 10px rgba(200,255,61,.45)}to{box-shadow:0 0 24px rgba(200,255,61,.9),0 0 46px rgba(160,230,40,.35)}}
+@media(prefers-reduced-motion:reduce){.sites--main .s-train{animation:none}}
 
 /* ---------- easy to hit on the first try ----------
    Each tab is stationary (no hover lift), and on desktop an invisible
