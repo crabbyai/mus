@@ -318,7 +318,7 @@
     var P = {}, k;
     (ex.m.s || []).forEach(function (x) { P[x] = 0.45; }); (ex.m.p || []).forEach(function (x) { P[x] = 1; });
     if (P.reardelts) P.delts = Math.max(P.delts || 0, P.reardelts);
-    function f(key) { var v = P[key] || 0; return v ? 'fill="#c8ff3d" fill-opacity="' + (0.25 + v * 0.75) + '"' : 'fill="#2a2e35"'; }
+    function f(key) { var v = P[key] || 0; return v ? 'fill="#e2b65a" fill-opacity="' + (0.25 + v * 0.75) + '"' : 'fill="#2c2530"'; }
     var body = 'fill="#1b1e23" stroke="#3a3f47" stroke-width=".8"';
     function fig(x, back) {
       var g = '<g transform="translate(' + x + ',0)">';
@@ -396,7 +396,7 @@
   }
   function drawProps2D(g, res, e, s, cx, fy) {
     var X = function (x) { return cx + x * s; }, Y = function (y) { return fy - y * s; };
-    g.fillStyle = "#2a2e35"; g.strokeStyle = "#c8ff3d"; g.lineWidth = Math.max(1, s * 0.02);
+    g.fillStyle = "#2c2530"; g.strokeStyle = "#e2b65a"; g.lineWidth = Math.max(1, s * 0.02);
     if (e._bench) { g.fillRect(X(e._bench[0] - 0.6), Y(e._bench[1]), 1.2 * s, 0.07 * s); g.fillRect(X(e._bench[0] - 0.5), Y(e._bench[1]), 0.06 * s, e._bench[1] * s); g.fillRect(X(e._bench[0] + 0.44), Y(e._bench[1]), 0.06 * s, e._bench[1] * s); }
     if (e._box) { g.fillStyle = "#8a6a45"; g.fillRect(X(e._box[0] - 0.25), Y(e._box[1]), 0.5 * s, e._box[1] * s); }
     if (e._bar) { g.fillStyle = "#d9dde3"; g.beginPath(); g.arc(X(e._bar[0]), Y(e._bar[1]), Math.max(1.5, 0.03 * s), 0, Math.PI * 2); g.fill(); }
@@ -484,11 +484,11 @@
       var pPerKg = st.fgoal === "keep" ? 1.6 : st.fgoal === "lose" ? 2.0 : 1.8, prot = Math.round(kg * pPerKg / 5) * 5;
       var fat = Math.round(kcal * 0.27 / 9 / 5) * 5, carbs = Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4 / 5) * 5);
       var water = Math.round(kg * 0.035 * 10) / 10, bmi = kg / Math.pow(cm / 100, 2);
-      var C = 2 * Math.PI * 70, tot = prot * 4 + fat * 9 + carbs * 4 || 1, segs = [[prot * 4, "#c8ff3d"], [carbs * 4, "#7fb4ff"], [fat * 9, "#ff6a3d"]], off = 0;
+      var C = 2 * Math.PI * 70, tot = prot * 4 + fat * 9 + carbs * 4 || 1, segs = [[prot * 4, "#e2b65a"], [carbs * 4, "#7fb4ff"], [fat * 9, "#d0643c"]], off = 0;
       var ring = segs.map(function (s) { var L = (s[0] / tot) * C, c = '<circle cx="85" cy="85" r="70" stroke="' + s[1] + '" stroke-dasharray="' + Math.max(0, L - 3).toFixed(1) + " " + (C - Math.max(0, L - 3)).toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '"/>'; off += L; return c; }).join("");
       var whr = waistCm ? waistCm / cm : 0;
       var h = '<div class="kcal"><div class="kcal__ring"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" stroke="rgba(255,255,255,.06)"/>' + ring + '</svg><div class="kcal__mid"><b>' + kcal.toLocaleString() + "</b><span>calories a day</span></div></div>" +
-        '<div class="kcal__mac"><div class="mac"><i style="background:#c8ff3d"></i><span>Protein</span><b>' + prot + ' g</b></div><div class="mac"><i style="background:#7fb4ff"></i><span>Carbs</span><b>' + carbs + ' g</b></div><div class="mac"><i style="background:#ff6a3d"></i><span>Fat</span><b>' + fat + " g</b></div>" +
+        '<div class="kcal__mac"><div class="mac"><i style="background:#e2b65a"></i><span>Protein</span><b>' + prot + ' g</b></div><div class="mac"><i style="background:#7fb4ff"></i><span>Carbs</span><b>' + carbs + ' g</b></div><div class="mac"><i style="background:#d0643c"></i><span>Fat</span><b>' + fat + " g</b></div>" +
         '<p style="margin:.3rem 0 0;color:var(--mute);font-size:.86rem">' + { lose: "About 20% under your estimated maintenance of " + Math.round(tdee).toLocaleString() + " kcal. Aim to lose around 0.5–1% of your body weight a week.", keep: "Your estimated maintenance. Expect your weight to hold within a kilo or so.", gain: "About 10% over your maintenance of " + Math.round(tdee).toLocaleString() + " kcal. Aim to gain around 0.25–0.5% of your body weight a week." }[st.fgoal] + (low ? " (Raised to a safe minimum: don't go lower without medical advice.)" : "") + "</p></div></div>";
       h += '<div class="fuel__cards"><div><b>' + Math.round(bmr).toLocaleString() + "</b><span>kcal your body uses at rest (BMR)</span></div><div><b>" + water + " L</b><span>water a day, roughly (more in heat and training)</span></div><div><b>" + (whr ? whr.toFixed(2) : bmi.toFixed(1)) + "</b><span>" + (whr ? "waist-to-height ratio; under 0.5 is the usual guide" : "BMI, a rough guide that doesn't know your muscle; add your waist for a better one") + "</span></div></div>";
       var meals = st.ram || $("fRam").checked ? [["Suhoor", 0.35, "Eggs or yogurt, oats or paratha, dates, water"], ["Iftar", 0.2, "Dates and water, then soup or fruit"], ["Dinner", 0.35, "Chicken, fish, daal or beef with rice or roti, and salad"], ["Before bed", 0.1, "Yogurt or milk"]] :
@@ -681,13 +681,13 @@
       var h = "";
       for (var i = 0; i <= 4; i++) { var v = v0 + (v1 - v0) * i / 4, y = Y(v); h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="rgba(255,255,255,.06)"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#7c848f" font-size="11" font-family="system-ui">' + (Math.round(v * 10) / 10) + "</text>"; }
       var pts = s.map(function (p) { return X(p.d).toFixed(1) + "," + Y(p.v).toFixed(1); });
-      h += '<defs><linearGradient id="pgG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8ff3d" stop-opacity=".35"/><stop offset="1" stop-color="#c8ff3d" stop-opacity="0"/></linearGradient></defs>';
+      h += '<defs><linearGradient id="pgG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2b65a" stop-opacity=".35"/><stop offset="1" stop-color="#e2b65a" stop-opacity="0"/></linearGradient></defs>';
       h += '<path d="M' + pts[0].split(",")[0] + "," + (H - B) + " L" + pts.join(" L") + " L" + pts[pts.length - 1].split(",")[0] + "," + (H - B) + 'Z" fill="url(#pgG)"/>';
-      h += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#c8ff3d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-      s.forEach(function (p) { h += '<circle cx="' + X(p.d).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="4" fill="#08090b" stroke="#c8ff3d" stroke-width="2"><title>' + p.d + ": " + p.v + "</title></circle>"; });
+      h += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#e2b65a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      s.forEach(function (p) { h += '<circle cx="' + X(p.d).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="4" fill="#0c0d16" stroke="#e2b65a" stroke-width="2"><title>' + p.d + ": " + p.v + "</title></circle>"; });
       h += '<text x="' + L + '" y="' + (H - 8) + '" fill="#7c848f" font-size="11" font-family="system-ui">' + s[0].d + '</text><text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" fill="#7c848f" font-size="11" font-family="system-ui">' + s[s.length - 1].d + "</text>";
       var diff = s[s.length - 1].v - s[0].v;
-      h += '<text x="' + (W - R) + '" y="14" text-anchor="end" fill="#c8ff3d" font-size="13" font-weight="700" font-family="system-ui">' + (diff > 0 ? "+" : "") + (Math.round(diff * 10) / 10) + " since " + s[0].d + "</text>";
+      h += '<text x="' + (W - R) + '" y="14" text-anchor="end" fill="#e2b65a" font-size="13" font-weight="700" font-family="system-ui">' + (diff > 0 ? "+" : "") + (Math.round(diff * 10) / 10) + " since " + s[0].d + "</text>";
       svg.innerHTML = h;
     }
     function draw() {

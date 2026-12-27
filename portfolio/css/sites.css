@@ -63,9 +63,9 @@
 @media(min-width:901px) and (max-width:1060px){.sites--main{gap:.38rem!important}.sites--main a{padding:.58rem .72rem!important;font-size:.9rem!important}}
 @media(min-width:701px) and (max-width:900px){.sites--main{gap:.26rem!important}.sites--main a{gap:.3rem;padding:.52rem .55rem!important;font-size:.8rem!important;letter-spacing:0}}
 /* Personal Trainer: graphite with a volt-lime edge */
-.sites--main .s-train{border-color:#c8ff3d;background:linear-gradient(180deg,rgba(200,255,61,.22),rgba(10,12,8,.85));color:#f4ffd9!important;text-shadow:0 0 9px rgba(200,255,61,.7);animation:trainGlow 1.9s ease-in-out infinite alternate}
-.sites--main .s-train[aria-current]{background:linear-gradient(135deg,#f2ffc9,#c8ff3d 50%,#7fbf00)!important;color:#0b1200!important;border-color:#f4ffd9!important;text-shadow:none}
-@keyframes trainGlow{from{box-shadow:0 0 10px rgba(200,255,61,.45)}to{box-shadow:0 0 24px rgba(200,255,61,.9),0 0 46px rgba(160,230,40,.35)}}
+.sites--main .s-train{border-color:#e2b65a;background:linear-gradient(180deg,rgba(180,80,47,.55),rgba(26,12,10,.9));color:#fff1d6!important;text-shadow:0 0 9px rgba(226,182,90,.75);animation:trainGlow 1.9s ease-in-out infinite alternate}
+.sites--main .s-train[aria-current]{background:linear-gradient(135deg,#f8e2a8,#e2b65a 50%,#b4502f)!important;color:#1a0b06!important;border-color:#fff1d6!important;text-shadow:none}
+@keyframes trainGlow{from{box-shadow:0 0 10px rgba(226,182,90,.45)}to{box-shadow:0 0 24px rgba(226,182,90,.85),0 0 46px rgba(180,80,47,.4)}}
 @media(prefers-reduced-motion:reduce){.sites--main .s-train{animation:none}}
 
 /* ---------- easy to hit on the first try ----------
