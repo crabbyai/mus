@@ -300,11 +300,16 @@
       '<button type="button" class="ib ib--eat" data-act="eat" aria-pressed="' + !!EATEN[it.id] + '" aria-label="I have eaten at ' + esc(it.n) + '" title="Eaten here">' + SVG.eat + "</button>" +
       '<button type="button" class="ib" data-act="share" aria-label="Share ' + esc(it.n) + '" title="Share">' + SVG.share + "</button></div></article>";
   }
+  function dishThumb(el, it) {
+    var A = window.MLArt, old = el.querySelector(".rc__art"); if (!A || !old || !it.m[0]) return;
+    var w = D.createElement("span"); w.innerHTML = A.dish(it.m[0], it.k, { lite: true, cls: "rc__dish" });
+    var sv = w.firstChild; sv.setAttribute("aria-hidden", "true"); sv.removeAttribute("role"); old.parentNode.replaceChild(sv, old);
+  }
   var cardIO = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return; cardIO.unobserve(e.target);
       var el = e.target, it = byId(el.getAttribute("data-id")); if (!it) return;
-      el.classList.add("is-in");
+      el.classList.add("is-in"); dishThumb(el, it);
       var m = el.querySelector(".rc__moon"), n = el.querySelector("[data-n]");
       tween(1300, function (k) { setMoon(m, (it.ms / 10) * k); n.textContent = fmt(it.ms * k); });
     });
@@ -322,7 +327,7 @@
       g.innerHTML = LIST.map(card).join("");
       $$(".rc", g).forEach(function (el) {
         if (cardIO) cardIO.observe(el);
-        else { var it = byId(el.getAttribute("data-id")); setMoon(el.querySelector(".rc__moon"), it.ms / 10); el.querySelector("[data-n]").textContent = fmt(it.ms); }
+        else { var it = byId(el.getAttribute("data-id")); dishThumb(el, it); setMoon(el.querySelector(".rc__moon"), it.ms / 10); el.querySelector("[data-n]").textContent = fmt(it.ms); }
       });
     }
     var cf = $("clearF"); if (cf) cf.addEventListener("click", clearFilters);
@@ -331,7 +336,8 @@
   $("grid").addEventListener("click", function (e) {
     var a = e.target.closest(".rc__n a");
     if (a) { e.preventDefault(); openRv(a.closest(".rc").getAttribute("data-id")); return; }
-    var b = e.target.closest("[data-act]"); if (!b) return;
+    var b = e.target.closest("[data-act]");
+    if (!b) { var rc = e.target.closest(".rc"); if (rc && !e.target.closest("a,button") && !(window.getSelection && String(window.getSelection()).length)) openRv(rc.getAttribute("data-id")); return; }
     var id = b.closest(".rc").getAttribute("data-id"), act = b.getAttribute("data-act");
     if (act === "save") toggleSave(id, b);
     if (act === "eat") toggleEat(id, b);
@@ -370,6 +376,44 @@
     else prompt("Copy this link:", t);
   }
 
+  /* ---------------- review dialog: pictures, menu and real-photo links ---------------- */
+  function q(it) { return it.n + " " + it.a + " " + it.cn; }
+  function menuUrl(it) { return "https://www.google.com/search?q=" + encodeURIComponent(q(it) + " menu"); }
+  function picUrl(it) { return "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q(it) + " food"); }
+  function mapEmbed(it) { return "https://www.google.com/maps?q=" + encodeURIComponent(it.n + ", " + it.a + ", " + it.cn + ", Pakistan") + "&z=16&output=embed"; }
+  var ICO = {
+    cam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l3 3v15H6z"/><path d="M9 9h7M9 12.5h7M9 16h4"/></svg>',
+    pic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>',
+    map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg>'
+  };
+  function artHTML(it) {
+    var A = window.MLArt; if (!A) return "";
+    return '<figure class="rv__art">' + A.table(it, it.c) + '<a class="rv__photo" href="' + gUrl(it) + '" target="_blank" rel="noopener">' + ICO.cam + "Real photos on Google</a>" + '<figcaption class="rv__cap">MoonLike illustration · not a photo</figcaption></figure>';
+  }
+  function menuHTML(it) {
+    var A = window.MLArt;
+    if (!A) return '<div class="rv__must"><b>Must order</b><ul>' + it.m.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></div>";
+    var li = it.m.map(function (m, i) {
+      var ln = A.line(m, it.k), kn = (A.names[A.kind(m, it.k)] || ["", ""]);
+      return '<li style="--d:' + (.15 + i * .12) + 's">' + A.dish(m, it.k, { cls: "mm__art" }) + '<div class="mm__t"><span class="mm__no">0' + (i + 1) + '</span><b>' + esc(m) + '</b><span class="mm__k">' + esc(kn[0]) + ' · <span class="ur" lang="ur">' + esc(kn[1]) + '</span></span><p class="en">' + esc(ln[0]) + '</p><p class="ur" lang="ur" dir="rtl">' + esc(ln[1]) + "</p></div></li>";
+    }).join("");
+    return '<section class="rv__menu" aria-labelledby="rvMenuH"><div class="rv__menuhd"><h3 id="rvMenuH">MoonLike menu <span class="ur" lang="ur">مون لائیک مینو</span></h3><p>Our three must-order picks, illustrated</p></div><ol class="mm">' + li + '</ol><p class="mm__note">These are our picks, not the restaurant’s full menu. <a href="' + menuUrl(it) + '" target="_blank" rel="noopener">See the full menu and prices on Google ↗</a></p></section>';
+  }
+  function realHTML(it) {
+    return '<section class="rv__real" aria-labelledby="rvRealH"><h3 id="rvRealH">Real photos &amp; full menu <span class="ur" lang="ur">اصل تصاویر اور مکمل مینو</span></h3>' +
+      '<div class="rl">' +
+      '<a href="' + gUrl(it) + '" target="_blank" rel="noopener">' + ICO.cam + '<b>Restaurant photos</b><small>Diners’ photos on Google Maps</small></a>' +
+      '<a href="' + menuUrl(it) + '" target="_blank" rel="noopener">' + ICO.menu + '<b>Menu &amp; prices</b><small>Full menu on Google</small></a>' +
+      '<a href="' + picUrl(it) + '" target="_blank" rel="noopener">' + ICO.pic + '<b>Food photos</b><small>Dishes on Google Images</small></a></div>' +
+      '<div class="rv__map" id="rvMap"><button type="button" class="btn btn--moon" data-act="map">' + ICO.map + 'Show the live map &amp; Google rating</button><small>Loads Google Maps right here. Google may set cookies.</small></div></section>';
+  }
+  function showMap(it, b) {
+    var box = $("rvMap"); if (!box || box.getAttribute("data-on")) return;
+    box.setAttribute("data-on", "1");
+    box.innerHTML = '<iframe title="Google map of ' + esc(it.n) + '" src="' + mapEmbed(it) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="rv__mapo" href="' + gUrl(it) + '" target="_blank" rel="noopener">Open in Google Maps ↗</a>';
+  }
+
   /* ---------------- review dialog ---------------- */
   var dlg = $("rv"), CUR = null;
   function openRv(id, noHash) {
@@ -379,12 +423,13 @@
     var t = tier(it.ms), cu = CUI[it.k] || ["", ""], C = 2 * Math.PI * 52;
     var subs = [["Taste", "ذائقہ"], ["Vibe", "ماحول"], ["Service", "خدمت"], ["Glow", "چمک"]].map(function (s, i) { return '<li><span>' + s[0] + ' <span class="ur" lang="ur">' + s[1] + "</span></span><b>" + fmt(it.s[i]) + '</b><i style="--v:' + it.s[i] + ";--d:" + (.2 + i * .12) + 's"></i></li>'; }).join("");
     $("rvBody").innerHTML =
+      artHTML(it) +
       '<div class="rv__hd"><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" id="rvVal" cx="60" cy="60" r="52" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/></svg>' + moonSVG(it.ms / 10, "gauge__moon") +
       '<div class="gauge__in"><b id="rvNum">0.0</b><small>Moon Score</small></div></div>' +
       '<div><p class="rv__k">#' + it.r + " in " + esc(it.cn) + " · " + esc(cu[0]) + '</p><h2 class="rv__n" id="rvN">' + esc(it.n) + '</h2><p class="rv__a">' + esc(it.a) + ", " + esc(it.cn) + '</p><p class="rv__verdict"><b>' + esc(t[1]) + '</b><span class="ur" lang="ur" dir="rtl">' + esc(t[2]) + "</span></p></div></div>" +
       '<ul class="subs" aria-label="Score breakdown">' + subs + "</ul>" +
       '<div class="rv__body"><div lang="en"><h3>“' + esc(it.h) + '”</h3><p>' + esc(it.en) + '</p></div><div lang="ur" dir="rtl"><h3 class="ur">' + esc(it.hu) + '</h3><p class="ur">' + esc(it.ur) + "</p></div></div>" +
-      '<div class="rv__must"><b>Must order</b><ul>' + it.m.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></div>" +
+      menuHTML(it) +
       '<ul class="rc__tags" aria-label="Vibe">' + it.v.map(function (v) { return "<li>" + esc((VIBE[v] || [v])[0]) + " · <span class=\"ur\" lang=\"ur\">" + esc((VIBE[v] || ["", ""])[1]) + "</span></li>"; }).join("") + "</ul>" +
       '<div class="rv__acts"><a class="btn btn--moon" href="' + gUrl(it) + '" target="_blank" rel="noopener">' + SVG.g + "Google rating &amp; reviews</a>" +
       '<a class="btn" href="' + dUrl(it) + '" target="_blank" rel="noopener">' + SVG.dir + "Directions</a>" +
@@ -392,7 +437,8 @@
       '<button type="button" class="ib" data-act="save" data-for="' + it.id + '" aria-pressed="' + !!SAVED[it.id] + '" aria-label="Save" title="Save">' + SVG.save + "</button>" +
       '<button type="button" class="ib" data-act="share" data-for="' + it.id + '" aria-label="Share" title="Share">' + SVG.share + "</button>" +
       '<button type="button" class="btn btn--sm" data-act="copy" data-for="' + it.id + '">Copy link</button></div>' +
-      '<p class="rv__fine">The Moon Score is our own opinion, not a Google rating. For the live Google rating, opening hours and what other diners say, tap “Google rating &amp; reviews”.</p>';
+      realHTML(it) +
+      '<p class="rv__fine">The Moon Score is our own opinion, not a Google rating. The pictures above are MoonLike illustrations, not photos of the restaurant or its food. For real photos, the live Google rating, the full menu, prices and opening hours, use the Google links.</p>';
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
     $("rvBody").scrollTop = 0;
     var val = $("rvVal"), num = $("rvNum");
@@ -413,6 +459,7 @@
     if (act === "eat") toggleEat(id, b);
     if (act === "share") share(CUR);
     if (act === "copy") copy(shareUrl(CUR), b);
+    if (act === "map") showMap(CUR, b);
   });
   function step(dir) {
     if (!CUR) return;
