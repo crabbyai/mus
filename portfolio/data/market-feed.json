@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T14:55:44.412Z",
+  "updated": "2026-12-29T23:30:04.333Z",
   "channels": {
     "msj": {
       "name": "MSJ Real Estate",
@@ -19,12 +19,22 @@
   },
   "items": [
     {
+      "channel": "oreal",
+      "channelName": "OREAL Properties",
+      "videoId": "aAPR0dJTlFk",
+      "title": "22 Marla House Looks Like 2 Kanal! 😱 | 80-Ft Front Luxury House | Bahria Town Rawalpindi",
+      "published": "2026-12-29T16:39:58+00:00",
+      "views": 1790,
+      "url": "https://www.youtube.com/watch?v=aAPR0dJTlFk",
+      "thumb": "https://i.ytimg.com/vi/aAPR0dJTlFk/hqdefault.jpg"
+    },
+    {
       "channel": "zameen",
       "channelName": "Zameen Properties",
       "videoId": "wYfbFH9yutg",
       "title": "1 KANAL HOUSE FOR SALE IN BANKERS AVENUE COOPERATIVE HOUSING SOCIETY LAHORE",
       "published": "2026-12-29T12:57:10+00:00",
-      "views": 8,
+      "views": 57,
       "url": "https://www.youtube.com/watch?v=wYfbFH9yutg",
       "thumb": "https://i.ytimg.com/vi/wYfbFH9yutg/hqdefault.jpg"
     },
@@ -34,7 +44,7 @@
       "videoId": "vmW8mKJ1GXY",
       "title": "1 KANAL BUILDING FOR SALE IN IBRAHIM COLONY LAHORE",
       "published": "2026-12-29T12:53:05+00:00",
-      "views": 1,
+      "views": 8,
       "url": "https://www.youtube.com/watch?v=vmW8mKJ1GXY",
       "thumb": "https://i.ytimg.com/vi/vmW8mKJ1GXY/hqdefault.jpg"
     },
@@ -44,7 +54,7 @@
       "videoId": "NBz4yehkD4E",
       "title": "10 MARLA HOUSE FOR SALE IN BLOCK D PAK ARAB HOUSING SOCIETY PHASE 1 LAHORE",
       "published": "2026-12-29T12:30:22+00:00",
-      "views": 4,
+      "views": 34,
       "url": "https://www.youtube.com/watch?v=NBz4yehkD4E",
       "thumb": "https://i.ytimg.com/vi/NBz4yehkD4E/hqdefault.jpg"
     },
@@ -54,7 +64,7 @@
       "videoId": "rPwZrvA1WNc",
       "title": "5 MARLA HOUSE FOR SALE IN IRIS BAHRIA NASHEMAN LAHORE",
       "published": "2026-12-29T12:19:14+00:00",
-      "views": 4,
+      "views": 19,
       "url": "https://www.youtube.com/watch?v=rPwZrvA1WNc",
       "thumb": "https://i.ytimg.com/vi/rPwZrvA1WNc/hqdefault.jpg"
     },
@@ -64,7 +74,7 @@
       "videoId": "P2pyHfcRqOI",
       "title": "6.4 MARLA HOUSE FOR SALE IN GREEN CAP HOUSING SOCIETY LAHORE",
       "published": "2026-12-29T12:18:27+00:00",
-      "views": 1,
+      "views": 12,
       "url": "https://www.youtube.com/watch?v=P2pyHfcRqOI",
       "thumb": "https://i.ytimg.com/vi/P2pyHfcRqOI/hqdefault.jpg"
     },
@@ -74,7 +84,7 @@
       "videoId": "iE928x-YpYY",
       "title": "8 MARLA HOUSE FOR SALE IN MPCHS - MULTI GARDENS B-17 ISLAMABAD",
       "published": "2026-12-29T11:43:40+00:00",
-      "views": 2,
+      "views": 18,
       "url": "https://www.youtube.com/watch?v=iE928x-YpYY",
       "thumb": "https://i.ytimg.com/vi/iE928x-YpYY/hqdefault.jpg"
     },
@@ -84,7 +94,7 @@
       "videoId": "o97lrSycHgs",
       "title": "5 MARLA RESIDENTIAL PLOT FOR SALE IN BLOCK E UNIVERSITY TOWN ISLAMABAD",
       "published": "2026-12-29T11:42:50+00:00",
-      "views": 3,
+      "views": 12,
       "url": "https://www.youtube.com/watch?v=o97lrSycHgs",
       "thumb": "https://i.ytimg.com/vi/o97lrSycHgs/hqdefault.jpg"
     },
@@ -94,7 +104,7 @@
       "videoId": "1gRVSNjFw0o",
       "title": "3.2 MARLA FLAT FOR SALE IN J7 EMPORIUM B-17 ISLAMABAD",
       "published": "2026-12-29T11:41:54+00:00",
-      "views": 2,
+      "views": 7,
       "url": "https://www.youtube.com/watch?v=1gRVSNjFw0o",
       "thumb": "https://i.ytimg.com/vi/1gRVSNjFw0o/hqdefault.jpg"
     },
@@ -104,7 +114,7 @@
       "videoId": "-GqMYzWi61M",
       "title": "10 MARLA RESIDENTIAL PLOT FOR SALE IN MARGALLA ORCHARD ISLAMABAD",
       "published": "2026-12-29T11:40:50+00:00",
-      "views": 2,
+      "views": 12,
       "url": "https://www.youtube.com/watch?v=-GqMYzWi61M",
       "thumb": "https://i.ytimg.com/vi/-GqMYzWi61M/hqdefault.jpg"
     },
@@ -114,7 +124,7 @@
       "videoId": "7PZOB7L_OjI",
       "title": "14.2 MARLA RESIDENTIAL PLOT FOR SALE IN MARGALLA ORCHARD ISLAMABAD",
       "published": "2026-12-29T11:39:50+00:00",
-      "views": 2,
+      "views": 26,
       "url": "https://www.youtube.com/watch?v=7PZOB7L_OjI",
       "thumb": "https://i.ytimg.com/vi/7PZOB7L_OjI/hqdefault.jpg"
     },
@@ -124,7 +134,7 @@
       "videoId": "2TJDSUfS1pk",
       "title": "1 KANAL RESIDENTIAL PLOT FOR SALE IN MARGALLA ORCHARD ISLAMABAD",
       "published": "2026-12-29T11:39:45+00:00",
-      "views": 0,
+      "views": 5,
       "url": "https://www.youtube.com/watch?v=2TJDSUfS1pk",
       "thumb": "https://i.ytimg.com/vi/2TJDSUfS1pk/hqdefault.jpg"
     },
@@ -134,7 +144,7 @@
       "videoId": "nBi8dRb-KEs",
       "title": "12.4 MARLA RESIDENTIAL PLOT FOR SALE IN GULSHAN-E-SEHAT 1 E-18 ISLAMABAD",
       "published": "2026-12-29T11:39:21+00:00",
-      "views": 2,
+      "views": 5,
       "url": "https://www.youtube.com/watch?v=nBi8dRb-KEs",
       "thumb": "https://i.ytimg.com/vi/nBi8dRb-KEs/hqdefault.jpg"
     },
@@ -144,7 +154,7 @@
       "videoId": "Imk486jH2X4",
       "title": "1.2 KANAL RESIDENTIAL PLOT FOR SALE IN BLOCK K PECHS ISLAMABAD",
       "published": "2026-12-29T11:39:01+00:00",
-      "views": 0,
+      "views": 3,
       "url": "https://www.youtube.com/watch?v=Imk486jH2X4",
       "thumb": "https://i.ytimg.com/vi/Imk486jH2X4/hqdefault.jpg"
     },
@@ -154,7 +164,7 @@
       "videoId": "69d3x6RlzZ0",
       "title": "10 MARLA RESIDENTIAL PLOT FOR SALE IN MARGALLA ORCHARD ISLAMABAD",
       "published": "2026-12-29T11:38:29+00:00",
-      "views": 1,
+      "views": 2,
       "url": "https://www.youtube.com/watch?v=69d3x6RlzZ0",
       "thumb": "https://i.ytimg.com/vi/69d3x6RlzZ0/hqdefault.jpg"
     },
@@ -164,7 +174,7 @@
       "videoId": "Ztp6Olbmvho",
       "title": "7 MARLA HOUSE FOR SALE IN ADIALA ROAD RAWALPINDI",
       "published": "2026-12-29T11:37:49+00:00",
-      "views": 11,
+      "views": 15,
       "url": "https://www.youtube.com/watch?v=Ztp6Olbmvho",
       "thumb": "https://i.ytimg.com/vi/Ztp6Olbmvho/hqdefault.jpg"
     },
@@ -174,7 +184,7 @@
       "videoId": "-q9p0wHUjr4",
       "title": "This 10 Marla Single-Unit House Is Built DIFFERENT! | Bahria Town Rawalpindi",
       "published": "2026-12-28T16:13:56+00:00",
-      "views": 4513,
+      "views": 5521,
       "url": "https://www.youtube.com/watch?v=-q9p0wHUjr4",
       "thumb": "https://i.ytimg.com/vi/-q9p0wHUjr4/hqdefault.jpg"
     },
@@ -184,7 +194,7 @@
       "videoId": "bswj4nf04RE",
       "title": "5 Marla Luxury Designer House For Sale in FMC Islamabad",
       "published": "2026-12-28T11:07:30+00:00",
-      "views": 3184,
+      "views": 3495,
       "url": "https://www.youtube.com/watch?v=bswj4nf04RE",
       "thumb": "https://i.ytimg.com/vi/bswj4nf04RE/hqdefault.jpg"
     },
@@ -194,7 +204,7 @@
       "videoId": "3R7wRQJ_kAc",
       "title": "Every 10 Marla Buyer Wants This House! | Bahria Town Rawalpindi",
       "published": "2026-12-27T15:13:57+00:00",
-      "views": 4369,
+      "views": 4546,
       "url": "https://www.youtube.com/watch?v=3R7wRQJ_kAc",
       "thumb": "https://i.ytimg.com/vi/3R7wRQJ_kAc/hqdefault.jpg"
     },
@@ -204,7 +214,7 @@
       "videoId": "1PbHRWnYCas",
       "title": "8 Marla 5-LEVEL Superlative Villa For Sale in B17 Islamabad",
       "published": "2026-12-27T12:00:29+00:00",
-      "views": 8950,
+      "views": 9680,
       "url": "https://www.youtube.com/watch?v=1PbHRWnYCas",
       "thumb": "https://i.ytimg.com/vi/1PbHRWnYCas/hqdefault.jpg"
     },
@@ -214,7 +224,7 @@
       "videoId": "mvQvqMeHNOQ",
       "title": "2 Kanal MONSTROUS LUXURY MANSION For SALE in BAHRIA LAHORE",
       "published": "2026-12-26T12:00:21+00:00",
-      "views": 20285,
+      "views": 21370,
       "url": "https://www.youtube.com/watch?v=mvQvqMeHNOQ",
       "thumb": "https://i.ytimg.com/vi/mvQvqMeHNOQ/hqdefault.jpg"
     },
@@ -224,7 +234,7 @@
       "videoId": "EfEaWeKE2lw",
       "title": "This 12 Marla House Looks MUCH Bigger! | 35×75 Double-Height Designer House",
       "published": "2026-12-25T13:49:15+00:00",
-      "views": 7976,
+      "views": 8052,
       "url": "https://www.youtube.com/watch?v=EfEaWeKE2lw",
       "thumb": "https://i.ytimg.com/vi/EfEaWeKE2lw/hqdefault.jpg"
     },
@@ -234,7 +244,7 @@
       "videoId": "hKmWdSo78Ts",
       "title": "10 Marla EXQUISITE DESIGN House For Sale in DHA EMAAR ISLAMABAD",
       "published": "2026-12-25T12:00:24+00:00",
-      "views": 11334,
+      "views": 11508,
       "url": "https://www.youtube.com/watch?v=hKmWdSo78Ts",
       "thumb": "https://i.ytimg.com/vi/hKmWdSo78Ts/hqdefault.jpg"
     },
@@ -244,7 +254,7 @@
       "videoId": "lJKkTXehdbk",
       "title": "This 15 Marla Corner House Feels Like 1 Kanal! 😱 | Double Mezzanine #shorts",
       "published": "2026-12-24T15:35:38+00:00",
-      "views": 357,
+      "views": 370,
       "url": "https://www.youtube.com/watch?v=lJKkTXehdbk",
       "thumb": "https://i.ytimg.com/vi/lJKkTXehdbk/hqdefault.jpg"
     },
@@ -254,7 +264,7 @@
       "videoId": "54h2KCEXT5Q",
       "title": "5 Marla Designer House with Double Height & Skylight | Bahria Town Rawalpindi",
       "published": "2026-12-24T14:26:37+00:00",
-      "views": 5537,
+      "views": 5598,
       "url": "https://www.youtube.com/watch?v=54h2KCEXT5Q",
       "thumb": "https://i.ytimg.com/vi/54h2KCEXT5Q/hqdefault.jpg"
     },
@@ -264,7 +274,7 @@
       "videoId": "_f4R48Hg2bs",
       "title": "This 26 Marla House Feels Like 2 Kanal! 😱 | Bahria Town #shorts",
       "published": "2026-12-23T17:38:00+00:00",
-      "views": 3265,
+      "views": 3274,
       "url": "https://www.youtube.com/watch?v=_f4R48Hg2bs",
       "thumb": "https://i.ytimg.com/vi/_f4R48Hg2bs/hqdefault.jpg"
     },
@@ -274,7 +284,7 @@
       "videoId": "hpPhW_Zt6JA",
       "title": "This 8 Marla House Feels Like 10 Marla! 😱 | Bahria Town #shorts",
       "published": "2026-12-23T12:35:19+00:00",
-      "views": 3763,
+      "views": 3988,
       "url": "https://www.youtube.com/watch?v=hpPhW_Zt6JA",
       "thumb": "https://i.ytimg.com/vi/hpPhW_Zt6JA/hqdefault.jpg"
     },
@@ -284,7 +294,7 @@
       "videoId": "OYIEZVXnHYk",
       "title": "Every 5 Marla Buyer Wants This House! | Bahria Town Rawalpindi",
       "published": "2026-12-22T14:49:23+00:00",
-      "views": 4861,
+      "views": 4993,
       "url": "https://www.youtube.com/watch?v=OYIEZVXnHYk",
       "thumb": "https://i.ytimg.com/vi/OYIEZVXnHYk/hqdefault.jpg"
     },
@@ -294,7 +304,7 @@
       "videoId": "RNk4nOMWIuQ",
       "title": "4 Kanal Farmhouse-Style Victorian Mansion HUGE Lawn | Bahria Town  Rawalpindi",
       "published": "2026-12-21T13:50:35+00:00",
-      "views": 8206,
+      "views": 8297,
       "url": "https://www.youtube.com/watch?v=RNk4nOMWIuQ",
       "thumb": "https://i.ytimg.com/vi/RNk4nOMWIuQ/hqdefault.jpg"
     },
@@ -304,7 +314,7 @@
       "videoId": "Uwf1BspRk9I",
       "title": "10 Marla Best Deal! | Family Park & Peaceful Community | Bahria Town Rawalpindi",
       "published": "2026-12-20T15:33:59+00:00",
-      "views": 6280,
+      "views": 6322,
       "url": "https://www.youtube.com/watch?v=Uwf1BspRk9I",
       "thumb": "https://i.ytimg.com/vi/Uwf1BspRk9I/hqdefault.jpg"
     },
@@ -314,7 +324,7 @@
       "videoId": "8sVZkhz4Jp8",
       "title": "This 10 Marla House Feels Like 1 Kanal! 😱 | Bahria Town Phase 8",
       "published": "2026-12-19T15:41:04+00:00",
-      "views": 9045,
+      "views": 9167,
       "url": "https://www.youtube.com/watch?v=8sVZkhz4Jp8",
       "thumb": "https://i.ytimg.com/vi/8sVZkhz4Jp8/hqdefault.jpg"
     },
@@ -324,7 +334,7 @@
       "videoId": "dTEqYMEnlTM",
       "title": "This 8 Marla House Feels Like 10 Marla! 😱 | Smart Planning #shorts",
       "published": "2026-12-18T16:31:31+00:00",
-      "views": 8563,
+      "views": 8612,
       "url": "https://www.youtube.com/watch?v=dTEqYMEnlTM",
       "thumb": "https://i.ytimg.com/vi/dTEqYMEnlTM/hqdefault.jpg"
     },
@@ -334,7 +344,7 @@
       "videoId": "hgHxRKZJ9zc",
       "title": "How to Fit 4 Beds in 5 Marla? | Extra Land + Back Open | Bahria Town",
       "published": "2026-12-18T14:04:39+00:00",
-      "views": 4085,
+      "views": 4087,
       "url": "https://www.youtube.com/watch?v=hgHxRKZJ9zc",
       "thumb": "https://i.ytimg.com/vi/hgHxRKZJ9zc/hqdefault.jpg"
     },
@@ -344,19 +354,9 @@
       "videoId": "gCDJkFqGlaM",
       "title": "This 10 Marla House Has a GENIUS Floor Plan! | Separate Dining + Double Height | Bahria Town",
       "published": "2026-12-17T15:29:12+00:00",
-      "views": 6903,
+      "views": 6955,
       "url": "https://www.youtube.com/watch?v=gCDJkFqGlaM",
       "thumb": "https://i.ytimg.com/vi/gCDJkFqGlaM/hqdefault.jpg"
-    },
-    {
-      "channel": "oreal",
-      "channelName": "OREAL Properties",
-      "videoId": "Dz5f4RntatM",
-      "title": "This 8 Marla House Feels Like 10 Marla! | Smart planning 5 Master Beds",
-      "published": "2026-12-16T13:24:02+00:00",
-      "views": 6838,
-      "url": "https://www.youtube.com/watch?v=Dz5f4RntatM",
-      "thumb": "https://i.ytimg.com/vi/Dz5f4RntatM/hqdefault.jpg"
     },
     {
       "channel": "msj",
@@ -364,7 +364,7 @@
       "videoId": "xKWBP73vYtA",
       "title": "Furnished 1.5 Kanal DOUBLE LAWN House For Sale in Bahria Islamabad",
       "published": "2026-12-16T11:30:33+00:00",
-      "views": 14304,
+      "views": 14551,
       "url": "https://www.youtube.com/watch?v=xKWBP73vYtA",
       "thumb": "https://i.ytimg.com/vi/xKWBP73vYtA/hqdefault.jpg"
     },
@@ -374,7 +374,7 @@
       "videoId": "ZOLNBWf_eyE",
       "title": "Fully Furnished 24 Marla MONSTROUS MANSION For Sale in Bahria Islamabad",
       "published": "2026-12-11T11:30:02+00:00",
-      "views": 15078,
+      "views": 15180,
       "url": "https://www.youtube.com/watch?v=ZOLNBWf_eyE",
       "thumb": "https://i.ytimg.com/vi/ZOLNBWf_eyE/hqdefault.jpg"
     },
@@ -384,7 +384,7 @@
       "videoId": "yzcPU2oWaUI",
       "title": "Fully Furnished 25 Marla MONSTROUS MANSION For Sale in Bahria Islamabad",
       "published": "2026-12-10T12:00:37+00:00",
-      "views": 23698,
+      "views": 23866,
       "url": "https://www.youtube.com/watch?v=yzcPU2oWaUI",
       "thumb": "https://i.ytimg.com/vi/yzcPU2oWaUI/hqdefault.jpg"
     },
@@ -394,7 +394,7 @@
       "videoId": "hS8Ti3hklcQ",
       "title": "7 Marla Ultra Luxury Ultra Modern House For Sale in B17 Islamabad",
       "published": "2026-12-09T11:30:16+00:00",
-      "views": 6245,
+      "views": 6265,
       "url": "https://www.youtube.com/watch?v=hS8Ti3hklcQ",
       "thumb": "https://i.ytimg.com/vi/hS8Ti3hklcQ/hqdefault.jpg"
     },
@@ -404,7 +404,7 @@
       "videoId": "E-uWBLli6tI",
       "title": "FULLY FURNISHED 1 kanal Masterpiece in Design House for sale in DHA Lahore",
       "published": "2026-12-08T12:00:07+00:00",
-      "views": 23827,
+      "views": 24062,
       "url": "https://www.youtube.com/watch?v=E-uWBLli6tI",
       "thumb": "https://i.ytimg.com/vi/E-uWBLli6tI/hqdefault.jpg"
     },
@@ -414,7 +414,7 @@
       "videoId": "IbZx9WgsCvA",
       "title": "7 Marla BEAUTIFUL DESIGNER HOUSE For sale in Gulberg Greens Islamabad",
       "published": "2026-11-30T12:00:35+00:00",
-      "views": 10865,
+      "views": 10898,
       "url": "https://www.youtube.com/watch?v=IbZx9WgsCvA",
       "thumb": "https://i.ytimg.com/vi/IbZx9WgsCvA/hqdefault.jpg"
     },
@@ -424,7 +424,7 @@
       "videoId": "bniqrJn0VKs",
       "title": "10 Marla Luxury Designer House For Sale in TOP CITY Islamabad",
       "published": "2026-11-29T12:00:12+00:00",
-      "views": 14725,
+      "views": 14797,
       "url": "https://www.youtube.com/watch?v=bniqrJn0VKs",
       "thumb": "https://i.ytimg.com/vi/bniqrJn0VKs/hqdefault.jpg"
     },
@@ -434,7 +434,7 @@
       "videoId": "IdTf3FfUO2U",
       "title": "Furnished 1 Kanal NEO-CLASSICAL TECHNOLOGY House For Sale in DHA Islamabad",
       "published": "2026-11-27T12:00:04+00:00",
-      "views": 18168,
+      "views": 18243,
       "url": "https://www.youtube.com/watch?v=IdTf3FfUO2U",
       "thumb": "https://i.ytimg.com/vi/IdTf3FfUO2U/hqdefault.jpg"
     },
@@ -444,7 +444,7 @@
       "videoId": "b6JBxqfPe_A",
       "title": "10 Marla DREAM HOUSE PROJECT in Bahria Islamabad",
       "published": "2026-11-23T12:00:15+00:00",
-      "views": 8585,
+      "views": 8599,
       "url": "https://www.youtube.com/watch?v=b6JBxqfPe_A",
       "thumb": "https://i.ytimg.com/vi/b6JBxqfPe_A/hqdefault.jpg"
     },
@@ -454,7 +454,7 @@
       "videoId": "3IXif2Np3l0",
       "title": "8 Marla MOST FASCINATING DESIGNER House for sale in B17 Islamabad",
       "published": "2026-11-21T12:28:16+00:00",
-      "views": 10464,
+      "views": 10480,
       "url": "https://www.youtube.com/watch?v=3IXif2Np3l0",
       "thumb": "https://i.ytimg.com/vi/3IXif2Np3l0/hqdefault.jpg"
     },
@@ -464,7 +464,7 @@
       "videoId": "7C0nB29_rmU",
       "title": "Fully-Furnished 2 KANAL ROYAL MANSION by SM CROWN GROUP in Jehlum",
       "published": "2026-11-19T12:00:16+00:00",
-      "views": 18058,
+      "views": 18146,
       "url": "https://www.youtube.com/watch?v=7C0nB29_rmU",
       "thumb": "https://i.ytimg.com/vi/7C0nB29_rmU/hqdefault.jpg"
     }
